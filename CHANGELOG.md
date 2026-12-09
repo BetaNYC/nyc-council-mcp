@@ -10,6 +10,34 @@ Dates are npm publish dates (`npm view @betanyc/nyc-council-mcp time`).
 For a plain-language list of the changes a reader would notice, including every correction,
 see [WHATS-CHANGED.md](WHATS-CHANGED.md).
 
+## [2.10.1] - Unreleased
+
+The number is a placeholder for the next release; it may change when the release is cut.
+
+### Fixed
+
+- **Meeting times (#107).** The local index had no time of day for any meeting: the
+  jehiah/nyc_legislation archive has no `Time` field and puts the time in `Date`, as New York
+  local time with its offset (`"2026-11-19T13:30:00-05:00"`), and the indexer read `Time` and
+  cut `Date` to the day. Since the local index was added (2.0.0, 2026-05-26), `events.time`
+  was null for all 17,587 meetings. The indexer now reads the clock from `Date` as written
+  (no time zone conversion) into Legistar's own `EventTime` shape, `"1:30 PM"`. Midnight or an
+  unreadable `Date` is not listed, never guessed.
+- `upcoming_events`, `search_events` and `get_bill_hearings` give each meeting's `time`; a
+  missing one reads `"time not listed"` instead of `null`. `get_bill_hearings` gained the
+  `time` field. `upcoming_events` puts meetings on the same day in clock order.
+- `get_event_bills` now names its meeting: `date`, `time` and `body_name` beside `event_id`
+  (null when the index does not have the meeting).
+- `get_upcoming_hearings` (summary shape): `EventDate` is the day alone (`"2026-11-19"`), since
+  Legistar's `EventDate` always carries a midnight clock that read as a midnight meeting; a
+  blank `EventTime` reads `"time not listed"` instead of disappearing. `detail: "full"` is
+  unchanged.
+
+### Changed
+
+- `SCHEMA_VERSION` 6 → 7, with no table change, so the next `nyc-council-mcp index` rebuilds
+  the index once in full and every existing meeting gets its time. Nothing to run by hand.
+
 ## [2.10.0] - 2026-11-19
 
 This release was called 2.9.1 while it was built. It adds features (source lines, list notes,

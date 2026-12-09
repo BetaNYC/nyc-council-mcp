@@ -714,16 +714,20 @@ export const SUMMARY_TITLE_MAX = 300;
 /**
  * The short shape of an upcoming hearing (#22): the fields that answer "what
  * is the Council hearing, when and where", with nulls dropped and long titles
- * cut. EventItemId stays, because it is the id get_votes takes. detail:"full"
- * returns the raw LegistarEvent instead.
+ * cut. EventItemId stays, because it is the id get_votes takes. EventDate is the
+ * day (YYYY-MM-DD) and EventTime the New York local time, or "time not listed".
+ * detail:"full" returns the raw LegistarEvent instead.
  */
 export function summarizeHearing(event: LegistarEvent): Record<string, unknown> {
   const dropNulls = (o: Record<string, unknown>) =>
     Object.fromEntries(Object.entries(o).filter(([, v]) => v !== null && v !== undefined));
   const summary = dropNulls({
     EventId: event.EventId,
-    EventDate: event.EventDate,
-    EventTime: event.EventTime,
+    // EventDate's clock part is always midnight (the time is in EventTime), so the
+    // summary gives the day alone: "T00:00:00" reads as a midnight meeting.
+    EventDate: typeof event.EventDate === "string" ? event.EventDate.slice(0, 10) : event.EventDate,
+    // New York local, as Legistar writes it ("1:30 PM"). A blank one says so rather than vanish.
+    EventTime: typeof event.EventTime === "string" && event.EventTime.trim() !== "" ? event.EventTime : "time not listed",
     EventBodyName: event.EventBodyName,
     EventLocation: event.EventLocation,
     EventAgendaStatusName: event.EventAgendaStatusName,

@@ -6,7 +6,7 @@
 import type Database from "better-sqlite3";
 import { resolveAgencyPhrases, extractSnippet } from "../agencies.js";
 import { nyDateString } from "../dates.js";
-import { legistarUrl } from "../legistar.js";
+import { legistarUrl, minutesOfDay } from "../legistar.js";
 import { nameMatches, normalizeName } from "../names.js";
 import { classifyBody, ROLE_ORDER, type Role } from "../roles.js";
 export { classifyBody };
@@ -63,9 +63,23 @@ export interface BillRow {
   snippet?: string | null;
 }
 
+/** What a meeting's time reads when Legistar gives none. Never a guessed time. */
+export const TIME_NOT_LISTED = "time not listed";
+
+/** A meeting time for an answer: New York local, as Legistar writes it ("1:30 PM"), or TIME_NOT_LISTED. */
+function shownTime(time: string | null | undefined): string {
+  return typeof time === "string" && time.trim() !== "" ? time : TIME_NOT_LISTED;
+}
+
+/** Each row's time as shownTime gives it. */
+function withShownTime<T extends { time: string | null }>(rows: T[]): T[] {
+  return rows.map((r) => ({ ...r, time: shownTime(r.time) }));
+}
+
 export interface EventRow {
   event_id: number;
   date: string;
+  /** New York local time, e.g. "1:30 PM", or "time not listed". */
   time: string | null;
   body_name: string | null;
   location: string | null;
@@ -166,6 +180,8 @@ export interface EventItemRow {
   title: string | null;
   action_name: string | null;
   date: string | null;
+  /** The meeting's New York local time, e.g. "10:00 AM", or "time not listed". */
+  time: string | null;
   body_name: string | null;
   legistar_url: string | null;
 }
@@ -282,7 +298,7 @@ export function searchEvents(
   sql += " ORDER BY e.date DESC LIMIT ?";
   params.push(limit);
 
-  return db.prepare(sql).all(...params) as EventRow[];
+  return withShownTime(db.prepare(sql).all(...params) as EventRow[]);
 }
 
 // ---------------------------------------------------------------------------
@@ -347,17 +363,25 @@ export function upcomingEvents(
   const today = nyDateString();
   const future = new Date(Date.now() + days * 24 * 60 * 60 * 1000);
 
-  return db
+  const rows = db
     .prepare(
       `
       SELECT event_id, date, time, body_name, location, agenda_status
       FROM events
       WHERE date >= ? AND date <= ?
-      ORDER BY date ASC
+      ORDER BY date ASC, event_id ASC
       LIMIT ?
     `
     )
     .all(today, nyDateString(future), limit) as EventRow[];
+  // "10:00 AM" sorts after "1:30 PM" as text, so order each day by the clock in JS.
+  // A meeting with no time goes last on its day.
+  const key = (r: EventRow) => minutesOfDay(r.time) ?? 24 * 60;
+  const ordered = rows
+    .map((r, i) => ({ r, i }))
+    .sort((a, b) => a.r.date.localeCompare(b.r.date) || key(a.r) - key(b.r) || a.i - b.i)
+    .map(({ r }) => r);
+  return withShownTime(ordered);
 }
 
 // ---------------------------------------------------------------------------
@@ -659,7 +683,7 @@ export function getBillHearings(
     .prepare(
       `
       SELECT ei.event_item_id, ei.event_id, ei.matter_id, ei.file_number, ei.title, ei.action_name,
-             e.date, e.body_name
+             e.date, e.time, e.body_name
       FROM event_items ei
       JOIN events e ON ei.event_id = e.event_id
       WHERE ei.file_number = ?
@@ -667,7 +691,7 @@ export function getBillHearings(
     `
     )
     .all(fileNumber) as Omit<EventItemRow, "legistar_url">[];
-  return rows.map((r) => ({ ...r, legistar_url: legistarUrl(r.matter_id) }));
+  return withShownTime(rows).map((r) => ({ ...r, legistar_url: legistarUrl(r.matter_id) }));
 }
 
 // ---------------------------------------------------------------------------
@@ -686,6 +710,10 @@ export interface EventBillRow {
 
 export interface EventBillsPage {
   event_id: number;
+  /** The meeting's date (YYYY-MM-DD) and New York local time; null when the index does not have the meeting. */
+  date: string | null;
+  time: string | null;
+  body_name: string | null;
   total: number;
   offset: number;
   limit: number;
@@ -717,8 +745,14 @@ export function getEventBills(
     `
     )
     .all(eventId, limit, offset) as Omit<EventBillRow, "legistar_url">[];
+  const meeting = db
+    .prepare("SELECT date, time, body_name FROM events WHERE event_id = ?")
+    .get(eventId) as { date: string; time: string | null; body_name: string | null } | undefined;
   return {
     event_id: eventId,
+    date: meeting?.date || null,
+    time: meeting ? shownTime(meeting.time) : null,
+    body_name: meeting?.body_name ?? null,
     total,
     offset,
     limit,

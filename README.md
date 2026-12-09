@@ -255,8 +255,8 @@ These require `LEGISTAR_DB_PATH` and a built index (see [Setup](#installation)).
 | `get_voting_record` | All votes cast by a named council member, newest vote first. Each row has `vote_date`, `vote_action` and `vote_body`; `intro_date` is the bill's, not the vote's |
 | `get_bill_history` | A matter's action trail — hearings, referrals, committee/Council actions, outcomes — in chronological order, by file number. No token required |
 | `co_sponsors` | Members who most often co-sponsor with a given member |
-| `get_bill_hearings` | Events where a bill appeared on the agenda, with each event's date, body, and action |
-| `get_event_bills` | Items on one event's agenda, paged: `{ event_id, total, offset, limit, items }`, 50 per page by default (max 500; a larger `limit` is lowered to 500, and the answer says so) |
+| `get_bill_hearings` | Events where a bill appeared on the agenda, with each event's date, time (New York, or "time not listed"), body, and action |
+| `get_event_bills` | Items on one event's agenda, with the meeting's `date`, `time` and `body_name`, paged: `{ event_id, date, time, body_name, total, offset, limit, items }`, 50 per page by default (max 500; a larger `limit` is lowered to 500, and the answer says so) |
 
 ### Confirm-path tools (live Legistar API)
 

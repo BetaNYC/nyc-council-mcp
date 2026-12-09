@@ -97,6 +97,8 @@ interface MatterJson {
 
 interface EventJson {
   ID?: number;
+  // New York local time with its offset, e.g. "2026-11-19T13:30:00-05:00". The
+  // archive writes no separate Time field; archiveEventTime reads the time here.
   Date?: string;
   Time?: string;
   BodyName?: string;
@@ -187,6 +189,24 @@ function isoDate(raw: string | null | undefined): string | null {
   if (!raw) return null;
   // Legistar dates arrive as "2024-01-15T00:00:00" or "2024-01-15"
   return raw.slice(0, 10) || null;
+}
+
+/**
+ * A meeting's start time, in Legistar's own EventTime shape ("1:30 PM"), from an
+ * archive event file. The archive has no Time field: it folds the time into Date,
+ * as New York local time with its offset ("2026-11-19T13:30:00-05:00"). The clock
+ * digits are read as written and never converted, so the time stays New York
+ * local. A Time field, if the archive ever adds one, wins. Midnight and anything
+ * unreadable give null ("time not listed"), never a guessed time.
+ */
+export function archiveEventTime(event: { Date?: string | null; Time?: string | null }): string | null {
+  if (typeof event.Time === "string" && event.Time.trim() !== "") return event.Time.trim();
+  const m = /^\d{4}-\d{2}-\d{2}T(\d{2}):(\d{2})/.exec(event.Date ?? "");
+  if (!m) return null;
+  const h = Number(m[1]);
+  const min = Number(m[2]);
+  if (h > 23 || min > 59 || (h === 0 && min === 0)) return null;
+  return `${h % 12 === 0 ? 12 : h % 12}:${m[2]} ${h < 12 ? "AM" : "PM"}`;
 }
 
 // Matter-type subdirectories in the jehiah/nyc_legislation archive. Each holds
@@ -519,7 +539,7 @@ function indexEvents(
         upsertEvent.run(
           event.ID,
           isoDate(event.Date) ?? "",
-          event.Time ?? null,
+          archiveEventTime(event),
           event.BodyName ?? null,
           event.Location ?? null,
           event.AgendaStatusName ?? null,
