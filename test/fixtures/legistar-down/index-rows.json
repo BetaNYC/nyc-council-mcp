@@ -1,0 +1,3509 @@
+{
+ "index_state": [
+  {
+   "key": "member_terms_fetched_at",
+   "value": "2026-11-13T02:13:52Z"
+  },
+  {
+   "key": "member_terms_rows_updated_at",
+   "value": "2026-04-10T18:00:29Z"
+  },
+  {
+   "key": "schema_version",
+   "value": "7"
+  },
+  {
+   "key": "indexed_sources",
+   "value": "introduction,land_use,resolution"
+  },
+  {
+   "key": "last_indexed_at",
+   "value": "2026-12-10T09:30:17.123Z"
+  },
+  {
+   "key": "archive_commit",
+   "value": "f9248f2f"
+  },
+  {
+   "key": "archive_commit_date",
+   "value": "2026-12-05T00:02:53Z"
+  }
+ ],
+ "bills": [
+  {
+   "matter_id": 79146,
+   "file_number": "Res 0540-2026",
+   "title": "RESOLUTION TO ADOPT A CONTRACT BUDGET SETTING FORTH, BY AGENCY, CATEGORIES OF CONTRACTUAL SERVICES FOR WHICH APPROPRIATIONS HAD BEEN PROPOSED FOR THE FISCAL YEAR BEGINNING ON JULY 1, 2026, AND ENDING ON JUNE 30, 2027, IN ACCORDANCE WITH THE PROVISIONS OF THE NEW YORK CITY CHARTER",
+   "type_name": "Resolution",
+   "status_name": "Adopted",
+   "body_name": "Committee on Finance",
+   "intro_date": "2026-06-30",
+   "passed_date": "2026-06-30",
+   "enact_date": "0001-01-01",
+   "sponsor_names": "Linda Lee",
+   "source_json": "{\"Summary\":\"\",\"Version\":\"*\",\"LocalLaw\":\"\",\"Text\":\"RESOLVED, That the Council of the City of New York hereby adopts the Proposed Fiscal 2027 Contract Budget, as modified to reflect increases, decreases or omissions of such amounts as set forth in the schedules hereto.\"}"
+  },
+  {
+   "matter_id": 79882,
+   "file_number": "Int 1207-2026",
+   "title": "A Local Law to amend the administrative code of the city of New York, in relation to limiting the applicability of certain compensation standards and benefits requirements for certain security guards",
+   "type_name": "Introduction",
+   "status_name": "Committee",
+   "body_name": "Committee on Consumer and Worker Protection",
+   "intro_date": "2026-12-03",
+   "passed_date": "0001-01-01",
+   "enact_date": "0001-01-01",
+   "sponsor_names": "David M. Carr, Frank Morano, Kamillah Hanks, Vickie Paladino",
+   "source_json": "{\"Summary\":\"This bill would introduce new exemptions to the minimum compensation, paid time off, and supplemental benefits requirements for private-sector security guards enacted under Local Law 61 of 2026 and codified in Chapter 16 of Title 20 of the Administrative Code. Specifically, those requirements would only apply to work performed at a client property where covered security guards collectively worked more than 1,000 hours per week during at least four consecutive weeks in the preceding calendar quarter. For new contracts where covered security guards have not yet performed work, the requirement would apply if the contract schedules more than 1,000 work hours per week during at least four consecutive weeks in any calendar quarter covered in the contract.\",\"Version\":\"*\",\"LocalLaw\":\"\",\"Text\":\"A Local Law to amend the administrative code of the city of New York, in relation to limiting the applicability of certain compensation standards and benefits requirements for certain security guards\\n\\nBe it enacted by the Council as follows:\\n\\n\\nSection 1. Section 20-1616 of the administrative code of the city of New York is amended by adding a new subdivision c to read as follows:\\nc. The provisions of this chapter only apply to work performed by a covered security guard at a property of a client of a covered security guard employer where:\\n1. Covered security guards collectively worked more than 1,000 hours per week for such client at such property in at least 4 consecutive work weeks during the preceding calendar quarter; or\\n2. If no security guard services were performed for such client at such property during the preceding calendar quarter, the contracted hours for security guard services for such client at such property exceed 1,000 hours per week in at least 4 consecutive work weeks in each calendar quarter covered in the contract between the covered security guard employer and the client.\\n§ 2. This local law takes effect immediately.\\n\\nIEM\\nLS #27584\\t\\n11/25/2026 1:34 PM\"}"
+  },
+  {
+   "matter_id": 79886,
+   "file_number": "Int 1208-2026",
+   "title": "A Local Law to amend the New York city charter, in relation to authorizing council members to inspect and visit shelters",
+   "type_name": "Introduction",
+   "status_name": "Committee",
+   "body_name": "Committee on General Welfare",
+   "intro_date": "2026-12-03",
+   "passed_date": "0001-01-01",
+   "enact_date": "0001-01-01",
+   "sponsor_names": "Harvey D. Epstein, Phil Wong, Joann Ariola, Selvena N. Brooks-Powers, Althea V.  Stevens, Susan Zhuang, Frank Morano, Carl Wilson, Eric Dinowitz, Amanda C. Farías, Gale A. Brewer, Shanel Thomas-Henry, Vickie Paladino, Julie Won, Alexa Avilés, Farah N. Louis, Pierina Ana Sanchez, Mercedes Narcisse, Virginia Maloney, Chris Banks, Rita C. Joseph, Shirley Aldebol, Lynn C. Schulman, Kevin C. Riley",
+   "source_json": "{\"Summary\":\"This bill would authorize the speaker of the council, the chair of the committee on general welfare, the council member whose district a shelter is within, and a council member or members accompanying the council member whose district a shelter is within, to inspect and visit shelters under the jurisdiction of the department of social services at any time.\",\"Version\":\"*\",\"LocalLaw\":\"\",\"Text\":\"A Local Law to amend the New York city charter, in relation to authorizing council members to inspect and visit shelters\\n\\nBe it enacted by the Council as follows:\\n\\n\\nSection 1. Chapter 24 of the New York city charter is amended by adding a new section 605 to read as follows: \\n§ 605. Council members authorized to visit shelters. a. Definitions. For purposes of this section, the term “shelter” means a building, or individual units within a building, utilized by the department of social services or by a provider under contract or similar agreement with the department to provide temporary emergency housing.\\nb. Authorization to inspect and visit. The speaker of the council, the chair of the committee on general welfare, the council member whose district a shelter is within, and a council member or members accompanying the council member whose district a shelter is within, may inspect and visit at any time a shelter under the jurisdiction of the department of social services. Members of the city council shall comply with laws protecting the privacy of individuals in shelters.   \\n§ 2. This local law takes effect 30 days after it becomes law. \\n\\nHK\\nLS #21495 / #27145 \\n11/18/2026 10:22 AM\"}"
+  },
+  {
+   "matter_id": 79887,
+   "file_number": "Int 1223-2026",
+   "title": "A Local Law to amend the administrative code of the city of New York, in relation to the police commissioner providing district attorneys with access to electronic materials for discovery purposes",
+   "type_name": "Introduction",
+   "status_name": "Committee",
+   "body_name": "Committee on Public Safety",
+   "intro_date": "2026-12-03",
+   "passed_date": "0001-01-01",
+   "enact_date": "0001-01-01",
+   "sponsor_names": "Lynn C. Schulman, Selvena N. Brooks-Powers, Frank Morano",
+   "source_json": "{\"Summary\":\"This bill would require the Police Commissioner to grant the district attorneys for the five boroughs in New York City access to electronic police records containing materials relevant to complying with New York State discovery laws. Specifically, it would require the Police Commissioner to work with the Office of Technology and Innovation to provide each district attorney with at least one set of credentials to access electronic records systems maintained by the Police Department, and would require that the Police Department regularly update these systems.\",\"Version\":\"*\",\"LocalLaw\":\"\",\"Text\":\"A Local Law to amend the administrative code of the city of New York, in relation to the police commissioner providing district attorneys with access to electronic materials for discovery purposes\\n\\nBe it enacted by the Council as follows:\\n\\n\\nSection 1. Section 14-101 of the administrative code of the city of New York, as amended by local law number 71 for the year 2016, is amended by adding a new definition of “electronic records system” in alphabetical order to read as follows:\\nElectronic records system. The term “electronic records system” means any electronic recordkeeping system maintained by the department that contains information required for compliance by a district attorney in the city with discovery obligations established in article 245 of the criminal procedure law, including but not limited to documents, audio files, or video files.\\n§ 2. Chapter 1 of title 14 of the administrative code of the city of New York is amended by adding a new section 14-199 to read as follows:\\n§ 14-199 Access to electronic records systems for district attorneys. a. Provision of access. 1. The commissioner, in coordination with the commissioner of information technology and telecommunications, shall provide each district attorney in the city with a minimum of one set of credentials to access all electronic records systems. The commissioner may limit such access to the viewing, downloading, and printing of records contained within the electronic records system. The commissioner shall limit such access to information required for compliance by a district attorney with discovery obligations established in article 245 of the criminal procedure law. \\n2. The commissioner, in coordination with the commissioner of information technology and telecommunications, shall ensure that each set of credentials provides access as set forth in paragraph 1 of this subdivision at a minimum within the physical premises of a district attorney’s office.\\nb. Expeditious updating of electronic records sys\"}"
+  },
+  {
+   "matter_id": 79894,
+   "file_number": "Res 0763-2026",
+   "title": "Resolution approving an additional period of exemption from real property taxes for property located at Block 2152, Lot 61, Manhattan, pursuant to Section 125(1)(a-3) of the Private Housing Finance Law (Preconsidered L.U. No. 166).",
+   "type_name": "Resolution",
+   "status_name": "Adopted",
+   "body_name": "Committee on Finance",
+   "intro_date": "2026-12-03",
+   "passed_date": "2026-12-03",
+   "enact_date": "0001-01-01",
+   "sponsor_names": "Linda Lee",
+   "source_json": "{\"Summary\":\"\",\"Version\":\"*\",\"LocalLaw\":\"\",\"Text\":\"WHEREAS, The New York City Department of Housing Preservation and Development (“HPD”) submitted to the Council its request dated November 18, 2026, that the Council take the following action regarding a housing project located at Block 2152, Lot 61, Manhattan:\\nApprove an additional period of tax exemption from real property taxes pursuant to Section 125(1)(a-3) of the Private Housing Finance Law;\\nWHEREAS, The project description that HPD provided to the Council states that the owner of the Project for the subject period of the requested exemption was a duly organized housing redevelopment company formed pursuant to Article V of the Private Housing Finance Law;\\nWHEREAS, the Council has considered the financial implications relating to the requested tax exemption; now, therefore, be it\\nRESOLVED: \\nFor the purposes hereof, the following terms shall have the following meanings:\\n“Contract Rent Deadline” shall mean three hundred and sixty-five (365) days from the date of the HPD letter requesting the information that HPD needs to calculate the Contract Rent Differential Tax for the applicable tax year.\\n\\n“Contract Rent Differential” shall mean the amount by which the total contract rents applicable to the Exemption Area for such tax year (as adjusted and established pursuant to Section 8 of the United States Housing Act of 1937, as amended) exceeded the total contract rents which are authorized as of the date of the Regulatory Agreement.\\n\\n“Contract Rent Differential Tax” shall mean the sum of (i) $208,948, plus (ii) twenty-five percent (25%) of the Contract Rent Differential; provided, however, that the total annual real property tax payment by the Owner shall not at any time exceed the lesser of (A) seventeen percent (17%) of the contract rents in the applicable tax year, or (B) the amount of real property taxes that would otherwise be due in the absence of any form of exemption from, or abatement of, real property taxation provided by an existing or future local, state, o\"}"
+  },
+  {
+   "matter_id": 79895,
+   "file_number": "Res 0765-2026",
+   "title": "Resolution approving an exemption from real property taxes for property located at Block 2070, Lot 47 and Block 2071, Lot 21, Manhattan; Block 1210, Lot 10 and Block 5351, Lots 1 and 4, Brooklyn, pursuant to Section 577 of the Private Housing Finance Law (Preconsidered L.U. No. 168)",
+   "type_name": "Resolution",
+   "status_name": "Adopted",
+   "body_name": "Committee on Finance",
+   "intro_date": "2026-12-03",
+   "passed_date": "2026-12-03",
+   "enact_date": "0001-01-01",
+   "sponsor_names": "Linda Lee",
+   "source_json": "{\"Summary\":\"\",\"Version\":\"*\",\"LocalLaw\":\"\",\"Text\":\"WHEREAS, The New York City Department of Housing Preservation and Development (“HPD”) submitted to the Council its request dated November 18, 2026, that the Council take the following action regarding a housing project located at Block 2070, Lot 47 and Block 2071, Lot 21, Manhattan; Block 1210, Lot 10 and Block 5351, Lots 1 and 4, Brooklyn:\\nApprove an exemption of the Project from real property taxes pursuant to Section 577 of the Private Housing Finance Law;\\nWHEREAS, The project description that HPD provided to the Council states that the purchaser of the Project is a duly organized housing development fund company under Article XI of the Private Housing Finance Law;\\nWHEREAS, The Council has considered the financial implications relating to the requested tax exemption; now, therefore, be it\\nRESOLVED: \\n\\n1. For the purposes hereof, the following terms shall have the following meanings:\\n“Company” shall mean Church and 14th Owner, LLC, West 139th Owner, LLC, and 79 Kingston Owner, LLC or any other entities that acquire all or a portion of the beneficial interests in the Exemption Area with the prior written consent of HPD.  \\n\\n“Effective Date” shall mean the later of (i) the date of conveyance of the Exemption Area to the HDFC, or (ii) the date that HPD and the Owner enter into the Regulatory Agreement. \\n\\n“Exemption” shall mean the exemption from real property taxation provided hereunder.\\n\\n“Exemption Area” shall mean the real property located in the Borough of Manhattan, City and State of New York, identified as Block 2070, Lot 47 and Block 2071, Lot 21 and the real property located in the Borough of Brooklyn, City and State of New York, identified as Block 1210, Lot 10 and Block 5351, Lots 1 and 4 on the Tax Map of the City of New York. \\n\\n“Expiration Date” shall mean the earlier to occur of (i) a date which is forty (40) years from the Effective Date, (ii) the date of the expiration or termination of the Regulatory Agreement, or (iii) the date upon which the Exemption \"}"
+  }
+ ],
+ "matter_attachments": [
+  {
+   "matter_id": 79146,
+   "attachment_id": 343227,
+   "name": "Expense and Contract Schedules A and B FY 2027",
+   "link": "https://nyc.legistar1.com/nyc/attachments/9097e3ed-5b77-4d40-a5dd-9ee9630f7fb4.pdf",
+   "sort": 1,
+   "last_modified": "2026-06-30T19:05:20.707Z"
+  },
+  {
+   "matter_id": 79146,
+   "attachment_id": 343228,
+   "name": "Fiscal 2027 - Schedule C",
+   "link": "https://nyc.legistar1.com/nyc/attachments/f801417a-decd-43c7-aba1-d20d3200e042.pdf",
+   "sort": 2,
+   "last_modified": "2026-06-30T19:05:20.92Z"
+  },
+  {
+   "matter_id": 79146,
+   "attachment_id": 343230,
+   "name": "Res. No. 540",
+   "link": "https://nyc.legistar1.com/nyc/attachments/e0dd4745-51f3-4d37-9ea0-7312d141497f.docx",
+   "sort": 6,
+   "last_modified": "2026-06-30T22:26:06.593Z"
+  },
+  {
+   "matter_id": 79146,
+   "attachment_id": 343233,
+   "name": "FY'2027 Terms and Conditions",
+   "link": "https://nyc.legistar1.com/nyc/attachments/40903697-7359-4d6d-8b1b-3288bf845bac.docx",
+   "sort": 3,
+   "last_modified": "2026-06-30T19:07:02.25Z"
+  },
+  {
+   "matter_id": 79146,
+   "attachment_id": 343365,
+   "name": "June 30, 2026 - Stated Meeting Agenda",
+   "link": "https://nyc.legistar1.com/nyc/attachments/817611dd-dc6c-4a67-9341-477bab8398e5.pdf",
+   "sort": 7,
+   "last_modified": "2026-07-01T19:00:26.617Z"
+  },
+  {
+   "matter_id": 79146,
+   "attachment_id": 345697,
+   "name": "Hearing Transcript 6/30/26",
+   "link": "https://nyc.legistar1.com/nyc/attachments/94e989e8-d1dc-4baf-b3c1-c0b43f54dd99.pdf",
+   "sort": 5,
+   "last_modified": "2026-09-01T16:20:12.83Z"
+  },
+  {
+   "matter_id": 79146,
+   "attachment_id": 346363,
+   "name": "Hearing Transcript - Stated Meeting 6-30-26",
+   "link": "https://nyc.legistar1.com/nyc/attachments/4490af84-6146-4f9c-80ee-0fe87b35833f.pdf",
+   "sort": 8,
+   "last_modified": "2026-09-11T14:08:22.107Z"
+  },
+  {
+   "matter_id": 79882,
+   "attachment_id": 351472,
+   "name": "Summary of Int. No. 1207",
+   "link": "https://nyc.legistar1.com/nyc/attachments/3d81b167-8277-4fb9-8973-28e1d16ef3ce.docx",
+   "sort": 1,
+   "last_modified": "2026-12-03T13:53:13.003Z"
+  },
+  {
+   "matter_id": 79882,
+   "attachment_id": 351473,
+   "name": "Int. No. 1207",
+   "link": "https://nyc.legistar1.com/nyc/attachments/acb06821-0300-4fbc-933e-fcb7e17ac70a.docx",
+   "sort": 2,
+   "last_modified": "2026-12-03T13:53:25.89Z"
+  },
+  {
+   "matter_id": 79886,
+   "attachment_id": 351487,
+   "name": "Summary of Int. No. 1208",
+   "link": "https://nyc.legistar1.com/nyc/attachments/51094639-0d31-49fe-87fb-05e2cec57255.docx",
+   "sort": 1,
+   "last_modified": "2026-12-03T13:54:55.63Z"
+  },
+  {
+   "matter_id": 79886,
+   "attachment_id": 351488,
+   "name": "Int. No. 1208",
+   "link": "https://nyc.legistar1.com/nyc/attachments/e80a5ad0-4a51-499e-bd39-8bbc47a4e578.docx",
+   "sort": 2,
+   "last_modified": "2026-12-04T13:32:57.033Z"
+  },
+  {
+   "matter_id": 79887,
+   "attachment_id": 351508,
+   "name": "Summary of Int. No. 1223",
+   "link": "https://nyc.legistar1.com/nyc/attachments/f3dba330-645a-48e7-a4b9-4390ed7395d8.docx",
+   "sort": 1,
+   "last_modified": "2026-12-03T14:23:49.63Z"
+  },
+  {
+   "matter_id": 79887,
+   "attachment_id": 351509,
+   "name": "Int. No. 1223",
+   "link": "https://nyc.legistar1.com/nyc/attachments/abdb28ec-cdbb-45fa-8e32-29961878a4eb.docx",
+   "sort": 2,
+   "last_modified": "2026-12-04T17:10:13.003Z"
+  },
+  {
+   "matter_id": 79887,
+   "attachment_id": 351517,
+   "name": "Memorandum in Support",
+   "link": "https://nyc.legistar1.com/nyc/attachments/17cf8db2-01e0-4ae4-ab3b-e7248c76f58e.docx",
+   "sort": 3,
+   "last_modified": "2026-11-30T16:57:54.29Z"
+  },
+  {
+   "matter_id": 79894,
+   "attachment_id": 351557,
+   "name": "Committee Report 12/3/26",
+   "link": "https://nyc.legistar1.com/nyc/attachments/12735516-9751-46da-9617-286c3d9665d5.docx",
+   "sort": 1,
+   "last_modified": "2026-12-01T18:08:46.21Z"
+  },
+  {
+   "matter_id": 79894,
+   "attachment_id": 351623,
+   "name": "Housing Preservation and Development Letter",
+   "link": "https://nyc.legistar1.com/nyc/attachments/127dde07-7543-40d8-a7b1-f9abbeac0fbe.docx",
+   "sort": 2,
+   "last_modified": "2026-12-02T15:58:14.56Z"
+  },
+  {
+   "matter_id": 79894,
+   "attachment_id": 351624,
+   "name": "Memorandum",
+   "link": "https://nyc.legistar1.com/nyc/attachments/48d5e53d-9695-4879-a04d-782e6d261c2d.docx",
+   "sort": 3,
+   "last_modified": "2026-12-02T15:58:14.92Z"
+  },
+  {
+   "matter_id": 79894,
+   "attachment_id": 351625,
+   "name": "Res. No. 763",
+   "link": "https://nyc.legistar1.com/nyc/attachments/459d23ef-4690-44ac-9acc-241ea8b782f1.docx",
+   "sort": 4,
+   "last_modified": "2026-12-03T13:10:45.893Z"
+  },
+  {
+   "matter_id": 79895,
+   "attachment_id": 351558,
+   "name": "Committee Report 12/3/26",
+   "link": "https://nyc.legistar1.com/nyc/attachments/f3bebaaf-e00e-4682-b6f7-24db07357141.docx",
+   "sort": 4,
+   "last_modified": "2026-12-01T18:17:21.863Z"
+  },
+  {
+   "matter_id": 79895,
+   "attachment_id": 351559,
+   "name": "Res. No. 765",
+   "link": "https://nyc.legistar1.com/nyc/attachments/f2e8672c-9c85-4811-bd8e-55bbd844d59d.docx",
+   "sort": 3,
+   "last_modified": "2026-12-03T13:13:25.74Z"
+  },
+  {
+   "matter_id": 79895,
+   "attachment_id": 351560,
+   "name": "Memorandum",
+   "link": "https://nyc.legistar1.com/nyc/attachments/11511282-5224-4516-b2f1-ac0bb03e8ff1.docx",
+   "sort": 2,
+   "last_modified": "2026-12-01T18:17:21.893Z"
+  },
+  {
+   "matter_id": 79895,
+   "attachment_id": 351561,
+   "name": "Housing Preservation and Development Letter",
+   "link": "https://nyc.legistar1.com/nyc/attachments/feb9d4ef-9f18-4bc2-b308-ba5e0ec22f6c.docx",
+   "sort": 1,
+   "last_modified": "2026-12-01T18:17:21.907Z"
+  }
+ ],
+ "events": [
+  {
+   "event_id": 22592,
+   "date": "2026-06-30",
+   "time": "5:00 PM",
+   "body_name": "City Council",
+   "location": "Council Chambers - City Hall",
+   "agenda_status": "Final",
+   "source_json": "{\"EventId\":22592,\"EventBodyName\":\"City Council\"}"
+  },
+  {
+   "event_id": 22597,
+   "date": "2026-06-30",
+   "time": "3:30 PM",
+   "body_name": "Committee on Finance",
+   "location": "Committee Room - City Hall",
+   "agenda_status": "Final",
+   "source_json": "{\"EventId\":22597,\"EventBodyName\":\"Committee on Finance\"}"
+  },
+  {
+   "event_id": 22892,
+   "date": "2026-12-10",
+   "time": "10:00 AM",
+   "body_name": "Committee on Civil and Human Rights",
+   "location": "Council Chambers - City Hall",
+   "agenda_status": "Deferred",
+   "source_json": "{\"EventId\":22892,\"EventBodyName\":\"Committee on Civil and Human Rights\"}"
+  },
+  {
+   "event_id": 22903,
+   "date": "2026-12-10",
+   "time": "10:00 AM",
+   "body_name": "Committee on Women and Gender Equity",
+   "location": "250 Broadway - 8th Floor - Hearing Room 1",
+   "agenda_status": "Final",
+   "source_json": "{\"EventId\":22903,\"EventBodyName\":\"Committee on Women and Gender Equity\"}"
+  },
+  {
+   "event_id": 22904,
+   "date": "2026-12-10",
+   "time": "10:00 AM",
+   "body_name": "Committee on Public Housing",
+   "location": "250 Broadway - 8th Floor - Hearing Room 1",
+   "agenda_status": "Final",
+   "source_json": "{\"EventId\":22904,\"EventBodyName\":\"Committee on Public Housing\"}"
+  },
+  {
+   "event_id": 22905,
+   "date": "2026-12-10",
+   "time": "10:00 AM",
+   "body_name": "Committee on Public Safety",
+   "location": "Council Chambers - City Hall",
+   "agenda_status": "Final",
+   "source_json": "{\"EventId\":22905,\"EventBodyName\":\"Committee on Public Safety\"}"
+  },
+  {
+   "event_id": 22906,
+   "date": "2026-12-10",
+   "time": "10:00 AM",
+   "body_name": "Committee on Transportation and Infrastructure",
+   "location": "Council Chambers - City Hall",
+   "agenda_status": "Final",
+   "source_json": "{\"EventId\":22906,\"EventBodyName\":\"Committee on Transportation and Infrastructure\"}"
+  },
+  {
+   "event_id": 22865,
+   "date": "2026-12-10",
+   "time": "11:00 AM",
+   "body_name": "Committee on Children and Youth",
+   "location": "250 Broadway - 8th Floor - Hearing Room 3",
+   "agenda_status": "Final",
+   "source_json": "{\"EventId\":22865,\"EventBodyName\":\"Committee on Children and Youth\"}"
+  },
+  {
+   "event_id": 22866,
+   "date": "2026-12-10",
+   "time": "11:00 AM",
+   "body_name": "Committee on Civil Service and Labor",
+   "location": "250 Broadway - 8th Floor - Hearing Room 3",
+   "agenda_status": "Final",
+   "source_json": "{\"EventId\":22866,\"EventBodyName\":\"Committee on Civil Service and Labor\"}"
+  },
+  {
+   "event_id": 22867,
+   "date": "2026-12-10",
+   "time": "11:00 AM",
+   "body_name": "Committee on Workforce Development",
+   "location": "250 Broadway - 8th Floor - Hearing Room 3",
+   "agenda_status": "Final",
+   "source_json": "{\"EventId\":22867,\"EventBodyName\":\"Committee on Workforce Development\"}"
+  }
+ ],
+ "event_items": [
+  {
+   "event_item_id": 440111,
+   "event_id": 22597,
+   "matter_id": 79146,
+   "file_number": "Res 0540-2026",
+   "title": "RESOLUTION TO ADOPT A CONTRACT BUDGET SETTING FORTH, BY AGENCY, CATEGORIES OF CONTRACTUAL SERVICES FOR WHICH APPROPRIATIONS HAD BEEN PROPOSED FOR THE FISCAL YEAR BEGINNING ON JULY 1, 2026, AND ENDING ON JUNE 30, 2027, IN ACCORDANCE WITH THE PROVISIONS OF THE NEW YORK CITY CHARTER",
+   "action_name": "P-C Item Approved by Comm"
+  },
+  {
+   "event_item_id": 440128,
+   "event_id": 22592,
+   "matter_id": 79146,
+   "file_number": "Res 0540-2026",
+   "title": "RESOLUTION TO ADOPT A CONTRACT BUDGET SETTING FORTH, BY AGENCY, CATEGORIES OF CONTRACTUAL SERVICES FOR WHICH APPROPRIATIONS HAD BEEN PROPOSED FOR THE FISCAL YEAR BEGINNING ON JULY 1, 2026, AND ENDING ON JUNE 30, 2027, IN ACCORDANCE WITH THE PROVISIONS OF THE NEW YORK CITY CHARTER",
+   "action_name": "Approved, by Council"
+  }
+ ],
+ "votes": [
+  {
+   "event_item_id": 440111,
+   "person_id": 7814,
+   "person_name": "Linda Lee",
+   "vote_value": "Affirmative",
+   "matter_id": 79146
+  },
+  {
+   "event_item_id": 440111,
+   "person_id": 7804,
+   "person_name": "Shaun Abreu",
+   "vote_value": "Affirmative",
+   "matter_id": 79146
+  },
+  {
+   "event_item_id": 440111,
+   "person_id": 7896,
+   "person_name": "Shirley Aldebol",
+   "vote_value": "Affirmative",
+   "matter_id": 79146
+  },
+  {
+   "event_item_id": 440111,
+   "person_id": 7825,
+   "person_name": "Alexa Avilés",
+   "vote_value": "Affirmative",
+   "matter_id": 79146
+  },
+  {
+   "event_item_id": 440111,
+   "person_id": 7796,
+   "person_name": "Selvena N. Brooks-Powers",
+   "vote_value": "Affirmative",
+   "matter_id": 79146
+  },
+  {
+   "event_item_id": 440111,
+   "person_id": 7798,
+   "person_name": "Oswald J. Feliz",
+   "vote_value": "Affirmative",
+   "matter_id": 79146
+  },
+  {
+   "event_item_id": 440111,
+   "person_id": 5273,
+   "person_name": "James F. Gennaro",
+   "vote_value": "Absent",
+   "matter_id": 79146
+  },
+  {
+   "event_item_id": 440111,
+   "person_id": 7822,
+   "person_name": "Crystal Hudson",
+   "vote_value": "Affirmative",
+   "matter_id": 79146
+  },
+  {
+   "event_item_id": 440111,
+   "person_id": 7894,
+   "person_name": "Virginia Maloney",
+   "vote_value": "Affirmative",
+   "matter_id": 79146
+  },
+  {
+   "event_item_id": 440111,
+   "person_id": 7801,
+   "person_name": "Christopher Marte",
+   "vote_value": "Absent",
+   "matter_id": 79146
+  },
+  {
+   "event_item_id": 440111,
+   "person_id": 6272,
+   "person_name": "Darlene Mealy",
+   "vote_value": "Affirmative",
+   "matter_id": 79146
+  },
+  {
+   "event_item_id": 440111,
+   "person_id": 7887,
+   "person_name": "Frank Morano",
+   "vote_value": "Negative",
+   "matter_id": 79146
+  },
+  {
+   "event_item_id": 440111,
+   "person_id": 7829,
+   "person_name": "Mercedes Narcisse",
+   "vote_value": "Affirmative",
+   "matter_id": 79146
+  },
+  {
+   "event_item_id": 440111,
+   "person_id": 7820,
+   "person_name": "Lincoln Restler",
+   "vote_value": "Affirmative",
+   "matter_id": 79146
+  },
+  {
+   "event_item_id": 440111,
+   "person_id": 7897,
+   "person_name": "Justin E. Sanchez",
+   "vote_value": "Affirmative",
+   "matter_id": 79146
+  },
+  {
+   "event_item_id": 440111,
+   "person_id": 7817,
+   "person_name": "Nantasha M. Williams",
+   "vote_value": "Affirmative",
+   "matter_id": 79146
+  },
+  {
+   "event_item_id": 440111,
+   "person_id": 7900,
+   "person_name": "Phil Wong",
+   "vote_value": "Affirmative",
+   "matter_id": 79146
+  },
+  {
+   "event_item_id": 440128,
+   "person_id": 7803,
+   "person_name": "Julie Menin",
+   "vote_value": "Affirmative",
+   "matter_id": 79146
+  },
+  {
+   "event_item_id": 440128,
+   "person_id": 7804,
+   "person_name": "Shaun Abreu",
+   "vote_value": "Affirmative",
+   "matter_id": 79146
+  },
+  {
+   "event_item_id": 440128,
+   "person_id": 7896,
+   "person_name": "Shirley Aldebol",
+   "vote_value": "Affirmative",
+   "matter_id": 79146
+  },
+  {
+   "event_item_id": 440128,
+   "person_id": 7819,
+   "person_name": "Joann Ariola",
+   "vote_value": "Negative",
+   "matter_id": 79146
+  },
+  {
+   "event_item_id": 440128,
+   "person_id": 7825,
+   "person_name": "Alexa Avilés",
+   "vote_value": "Affirmative",
+   "matter_id": 79146
+  },
+  {
+   "event_item_id": 440128,
+   "person_id": 7864,
+   "person_name": "Chris Banks",
+   "vote_value": "Affirmative",
+   "matter_id": 79146
+  },
+  {
+   "event_item_id": 440128,
+   "person_id": 5259,
+   "person_name": "Gale A. Brewer",
+   "vote_value": "Affirmative",
+   "matter_id": 79146
+  },
+  {
+   "event_item_id": 440128,
+   "person_id": 7796,
+   "person_name": "Selvena N. Brooks-Powers",
+   "vote_value": "Affirmative",
+   "matter_id": 79146
+  },
+  {
+   "event_item_id": 440128,
+   "person_id": 7813,
+   "person_name": "Tiffany L. Cabán",
+   "vote_value": "Affirmative",
+   "matter_id": 79146
+  },
+  {
+   "event_item_id": 440128,
+   "person_id": 7833,
+   "person_name": "David M. Carr",
+   "vote_value": "Negative",
+   "matter_id": 79146
+  },
+  {
+   "event_item_id": 440128,
+   "person_id": 7806,
+   "person_name": "Carmen N. De La Rosa",
+   "vote_value": "Affirmative",
+   "matter_id": 79146
+  },
+  {
+   "event_item_id": 440128,
+   "person_id": 7799,
+   "person_name": "Eric Dinowitz",
+   "vote_value": "Affirmative",
+   "matter_id": 79146
+  },
+  {
+   "event_item_id": 440128,
+   "person_id": 7895,
+   "person_name": "Elsie Encarnación",
+   "vote_value": "Affirmative",
+   "matter_id": 79146
+  },
+  {
+   "event_item_id": 440128,
+   "person_id": 7893,
+   "person_name": "Harvey D. Epstein",
+   "vote_value": "Affirmative",
+   "matter_id": 79146
+  },
+  {
+   "event_item_id": 440128,
+   "person_id": 7810,
+   "person_name": "Amanda C. Farías",
+   "vote_value": "Affirmative",
+   "matter_id": 79146
+  },
+  {
+   "event_item_id": 440128,
+   "person_id": 5289,
+   "person_name": "Simcha Felder",
+   "vote_value": "Affirmative",
+   "matter_id": 79146
+  },
+  {
+   "event_item_id": 440128,
+   "person_id": 7798,
+   "person_name": "Oswald J. Feliz",
+   "vote_value": "Affirmative",
+   "matter_id": 79146
+  },
+  {
+   "event_item_id": 440128,
+   "person_id": 5273,
+   "person_name": "James F. Gennaro",
+   "vote_value": "Affirmative",
+   "matter_id": 79146
+  },
+  {
+   "event_item_id": 440128,
+   "person_id": 7821,
+   "person_name": "Jennifer Gutiérrez",
+   "vote_value": "Affirmative",
+   "matter_id": 79146
+  },
+  {
+   "event_item_id": 440128,
+   "person_id": 7826,
+   "person_name": "Shahana K. Hanif",
+   "vote_value": "Affirmative",
+   "matter_id": 79146
+  },
+  {
+   "event_item_id": 440128,
+   "person_id": 7899,
+   "person_name": "Ty Hankerson",
+   "vote_value": "Affirmative",
+   "matter_id": 79146
+  },
+  {
+   "event_item_id": 440128,
+   "person_id": 7832,
+   "person_name": "Kamillah Hanks",
+   "vote_value": "Affirmative",
+   "matter_id": 79146
+  },
+  {
+   "event_item_id": 440128,
+   "person_id": 7822,
+   "person_name": "Crystal Hudson",
+   "vote_value": "Affirmative",
+   "matter_id": 79146
+  },
+  {
+   "event_item_id": 440128,
+   "person_id": 7827,
+   "person_name": "Rita C. Joseph",
+   "vote_value": "Affirmative",
+   "matter_id": 79146
+  },
+  {
+   "event_item_id": 440128,
+   "person_id": 7815,
+   "person_name": "Shekar Krishnan",
+   "vote_value": "Affirmative",
+   "matter_id": 79146
+  },
+  {
+   "event_item_id": 440128,
+   "person_id": 7814,
+   "person_name": "Linda Lee",
+   "vote_value": "Affirmative",
+   "matter_id": 79146
+  },
+  {
+   "event_item_id": 440128,
+   "person_id": 7785,
+   "person_name": "Farah N. Louis",
+   "vote_value": "Affirmative",
+   "matter_id": 79146
+  },
+  {
+   "event_item_id": 440128,
+   "person_id": 7894,
+   "person_name": "Virginia Maloney",
+   "vote_value": "Affirmative",
+   "matter_id": 79146
+  },
+  {
+   "event_item_id": 440128,
+   "person_id": 7801,
+   "person_name": "Christopher Marte",
+   "vote_value": "Affirmative",
+   "matter_id": 79146
+  },
+  {
+   "event_item_id": 440128,
+   "person_id": 6272,
+   "person_name": "Darlene Mealy",
+   "vote_value": "Affirmative",
+   "matter_id": 79146
+  },
+  {
+   "event_item_id": 440128,
+   "person_id": 7887,
+   "person_name": "Frank Morano",
+   "vote_value": "Negative",
+   "matter_id": 79146
+  },
+  {
+   "event_item_id": 440128,
+   "person_id": 7829,
+   "person_name": "Mercedes Narcisse",
+   "vote_value": "Affirmative",
+   "matter_id": 79146
+  },
+  {
+   "event_item_id": 440128,
+   "person_id": 7824,
+   "person_name": "Sandy Nurse",
+   "vote_value": "Affirmative",
+   "matter_id": 79146
+  },
+  {
+   "event_item_id": 440128,
+   "person_id": 7823,
+   "person_name": "Chi A. Ossé",
+   "vote_value": "Affirmative",
+   "matter_id": 79146
+  },
+  {
+   "event_item_id": 440128,
+   "person_id": 7811,
+   "person_name": "Vickie Paladino",
+   "vote_value": "Negative",
+   "matter_id": 79146
+  },
+  {
+   "event_item_id": 440128,
+   "person_id": 7820,
+   "person_name": "Lincoln Restler",
+   "vote_value": "Affirmative",
+   "matter_id": 79146
+  },
+  {
+   "event_item_id": 440128,
+   "person_id": 7794,
+   "person_name": "Kevin C. Riley",
+   "vote_value": "Affirmative",
+   "matter_id": 79146
+  },
+  {
+   "event_item_id": 440128,
+   "person_id": 7866,
+   "person_name": "Yusef Salaam",
+   "vote_value": "Affirmative",
+   "matter_id": 79146
+  },
+  {
+   "event_item_id": 440128,
+   "person_id": 7808,
+   "person_name": "Pierina Ana Sanchez",
+   "vote_value": "Affirmative",
+   "matter_id": 79146
+  },
+  {
+   "event_item_id": 440128,
+   "person_id": 7897,
+   "person_name": "Justin E. Sanchez",
+   "vote_value": "Affirmative",
+   "matter_id": 79146
+  },
+  {
+   "event_item_id": 440128,
+   "person_id": 7901,
+   "person_name": "Kayla Santosuosso",
+   "vote_value": "Affirmative",
+   "matter_id": 79146
+  },
+  {
+   "event_item_id": 440128,
+   "person_id": 7818,
+   "person_name": "Lynn C. Schulman",
+   "vote_value": "Affirmative",
+   "matter_id": 79146
+  },
+  {
+   "event_item_id": 440128,
+   "person_id": 7809,
+   "person_name": "Althea V.  Stevens",
+   "vote_value": "Negative",
+   "matter_id": 79146
+  },
+  {
+   "event_item_id": 440128,
+   "person_id": 7898,
+   "person_name": "Shanel Thomas-Henry",
+   "vote_value": "Affirmative",
+   "matter_id": 79146
+  },
+  {
+   "event_item_id": 440128,
+   "person_id": 7812,
+   "person_name": "Sandra Ung",
+   "vote_value": "Affirmative",
+   "matter_id": 79146
+  },
+  {
+   "event_item_id": 440128,
+   "person_id": 7831,
+   "person_name": "Inna Vernikov",
+   "vote_value": "Negative",
+   "matter_id": 79146
+  },
+  {
+   "event_item_id": 440128,
+   "person_id": 7817,
+   "person_name": "Nantasha M. Williams",
+   "vote_value": "Affirmative",
+   "matter_id": 79146
+  },
+  {
+   "event_item_id": 440128,
+   "person_id": 7874,
+   "person_name": "Carl Wilson",
+   "vote_value": "Affirmative",
+   "matter_id": 79146
+  },
+  {
+   "event_item_id": 440128,
+   "person_id": 7816,
+   "person_name": "Julie Won",
+   "vote_value": "Affirmative",
+   "matter_id": 79146
+  },
+  {
+   "event_item_id": 440128,
+   "person_id": 7900,
+   "person_name": "Phil Wong",
+   "vote_value": "Affirmative",
+   "matter_id": 79146
+  },
+  {
+   "event_item_id": 440128,
+   "person_id": 7867,
+   "person_name": "Susan Zhuang",
+   "vote_value": "Affirmative",
+   "matter_id": 79146
+  }
+ ],
+ "matter_history": [
+  {
+   "matter_id": 79146,
+   "event_item_id": 440082,
+   "action_name": "Hearing on P-C Item by Comm",
+   "action_date": "2026-06-30T15:30:00",
+   "body_name": "Committee on Finance",
+   "event_id": 22597,
+   "passed_flag": null
+  },
+  {
+   "matter_id": 79146,
+   "event_item_id": 440111,
+   "action_name": "P-C Item Approved by Comm",
+   "action_date": "2026-06-30T15:30:00",
+   "body_name": "Committee on Finance",
+   "event_id": 22597,
+   "passed_flag": "Pass"
+  },
+  {
+   "matter_id": 79146,
+   "event_item_id": 439914,
+   "action_name": "Introduced by Council",
+   "action_date": "2026-06-30T17:00:00",
+   "body_name": "City Council",
+   "event_id": null,
+   "passed_flag": null
+  },
+  {
+   "matter_id": 79146,
+   "event_item_id": 440128,
+   "action_name": "Approved, by Council",
+   "action_date": "2026-06-30T17:05:00",
+   "body_name": "City Council",
+   "event_id": 22592,
+   "passed_flag": "Pass"
+  }
+ ],
+ "people": [
+  {
+   "person_id": 7794,
+   "full_name": "Kevin C. Riley",
+   "first_name": "Kevin C.",
+   "last_name": "Riley",
+   "active_flag": 1
+  },
+  {
+   "person_id": 7806,
+   "full_name": "Carmen N. De La Rosa",
+   "first_name": "Carmen N. ",
+   "last_name": "De La Rosa",
+   "active_flag": 1
+  },
+  {
+   "person_id": 7816,
+   "full_name": "Julie Won",
+   "first_name": "Julie",
+   "last_name": "Won",
+   "active_flag": 1
+  },
+  {
+   "person_id": 7821,
+   "full_name": "Jennifer Gutiérrez",
+   "first_name": "Jennifer",
+   "last_name": "Gutiérrez",
+   "active_flag": 1
+  },
+  {
+   "person_id": 7826,
+   "full_name": "Shahana K. Hanif",
+   "first_name": "Shahana K.",
+   "last_name": "Hanif",
+   "active_flag": 1
+  }
+ ],
+ "office_records": [
+  {
+   "record_id": 4387,
+   "person_id": 7794,
+   "body_id": 1,
+   "body_name": "City Council",
+   "body_kind": "council",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2021-01-06",
+   "end": "2021-12-31"
+  },
+  {
+   "record_id": 4388,
+   "person_id": 7794,
+   "body_id": 5257,
+   "body_name": "Democratic Conference of the Council of the City of New York",
+   "body_kind": "conference",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2021-01-06",
+   "end": "2021-12-31"
+  },
+  {
+   "record_id": 4393,
+   "person_id": 7794,
+   "body_id": 5261,
+   "body_name": "Subcommittee on Landmarks, Public Sitings and Dispositions",
+   "body_kind": "committee",
+   "title": "CHAIRPERSON",
+   "member_type": "CHAIR",
+   "role": "chair",
+   "start": "2021-01-06",
+   "end": "2021-12-31"
+  },
+  {
+   "record_id": 4394,
+   "person_id": 7794,
+   "body_id": 9,
+   "body_name": "Committee on Education",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2021-01-06",
+   "end": "2021-12-31"
+  },
+  {
+   "record_id": 4396,
+   "person_id": 7794,
+   "body_id": 17,
+   "body_name": "Committee on Land Use",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2021-01-06",
+   "end": "2021-12-31"
+  },
+  {
+   "record_id": 4401,
+   "person_id": 7794,
+   "body_id": 5237,
+   "body_name": "Committee on Criminal Justice",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2021-01-06",
+   "end": "2021-12-31"
+  },
+  {
+   "record_id": 4404,
+   "person_id": 7794,
+   "body_id": 5243,
+   "body_name": "Committee on Mental Health, Disabilities and Addiction",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2021-01-06",
+   "end": "2021-12-31"
+  },
+  {
+   "record_id": 4406,
+   "person_id": 7794,
+   "body_id": 5106,
+   "body_name": "Committee on Parks and Recreation",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2021-01-06",
+   "end": "2021-12-31"
+  },
+  {
+   "record_id": 4407,
+   "person_id": 7794,
+   "body_id": 5212,
+   "body_name": "Committee on Public Housing",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2021-01-06",
+   "end": "2021-12-31"
+  },
+  {
+   "record_id": 4408,
+   "person_id": 7794,
+   "body_id": 5108,
+   "body_name": "Committee on Sanitation and Solid Waste Management",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2021-01-06",
+   "end": "2021-12-31"
+  },
+  {
+   "record_id": 4409,
+   "person_id": 7794,
+   "body_id": 24,
+   "body_name": "Committee on Youth Services",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2021-01-06",
+   "end": "2021-12-31"
+  },
+  {
+   "record_id": 4411,
+   "person_id": 7794,
+   "body_id": 19,
+   "body_name": "Committee on Public Safety",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2021-01-06",
+   "end": "2021-12-31"
+  },
+  {
+   "record_id": 4511,
+   "person_id": 7794,
+   "body_id": 1,
+   "body_name": "City Council",
+   "body_kind": "council",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2022-01-01",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 4571,
+   "person_id": 7794,
+   "body_id": 5257,
+   "body_name": "Democratic Conference of the Council of the City of New York",
+   "body_kind": "conference",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2022-01-01",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 4670,
+   "person_id": 7794,
+   "body_id": 7,
+   "body_name": "Committee on Economic Development",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2022-01-20",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 4702,
+   "person_id": 7794,
+   "body_id": 34,
+   "body_name": "Subcommittee on Zoning and Franchises",
+   "body_kind": "committee",
+   "title": "CHAIRPERSON",
+   "member_type": "CHAIR",
+   "role": "chair",
+   "start": "2022-01-20",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 4717,
+   "person_id": 7794,
+   "body_id": 5239,
+   "body_name": "Committee on Fire and Emergency Management",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2022-01-20",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 4726,
+   "person_id": 7794,
+   "body_id": 12,
+   "body_name": "Committee on General Welfare",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2022-01-20",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 4783,
+   "person_id": 7794,
+   "body_id": 17,
+   "body_name": "Committee on Land Use",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2022-01-20",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 4903,
+   "person_id": 7794,
+   "body_id": 5244,
+   "body_name": "Committee on Women and Gender Equity",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2022-01-20",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 4909,
+   "person_id": 7794,
+   "body_id": 24,
+   "body_name": "Committee on Youth Services",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2022-01-20",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 4970,
+   "person_id": 7794,
+   "body_id": 5281,
+   "body_name": "Caucus - Black, Latino and Asian Caucus",
+   "body_kind": "caucus",
+   "title": "Co-Chair",
+   "member_type": "CHAIR",
+   "role": "chair",
+   "start": "2022-01-01",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 5018,
+   "person_id": 7794,
+   "body_id": 5285,
+   "body_name": "Caucus - Progressive Caucus",
+   "body_kind": "caucus",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2022-01-01",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 5109,
+   "person_id": 7794,
+   "body_id": 5224,
+   "body_name": "Committee of the Whole",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2022-01-05",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 5203,
+   "person_id": 7794,
+   "body_id": 5292,
+   "body_name": "Bronx Delegation of the New York City Council",
+   "body_kind": "delegation",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2022-01-01",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 5248,
+   "person_id": 7794,
+   "body_id": 1,
+   "body_name": "City Council",
+   "body_kind": "council",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2024-01-01",
+   "end": "2025-12-31"
+  },
+  {
+   "record_id": 5301,
+   "person_id": 7794,
+   "body_id": 5257,
+   "body_name": "Democratic Conference of the Council of the City of New York",
+   "body_kind": "conference",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2024-01-01",
+   "end": "2025-12-31"
+  },
+  {
+   "record_id": 5340,
+   "person_id": 7794,
+   "body_id": 34,
+   "body_name": "Subcommittee on Zoning and Franchises",
+   "body_kind": "committee",
+   "title": "CHAIRPERSON",
+   "member_type": "CHAIR",
+   "role": "chair",
+   "start": "2024-01-18",
+   "end": "2025-12-31"
+  },
+  {
+   "record_id": 5355,
+   "person_id": 7794,
+   "body_id": 17,
+   "body_name": "Committee on Land Use",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2024-01-18",
+   "end": "2025-12-31"
+  },
+  {
+   "record_id": 5373,
+   "person_id": 7794,
+   "body_id": 5235,
+   "body_name": "Committee on Civil and Human Rights",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2024-01-18",
+   "end": "2025-12-31"
+  },
+  {
+   "record_id": 5418,
+   "person_id": 7794,
+   "body_id": 7,
+   "body_name": "Committee on Economic Development",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2024-01-18",
+   "end": "2025-12-31"
+  },
+  {
+   "record_id": 5464,
+   "person_id": 7794,
+   "body_id": 5239,
+   "body_name": "Committee on Fire and Emergency Management",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2024-01-18",
+   "end": "2025-12-31"
+  },
+  {
+   "record_id": 5474,
+   "person_id": 7794,
+   "body_id": 12,
+   "body_name": "Committee on General Welfare",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2024-01-18",
+   "end": "2025-12-31"
+  },
+  {
+   "record_id": 5625,
+   "person_id": 7794,
+   "body_id": 5244,
+   "body_name": "Committee on Women and Gender Equity",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2024-01-18",
+   "end": "2025-12-31"
+  },
+  {
+   "record_id": 5652,
+   "person_id": 7794,
+   "body_id": 5292,
+   "body_name": "Bronx Delegation of the New York City Council",
+   "body_kind": "delegation",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2024-01-01",
+   "end": "2025-12-31"
+  },
+  {
+   "record_id": 5709,
+   "person_id": 7794,
+   "body_id": 5224,
+   "body_name": "Committee of the Whole",
+   "body_kind": "committee",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2024-01-01",
+   "end": "2025-12-31"
+  },
+  {
+   "record_id": 5836,
+   "person_id": 7794,
+   "body_id": 1,
+   "body_name": "City Council",
+   "body_kind": "council",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2026-01-01",
+   "end": "2029-12-31"
+  },
+  {
+   "record_id": 5855,
+   "person_id": 7794,
+   "body_id": 20,
+   "body_name": "Committee on Rules, Privileges and Elections",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2026-01-07",
+   "end": "2026-01-15"
+  },
+  {
+   "record_id": 5921,
+   "person_id": 7794,
+   "body_id": 7,
+   "body_name": "Committee on Economic Development",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2026-01-15",
+   "end": "2029-12-31"
+  },
+  {
+   "record_id": 6009,
+   "person_id": 7794,
+   "body_id": 17,
+   "body_name": "Committee on Land Use",
+   "body_kind": "committee",
+   "title": "CHAIRPERSON",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "chair",
+   "start": "2026-01-15",
+   "end": "2029-12-31"
+  },
+  {
+   "record_id": 6035,
+   "person_id": 7794,
+   "body_id": 5107,
+   "body_name": "Committee on Oversight and Investigations",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2026-01-15",
+   "end": "2029-12-31"
+  },
+  {
+   "record_id": 6147,
+   "person_id": 7794,
+   "body_id": 16,
+   "body_name": "Committee on Housing and Buildings",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2026-01-15",
+   "end": "2029-12-31"
+  },
+  {
+   "record_id": 6170,
+   "person_id": 7794,
+   "body_id": 5127,
+   "body_name": "Committee on Rules, Privileges, Elections, Standards and Ethics",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2026-01-16",
+   "end": "2029-12-31"
+  },
+  {
+   "record_id": 6175,
+   "person_id": 7794,
+   "body_id": 5313,
+   "body_name": "Subcommittee on Early Childhood Education",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2026-01-30",
+   "end": "2029-12-31"
+  },
+  {
+   "record_id": 6180,
+   "person_id": 7794,
+   "body_id": 5213,
+   "body_name": "Committee on Technology",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2026-01-30",
+   "end": "2029-12-31"
+  },
+  {
+   "record_id": 6260,
+   "person_id": 7794,
+   "body_id": 5281,
+   "body_name": "Caucus - Black, Latino and Asian Caucus",
+   "body_kind": "caucus",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2026-06-11",
+   "end": "2029-12-31"
+  },
+  {
+   "record_id": 6411,
+   "person_id": 7794,
+   "body_id": 5224,
+   "body_name": "Committee of the Whole",
+   "body_kind": "committee",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2026-01-01",
+   "end": "2029-12-31"
+  },
+  {
+   "record_id": 6430,
+   "person_id": 7794,
+   "body_id": 5292,
+   "body_name": "Bronx Delegation of the New York City Council",
+   "body_kind": "delegation",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2026-01-01",
+   "end": "2029-12-31"
+  },
+  {
+   "record_id": 4485,
+   "person_id": 7806,
+   "body_id": 1,
+   "body_name": "City Council",
+   "body_kind": "council",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2022-01-01",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 4546,
+   "person_id": 7806,
+   "body_id": 5257,
+   "body_name": "Democratic Conference of the Council of the City of New York",
+   "body_kind": "conference",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2022-01-01",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 4623,
+   "person_id": 7806,
+   "body_id": 4,
+   "body_name": "Committee on Civil Service and Labor",
+   "body_kind": "committee",
+   "title": "CHAIRPERSON",
+   "member_type": "CHAIR",
+   "role": "chair",
+   "start": "2022-01-20",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 4676,
+   "person_id": 7806,
+   "body_id": 9,
+   "body_name": "Committee on Education",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2022-01-20",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 4712,
+   "person_id": 7806,
+   "body_id": 5239,
+   "body_name": "Committee on Fire and Emergency Management",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2022-01-20",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 4766,
+   "person_id": 7806,
+   "body_id": 5119,
+   "body_name": "Committee on Immigration",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2022-01-20",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 4818,
+   "person_id": 7806,
+   "body_id": 5212,
+   "body_name": "Committee on Public Housing",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2022-01-20",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 4830,
+   "person_id": 7806,
+   "body_id": 19,
+   "body_name": "Committee on Public Safety",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2022-01-20",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 4870,
+   "person_id": 7806,
+   "body_id": 22,
+   "body_name": "Committee on State and Federal Legislation",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2022-01-20",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 4919,
+   "person_id": 7806,
+   "body_id": 5261,
+   "body_name": "Subcommittee on Landmarks, Public Sitings and Dispositions",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2022-01-20",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 4979,
+   "person_id": 7806,
+   "body_id": 5281,
+   "body_name": "Caucus - Black, Latino and Asian Caucus",
+   "body_kind": "caucus",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2022-01-01",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 5008,
+   "person_id": 7806,
+   "body_id": 5285,
+   "body_name": "Caucus - Progressive Caucus",
+   "body_kind": "caucus",
+   "title": "Vice Co-Chair",
+   "member_type": "CHAIR",
+   "role": "vice_chair",
+   "start": "2022-01-01",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 5047,
+   "person_id": 7806,
+   "body_id": 5286,
+   "body_name": "Caucus - Women's Caucus",
+   "body_kind": "caucus",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2022-01-01",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 5083,
+   "person_id": 7806,
+   "body_id": 5224,
+   "body_name": "Committee of the Whole",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2022-01-05",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 5142,
+   "person_id": 7806,
+   "body_id": 5288,
+   "body_name": "Manhattan Delegation of the New York City Council",
+   "body_kind": "delegation",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2022-01-01",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 5223,
+   "person_id": 7806,
+   "body_id": 1,
+   "body_name": "City Council",
+   "body_kind": "council",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2024-01-01",
+   "end": "2025-12-31"
+  },
+  {
+   "record_id": 5278,
+   "person_id": 7806,
+   "body_id": 5257,
+   "body_name": "Democratic Conference of the Council of the City of New York",
+   "body_kind": "conference",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2024-01-01",
+   "end": "2025-12-31"
+  },
+  {
+   "record_id": 5375,
+   "person_id": 7806,
+   "body_id": 4,
+   "body_name": "Committee on Civil Service and Labor",
+   "body_kind": "committee",
+   "title": "CHAIRPERSON",
+   "member_type": "CHAIR",
+   "role": "chair",
+   "start": "2024-01-18",
+   "end": "2025-12-31"
+  },
+  {
+   "record_id": 5461,
+   "person_id": 7806,
+   "body_id": 5239,
+   "body_name": "Committee on Fire and Emergency Management",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2024-01-18",
+   "end": "2025-12-31"
+  },
+  {
+   "record_id": 5488,
+   "person_id": 7806,
+   "body_id": 14,
+   "body_name": "Committee on Health",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2024-01-18",
+   "end": "2025-12-31"
+  },
+  {
+   "record_id": 5518,
+   "person_id": 7806,
+   "body_id": 5119,
+   "body_name": "Committee on Immigration",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2024-01-18",
+   "end": "2025-12-31"
+  },
+  {
+   "record_id": 5560,
+   "person_id": 7806,
+   "body_id": 19,
+   "body_name": "Committee on Public Safety",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2024-01-18",
+   "end": "2025-12-31"
+  },
+  {
+   "record_id": 5611,
+   "person_id": 7806,
+   "body_id": 5268,
+   "body_name": "Committee on Transportation and Infrastructure",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2024-01-18",
+   "end": "2025-12-31"
+  },
+  {
+   "record_id": 5663,
+   "person_id": 7806,
+   "body_id": 5288,
+   "body_name": "Manhattan Delegation of the New York City Council",
+   "body_kind": "delegation",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2024-01-01",
+   "end": "2025-12-31"
+  },
+  {
+   "record_id": 5707,
+   "person_id": 7806,
+   "body_id": 5224,
+   "body_name": "Committee of the Whole",
+   "body_kind": "committee",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2024-01-01",
+   "end": "2025-12-31"
+  },
+  {
+   "record_id": 5809,
+   "person_id": 7806,
+   "body_id": 1,
+   "body_name": "City Council",
+   "body_kind": "council",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2026-01-01",
+   "end": "2029-12-31"
+  },
+  {
+   "record_id": 5888,
+   "person_id": 7806,
+   "body_id": 5269,
+   "body_name": "Committee on Consumer and Worker Protection",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2026-01-15",
+   "end": "2029-12-31"
+  },
+  {
+   "record_id": 5955,
+   "person_id": 7806,
+   "body_id": 5239,
+   "body_name": "Committee on Fire and Emergency Management",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2026-01-15",
+   "end": "2029-12-31"
+  },
+  {
+   "record_id": 6091,
+   "person_id": 7806,
+   "body_id": 5213,
+   "body_name": "Committee on Technology",
+   "body_kind": "committee",
+   "title": "CHAIRPERSON",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "chair",
+   "start": "2026-01-15",
+   "end": "2029-12-31"
+  },
+  {
+   "record_id": 6106,
+   "person_id": 7806,
+   "body_id": 5122,
+   "body_name": "Committee on Veterans",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2026-01-15",
+   "end": "2029-12-31"
+  },
+  {
+   "record_id": 6127,
+   "person_id": 7806,
+   "body_id": 5312,
+   "body_name": "Committee on Disabilities",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2026-01-15",
+   "end": "2026-05-14"
+  },
+  {
+   "record_id": 6135,
+   "person_id": 7806,
+   "body_id": 9,
+   "body_name": "Committee on Education",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2026-01-15",
+   "end": "2029-12-31"
+  },
+  {
+   "record_id": 6226,
+   "person_id": 7806,
+   "body_id": 14,
+   "body_name": "Committee on Health",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2026-05-15",
+   "end": "2029-12-31"
+  },
+  {
+   "record_id": 6245,
+   "person_id": 7806,
+   "body_id": 5281,
+   "body_name": "Caucus - Black, Latino and Asian Caucus",
+   "body_kind": "caucus",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2026-06-11",
+   "end": "2029-12-31"
+  },
+  {
+   "record_id": 6318,
+   "person_id": 7806,
+   "body_id": 5285,
+   "body_name": "Caucus - Progressive Caucus",
+   "body_kind": "caucus",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2026-06-11",
+   "end": "2029-12-31"
+  },
+  {
+   "record_id": 6344,
+   "person_id": 7806,
+   "body_id": 5286,
+   "body_name": "Caucus - Women's Caucus",
+   "body_kind": "caucus",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2026-06-11",
+   "end": "2029-12-31"
+  },
+  {
+   "record_id": 6375,
+   "person_id": 7806,
+   "body_id": 5224,
+   "body_name": "Committee of the Whole",
+   "body_kind": "committee",
+   "title": "Co-Chair",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "chair",
+   "start": "2026-01-01",
+   "end": "2029-12-31"
+  },
+  {
+   "record_id": 4520,
+   "person_id": 7816,
+   "body_id": 1,
+   "body_name": "City Council",
+   "body_kind": "council",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2022-01-01",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 4580,
+   "person_id": 7816,
+   "body_id": 5257,
+   "body_name": "Democratic Conference of the Council of the City of New York",
+   "body_kind": "conference",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2022-01-01",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 4593,
+   "person_id": 7816,
+   "body_id": 20,
+   "body_name": "Committee on Rules, Privileges and Elections",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2022-01-05",
+   "end": "2022-01-20"
+  },
+  {
+   "record_id": 4622,
+   "person_id": 7816,
+   "body_id": 11,
+   "body_name": "Committee on Finance",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2022-01-20",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 4642,
+   "person_id": 7816,
+   "body_id": 5269,
+   "body_name": "Committee on Consumer and Worker Protection",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2022-01-20",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 4643,
+   "person_id": 7816,
+   "body_id": 6,
+   "body_name": "Committee on Contracts",
+   "body_kind": "committee",
+   "title": "CHAIRPERSON",
+   "member_type": "CHAIR",
+   "role": "chair",
+   "start": "2022-01-20",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 4772,
+   "person_id": 7816,
+   "body_id": 5119,
+   "body_name": "Committee on Immigration",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2022-01-20",
+   "end": "2022-02-24"
+  },
+  {
+   "record_id": 4801,
+   "person_id": 7816,
+   "body_id": 5107,
+   "body_name": "Committee on Oversight and Investigations",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2022-01-20",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 4824,
+   "person_id": 7816,
+   "body_id": 5212,
+   "body_name": "Committee on Public Housing",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2022-01-20",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 4878,
+   "person_id": 7816,
+   "body_id": 5213,
+   "body_name": "Committee on Technology",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2022-01-20",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 4891,
+   "person_id": 7816,
+   "body_id": 5268,
+   "body_name": "Committee on Transportation and Infrastructure",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2022-01-20",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 4988,
+   "person_id": 7816,
+   "body_id": 5281,
+   "body_name": "Caucus - Black, Latino and Asian Caucus",
+   "body_kind": "caucus",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2022-01-01",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 5025,
+   "person_id": 7816,
+   "body_id": 5285,
+   "body_name": "Caucus - Progressive Caucus",
+   "body_kind": "caucus",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2022-01-01",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 5055,
+   "person_id": 7816,
+   "body_id": 5286,
+   "body_name": "Caucus - Women's Caucus",
+   "body_kind": "caucus",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2022-01-01",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 5119,
+   "person_id": 7816,
+   "body_id": 5224,
+   "body_name": "Committee of the Whole",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2022-01-05",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 5151,
+   "person_id": 7816,
+   "body_id": 5289,
+   "body_name": "Queens Delegation of the New York City Council",
+   "body_kind": "delegation",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2022-01-01",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 5258,
+   "person_id": 7816,
+   "body_id": 1,
+   "body_name": "City Council",
+   "body_kind": "council",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2024-01-01",
+   "end": "2025-12-31"
+  },
+  {
+   "record_id": 5310,
+   "person_id": 7816,
+   "body_id": 5257,
+   "body_name": "Democratic Conference of the Council of the City of New York",
+   "body_kind": "conference",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2024-01-01",
+   "end": "2025-12-31"
+  },
+  {
+   "record_id": 5390,
+   "person_id": 7816,
+   "body_id": 5269,
+   "body_name": "Committee on Consumer and Worker Protection",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2024-01-18",
+   "end": "2025-10-09"
+  },
+  {
+   "record_id": 5391,
+   "person_id": 7816,
+   "body_id": 6,
+   "body_name": "Committee on Contracts",
+   "body_kind": "committee",
+   "title": "CHAIRPERSON",
+   "member_type": "CHAIR",
+   "role": "chair",
+   "start": "2024-01-18",
+   "end": "2025-12-31"
+  },
+  {
+   "record_id": 5459,
+   "person_id": 7816,
+   "body_id": 11,
+   "body_name": "Committee on Finance",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2024-01-18",
+   "end": "2025-12-31"
+  },
+  {
+   "record_id": 5537,
+   "person_id": 7816,
+   "body_id": 5107,
+   "body_name": "Committee on Oversight and Investigations",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2024-01-18",
+   "end": "2025-12-31"
+  },
+  {
+   "record_id": 5555,
+   "person_id": 7816,
+   "body_id": 5212,
+   "body_name": "Committee on Public Housing",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2024-01-18",
+   "end": "2025-12-31"
+  },
+  {
+   "record_id": 5607,
+   "person_id": 7816,
+   "body_id": 5213,
+   "body_name": "Committee on Technology",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2024-01-18",
+   "end": "2025-12-31"
+  },
+  {
+   "record_id": 5616,
+   "person_id": 7816,
+   "body_id": 5268,
+   "body_name": "Committee on Transportation and Infrastructure",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2024-01-18",
+   "end": "2025-12-31"
+  },
+  {
+   "record_id": 5672,
+   "person_id": 7816,
+   "body_id": 5289,
+   "body_name": "Queens Delegation of the New York City Council",
+   "body_kind": "delegation",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2024-01-01",
+   "end": "2025-12-31"
+  },
+  {
+   "record_id": 5723,
+   "person_id": 7816,
+   "body_id": 5224,
+   "body_name": "Committee of the Whole",
+   "body_kind": "committee",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2024-01-01",
+   "end": "2025-12-31"
+  },
+  {
+   "record_id": 5847,
+   "person_id": 7816,
+   "body_id": 1,
+   "body_name": "City Council",
+   "body_kind": "council",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2026-01-01",
+   "end": "2029-12-31"
+  },
+  {
+   "record_id": 5896,
+   "person_id": 7816,
+   "body_id": 6,
+   "body_name": "Committee on Contracts",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2026-01-15",
+   "end": "2029-12-31"
+  },
+  {
+   "record_id": 6067,
+   "person_id": 7816,
+   "body_id": 5212,
+   "body_name": "Committee on Public Housing",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2026-01-15",
+   "end": "2029-12-31"
+  },
+  {
+   "record_id": 6095,
+   "person_id": 7816,
+   "body_id": 5213,
+   "body_name": "Committee on Technology",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2026-01-15",
+   "end": "2029-12-31"
+  },
+  {
+   "record_id": 6103,
+   "person_id": 7816,
+   "body_id": 5268,
+   "body_name": "Committee on Transportation and Infrastructure",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2026-01-15",
+   "end": "2029-12-31"
+  },
+  {
+   "record_id": 6122,
+   "person_id": 7816,
+   "body_id": 5311,
+   "body_name": "Committee to Combat Hate",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2026-01-15",
+   "end": "2029-12-31"
+  },
+  {
+   "record_id": 6134,
+   "person_id": 7816,
+   "body_id": 5313,
+   "body_name": "Subcommittee on Early Childhood Education",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2026-01-15",
+   "end": "2029-12-31"
+  },
+  {
+   "record_id": 6156,
+   "person_id": 7816,
+   "body_id": 5314,
+   "body_name": "Committee on Workforce Development",
+   "body_kind": "committee",
+   "title": "CHAIRPERSON",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "chair",
+   "start": "2026-01-15",
+   "end": "2029-12-31"
+  },
+  {
+   "record_id": 6235,
+   "person_id": 7816,
+   "body_id": 5281,
+   "body_name": "Caucus - Black, Latino and Asian Caucus",
+   "body_kind": "caucus",
+   "title": "Co-Chair",
+   "member_type": "CHAIR",
+   "role": "chair",
+   "start": "2026-06-11",
+   "end": "2029-12-31"
+  },
+  {
+   "record_id": 6274,
+   "person_id": 7816,
+   "body_id": 5282,
+   "body_name": "Caucus - Irish Caucus",
+   "body_kind": "caucus",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2026-06-11",
+   "end": "2029-12-31"
+  },
+  {
+   "record_id": 6292,
+   "person_id": 7816,
+   "body_id": 5318,
+   "body_name": "Caucus - Animal Welfare Caucus",
+   "body_kind": "caucus",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2026-06-11",
+   "end": "2029-12-31"
+  },
+  {
+   "record_id": 6334,
+   "person_id": 7816,
+   "body_id": 5285,
+   "body_name": "Caucus - Progressive Caucus",
+   "body_kind": "caucus",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2026-06-11",
+   "end": "2029-12-31"
+  },
+  {
+   "record_id": 6363,
+   "person_id": 7816,
+   "body_id": 5286,
+   "body_name": "Caucus - Women's Caucus",
+   "body_kind": "caucus",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2026-06-11",
+   "end": "2029-12-31"
+  },
+  {
+   "record_id": 6423,
+   "person_id": 7816,
+   "body_id": 5224,
+   "body_name": "Committee of the Whole",
+   "body_kind": "committee",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2026-01-01",
+   "end": "2029-12-31"
+  },
+  {
+   "record_id": 4491,
+   "person_id": 7821,
+   "body_id": 1,
+   "body_name": "City Council",
+   "body_kind": "council",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2022-01-01",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 4551,
+   "person_id": 7821,
+   "body_id": 5257,
+   "body_name": "Democratic Conference of the Council of the City of New York",
+   "body_kind": "conference",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2022-01-01",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 4668,
+   "person_id": 7821,
+   "body_id": 7,
+   "body_name": "Committee on Economic Development",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2022-01-20",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 4680,
+   "person_id": 7821,
+   "body_id": 9,
+   "body_name": "Committee on Education",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2022-01-20",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 4695,
+   "person_id": 7821,
+   "body_id": 10,
+   "body_name": "Committee on Environmental Protection",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2022-01-20",
+   "end": "2023-03-02"
+  },
+  {
+   "record_id": 4752,
+   "person_id": 7821,
+   "body_id": 5241,
+   "body_name": "Committee on Hospitals",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2022-01-20",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 4872,
+   "person_id": 7821,
+   "body_id": 22,
+   "body_name": "Committee on State and Federal Legislation",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2022-01-20",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 4874,
+   "person_id": 7821,
+   "body_id": 5213,
+   "body_name": "Committee on Technology",
+   "body_kind": "committee",
+   "title": "CHAIRPERSON",
+   "member_type": "CHAIR",
+   "role": "chair",
+   "start": "2022-01-20",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 4901,
+   "person_id": 7821,
+   "body_id": 5244,
+   "body_name": "Committee on Women and Gender Equity",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2022-01-20",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 4989,
+   "person_id": 7821,
+   "body_id": 5281,
+   "body_name": "Caucus - Black, Latino and Asian Caucus",
+   "body_kind": "caucus",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2022-01-01",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 5009,
+   "person_id": 7821,
+   "body_id": 5285,
+   "body_name": "Caucus - Progressive Caucus",
+   "body_kind": "caucus",
+   "title": "Vice Co-Chair",
+   "member_type": "CHAIR",
+   "role": "vice_chair",
+   "start": "2022-01-01",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 5060,
+   "person_id": 7821,
+   "body_id": 5286,
+   "body_name": "Caucus - Women's Caucus",
+   "body_kind": "caucus",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2022-01-01",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 5088,
+   "person_id": 7821,
+   "body_id": 5224,
+   "body_name": "Committee of the Whole",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2022-01-05",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 5169,
+   "person_id": 7821,
+   "body_id": 5290,
+   "body_name": "Committee on Environmental Protection, Resiliency and Waterfronts",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2023-03-02",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 5185,
+   "person_id": 7821,
+   "body_id": 5291,
+   "body_name": "Brooklyn Delegation of the New York City Council",
+   "body_kind": "delegation",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2022-01-01",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 5228,
+   "person_id": 7821,
+   "body_id": 1,
+   "body_name": "City Council",
+   "body_kind": "council",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2024-01-01",
+   "end": "2025-12-31"
+  },
+  {
+   "record_id": 5283,
+   "person_id": 7821,
+   "body_id": 5257,
+   "body_name": "Democratic Conference of the Council of the City of New York",
+   "body_kind": "conference",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2024-01-01",
+   "end": "2025-12-31"
+  },
+  {
+   "record_id": 5417,
+   "person_id": 7821,
+   "body_id": 7,
+   "body_name": "Committee on Economic Development",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2024-01-18",
+   "end": "2025-12-31"
+  },
+  {
+   "record_id": 5424,
+   "person_id": 7821,
+   "body_id": 9,
+   "body_name": "Committee on Education",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2024-01-18",
+   "end": "2025-12-31"
+  },
+  {
+   "record_id": 5481,
+   "person_id": 7821,
+   "body_id": 5293,
+   "body_name": "Committee on Governmental Operations, State & Federal Legislation",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2024-01-18",
+   "end": "2025-12-31"
+  },
+  {
+   "record_id": 5503,
+   "person_id": 7821,
+   "body_id": 5241,
+   "body_name": "Committee on Hospitals",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2024-01-18",
+   "end": "2025-12-31"
+  },
+  {
+   "record_id": 5603,
+   "person_id": 7821,
+   "body_id": 5213,
+   "body_name": "Committee on Technology",
+   "body_kind": "committee",
+   "title": "CHAIRPERSON",
+   "member_type": "CHAIR",
+   "role": "chair",
+   "start": "2024-01-18",
+   "end": "2025-12-31"
+  },
+  {
+   "record_id": 5624,
+   "person_id": 7821,
+   "body_id": 5244,
+   "body_name": "Committee on Women and Gender Equity",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2024-01-18",
+   "end": "2025-12-31"
+  },
+  {
+   "record_id": 5681,
+   "person_id": 7821,
+   "body_id": 5291,
+   "body_name": "Brooklyn Delegation of the New York City Council",
+   "body_kind": "delegation",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2024-01-01",
+   "end": "2025-12-31"
+  },
+  {
+   "record_id": 5730,
+   "person_id": 7821,
+   "body_id": 5224,
+   "body_name": "Committee of the Whole",
+   "body_kind": "committee",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2024-01-01",
+   "end": "2025-12-31"
+  },
+  {
+   "record_id": 5749,
+   "person_id": 7821,
+   "body_id": 5289,
+   "body_name": "Queens Delegation of the New York City Council",
+   "body_kind": "delegation",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2024-01-01",
+   "end": "2025-12-31"
+  },
+  {
+   "record_id": 5817,
+   "person_id": 7821,
+   "body_id": 1,
+   "body_name": "City Council",
+   "body_kind": "council",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2026-01-01",
+   "end": "2029-12-31"
+  },
+  {
+   "record_id": 5920,
+   "person_id": 7821,
+   "body_id": 7,
+   "body_name": "Committee on Economic Development",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2026-01-15",
+   "end": "2029-12-31"
+  },
+  {
+   "record_id": 5926,
+   "person_id": 7821,
+   "body_id": 9,
+   "body_name": "Committee on Education",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2026-01-15",
+   "end": "2029-12-31"
+  },
+  {
+   "record_id": 5996,
+   "person_id": 7821,
+   "body_id": 5241,
+   "body_name": "Committee on Hospitals",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2026-01-15",
+   "end": "2029-12-31"
+  },
+  {
+   "record_id": 6059,
+   "person_id": 7821,
+   "body_id": 19,
+   "body_name": "Committee on Public Safety",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2026-01-15",
+   "end": "2029-12-31"
+  },
+  {
+   "record_id": 6094,
+   "person_id": 7821,
+   "body_id": 5213,
+   "body_name": "Committee on Technology",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2026-01-15",
+   "end": "2029-12-31"
+  },
+  {
+   "record_id": 6112,
+   "person_id": 7821,
+   "body_id": 5244,
+   "body_name": "Committee on Women and Gender Equity",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2026-01-15",
+   "end": "2029-12-31"
+  },
+  {
+   "record_id": 6130,
+   "person_id": 7821,
+   "body_id": 5313,
+   "body_name": "Subcommittee on Early Childhood Education",
+   "body_kind": "committee",
+   "title": "CHAIRPERSON",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "chair",
+   "start": "2026-01-15",
+   "end": "2029-12-31"
+  },
+  {
+   "record_id": 6249,
+   "person_id": 7821,
+   "body_id": 5281,
+   "body_name": "Caucus - Black, Latino and Asian Caucus",
+   "body_kind": "caucus",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2026-06-11",
+   "end": "2026-12-31"
+  },
+  {
+   "record_id": 6322,
+   "person_id": 7821,
+   "body_id": 5285,
+   "body_name": "Caucus - Progressive Caucus",
+   "body_kind": "caucus",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2026-06-11",
+   "end": "2029-12-31"
+  },
+  {
+   "record_id": 6347,
+   "person_id": 7821,
+   "body_id": 5286,
+   "body_name": "Caucus - Women's Caucus",
+   "body_kind": "caucus",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2026-06-11",
+   "end": "2029-12-31"
+  },
+  {
+   "record_id": 6393,
+   "person_id": 7821,
+   "body_id": 5224,
+   "body_name": "Committee of the Whole",
+   "body_kind": "committee",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2026-01-01",
+   "end": "2029-12-31"
+  },
+  {
+   "record_id": 4492,
+   "person_id": 7826,
+   "body_id": 1,
+   "body_name": "City Council",
+   "body_kind": "council",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2022-01-01",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 4552,
+   "person_id": 7826,
+   "body_id": 5257,
+   "body_name": "Democratic Conference of the Council of the City of New York",
+   "body_kind": "conference",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2022-01-01",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 4653,
+   "person_id": 7826,
+   "body_id": 5237,
+   "body_name": "Committee on Criminal Justice",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2022-01-20",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 4661,
+   "person_id": 7826,
+   "body_id": 5105,
+   "body_name": "Committee on Cultural Affairs, Libraries and International Intergroup Relations",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2022-01-20",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 4681,
+   "person_id": 7826,
+   "body_id": 9,
+   "body_name": "Committee on Education",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2022-01-20",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 4733,
+   "person_id": 7826,
+   "body_id": 13,
+   "body_name": "Committee on Governmental Operations",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2022-01-20",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 4765,
+   "person_id": 7826,
+   "body_id": 5119,
+   "body_name": "Committee on Immigration",
+   "body_kind": "committee",
+   "title": "CHAIRPERSON",
+   "member_type": "CHAIR",
+   "role": "chair",
+   "start": "2022-01-20",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 4791,
+   "person_id": 7826,
+   "body_id": 5243,
+   "body_name": "Committee on Mental Health, Disabilities and Addiction",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2022-01-20",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 4994,
+   "person_id": 7826,
+   "body_id": 5281,
+   "body_name": "Caucus - Black, Latino and Asian Caucus",
+   "body_kind": "caucus",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2022-01-01",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 5007,
+   "person_id": 7826,
+   "body_id": 5285,
+   "body_name": "Caucus - Progressive Caucus",
+   "body_kind": "caucus",
+   "title": "Co-Chair",
+   "member_type": "CHAIR",
+   "role": "chair",
+   "start": "2022-01-01",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 5064,
+   "person_id": 7826,
+   "body_id": 5286,
+   "body_name": "Caucus - Women's Caucus",
+   "body_kind": "caucus",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2022-01-01",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 5089,
+   "person_id": 7826,
+   "body_id": 5224,
+   "body_name": "Committee of the Whole",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2022-01-05",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 5190,
+   "person_id": 7826,
+   "body_id": 5291,
+   "body_name": "Brooklyn Delegation of the New York City Council",
+   "body_kind": "delegation",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2022-01-01",
+   "end": "2023-12-31"
+  },
+  {
+   "record_id": 5229,
+   "person_id": 7826,
+   "body_id": 1,
+   "body_name": "City Council",
+   "body_kind": "council",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2024-01-01",
+   "end": "2025-12-31"
+  },
+  {
+   "record_id": 5284,
+   "person_id": 7826,
+   "body_id": 5257,
+   "body_name": "Democratic Conference of the Council of the City of New York",
+   "body_kind": "conference",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2024-01-01",
+   "end": "2025-12-31"
+  },
+  {
+   "record_id": 5400,
+   "person_id": 7826,
+   "body_id": 5237,
+   "body_name": "Committee on Criminal Justice",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2024-01-18",
+   "end": "2025-12-31"
+  },
+  {
+   "record_id": 5407,
+   "person_id": 7826,
+   "body_id": 5105,
+   "body_name": "Committee on Cultural Affairs, Libraries and International Intergroup Relations",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2024-01-18",
+   "end": "2025-12-31"
+  },
+  {
+   "record_id": 5425,
+   "person_id": 7826,
+   "body_id": 9,
+   "body_name": "Committee on Education",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2024-01-18",
+   "end": "2025-12-31"
+  },
+  {
+   "record_id": 5482,
+   "person_id": 7826,
+   "body_id": 5293,
+   "body_name": "Committee on Governmental Operations, State & Federal Legislation",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2024-01-18",
+   "end": "2025-12-31"
+  },
+  {
+   "record_id": 5519,
+   "person_id": 7826,
+   "body_id": 5119,
+   "body_name": "Committee on Immigration",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2024-01-18",
+   "end": "2025-12-31"
+  },
+  {
+   "record_id": 5526,
+   "person_id": 7826,
+   "body_id": 5243,
+   "body_name": "Committee on Mental Health, Disabilities and Addiction",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2024-01-18",
+   "end": "2025-12-31"
+  },
+  {
+   "record_id": 5640,
+   "person_id": 7826,
+   "body_id": 5296,
+   "body_name": "Task Force to Combat Hate",
+   "body_kind": "task_force",
+   "title": "Co-Chair",
+   "member_type": "CHAIR",
+   "role": "chair",
+   "start": "2024-01-18",
+   "end": "2025-12-31"
+  },
+  {
+   "record_id": 5685,
+   "person_id": 7826,
+   "body_id": 5291,
+   "body_name": "Brooklyn Delegation of the New York City Council",
+   "body_kind": "delegation",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2024-01-01",
+   "end": "2025-12-31"
+  },
+  {
+   "record_id": 5735,
+   "person_id": 7826,
+   "body_id": 5224,
+   "body_name": "Committee of the Whole",
+   "body_kind": "committee",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2024-01-01",
+   "end": "2025-12-31"
+  },
+  {
+   "record_id": 5792,
+   "person_id": 7826,
+   "body_id": 5299,
+   "body_name": "Committee on Cultural Affairs, Libraries and International Intergroup Organizations",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2025-10-10",
+   "end": "2025-12-31"
+  },
+  {
+   "record_id": 5818,
+   "person_id": 7826,
+   "body_id": 1,
+   "body_name": "City Council",
+   "body_kind": "council",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2026-01-01",
+   "end": "2029-12-31"
+  },
+  {
+   "record_id": 5872,
+   "person_id": 7826,
+   "body_id": 5235,
+   "body_name": "Committee on Civil and Human Rights",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2026-01-15",
+   "end": "2029-12-31"
+  },
+  {
+   "record_id": 6076,
+   "person_id": 7826,
+   "body_id": 5108,
+   "body_name": "Committee on Sanitation and Solid Waste Management",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2026-01-15",
+   "end": "2029-12-31"
+  },
+  {
+   "record_id": 6086,
+   "person_id": 7826,
+   "body_id": 5120,
+   "body_name": "Committee on Small Business",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2026-01-15",
+   "end": "2029-12-31"
+  },
+  {
+   "record_id": 6092,
+   "person_id": 7826,
+   "body_id": 5213,
+   "body_name": "Committee on Technology",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2026-01-15",
+   "end": "2029-12-31"
+  },
+  {
+   "record_id": 6097,
+   "person_id": 7826,
+   "body_id": 5268,
+   "body_name": "Committee on Transportation and Infrastructure",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2026-01-15",
+   "end": "2029-12-31"
+  },
+  {
+   "record_id": 6125,
+   "person_id": 7826,
+   "body_id": 5312,
+   "body_name": "Committee on Disabilities",
+   "body_kind": "committee",
+   "title": "CHAIRPERSON",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "chair",
+   "start": "2026-01-15",
+   "end": "2029-12-31"
+  },
+  {
+   "record_id": 6159,
+   "person_id": 7826,
+   "body_id": 5314,
+   "body_name": "Committee on Workforce Development",
+   "body_kind": "committee",
+   "title": "Committee Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2026-01-15",
+   "end": "2029-12-31"
+  },
+  {
+   "record_id": 6251,
+   "person_id": 7826,
+   "body_id": 5281,
+   "body_name": "Caucus - Black, Latino and Asian Caucus",
+   "body_kind": "caucus",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2026-06-11",
+   "end": "2026-12-31"
+  },
+  {
+   "record_id": 6277,
+   "person_id": 7826,
+   "body_id": 5318,
+   "body_name": "Caucus - Animal Welfare Caucus",
+   "body_kind": "caucus",
+   "title": "Vice Co-Chair",
+   "member_type": "VICE CHAIR",
+   "role": "vice_chair",
+   "start": "2026-06-11",
+   "end": "2029-12-31"
+  },
+  {
+   "record_id": 6323,
+   "person_id": 7826,
+   "body_id": 5285,
+   "body_name": "Caucus - Progressive Caucus",
+   "body_kind": "caucus",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2026-06-11",
+   "end": "2029-12-31"
+  },
+  {
+   "record_id": 6348,
+   "person_id": 7826,
+   "body_id": 5286,
+   "body_name": "Caucus - Women's Caucus",
+   "body_kind": "caucus",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2026-06-11",
+   "end": "2029-12-31"
+  },
+  {
+   "record_id": 6394,
+   "person_id": 7826,
+   "body_id": 5224,
+   "body_name": "Committee of the Whole",
+   "body_kind": "committee",
+   "title": "Council Member",
+   "member_type": "PRIMARY COUNCIL MEMBERS",
+   "role": "member",
+   "start": "2026-01-01",
+   "end": "2029-12-31"
+  }
+ ],
+ "member_terms": [
+  {
+   "office_id": 4387,
+   "person_id": 7794,
+   "name": "Kevin C. Riley",
+   "district": 12,
+   "term_start": "2021-01-06",
+   "term_end": "2021-12-31"
+  },
+  {
+   "office_id": 4511,
+   "person_id": 7794,
+   "name": "Kevin C. Riley",
+   "district": 12,
+   "term_start": "2022-01-01",
+   "term_end": "2023-12-31"
+  },
+  {
+   "office_id": 5248,
+   "person_id": 7794,
+   "name": "Kevin C. Riley",
+   "district": 12,
+   "term_start": "2024-01-01",
+   "term_end": "2025-12-31"
+  },
+  {
+   "office_id": 5836,
+   "person_id": 7794,
+   "name": "Kevin C. Riley",
+   "district": 12,
+   "term_start": "2026-01-01",
+   "term_end": "2029-12-31"
+  },
+  {
+   "office_id": 4485,
+   "person_id": 7806,
+   "name": "Carmen N. De La Rosa",
+   "district": 10,
+   "term_start": "2022-01-01",
+   "term_end": "2023-12-31"
+  },
+  {
+   "office_id": 5223,
+   "person_id": 7806,
+   "name": "Carmen N. De La Rosa",
+   "district": 10,
+   "term_start": "2024-01-01",
+   "term_end": "2025-12-31"
+  },
+  {
+   "office_id": 5809,
+   "person_id": 7806,
+   "name": "Carmen N. De La Rosa",
+   "district": 10,
+   "term_start": "2026-01-01",
+   "term_end": "2029-12-31"
+  },
+  {
+   "office_id": 4520,
+   "person_id": 7816,
+   "name": "Julie Won",
+   "district": 26,
+   "term_start": "2022-01-01",
+   "term_end": "2023-12-31"
+  },
+  {
+   "office_id": 5258,
+   "person_id": 7816,
+   "name": "Julie Won",
+   "district": 26,
+   "term_start": "2024-01-01",
+   "term_end": "2025-12-31"
+  },
+  {
+   "office_id": 5847,
+   "person_id": 7816,
+   "name": "Julie Won",
+   "district": 26,
+   "term_start": "2026-01-01",
+   "term_end": "2029-12-31"
+  },
+  {
+   "office_id": 4491,
+   "person_id": 7821,
+   "name": "Jennifer Gutiérrez",
+   "district": 34,
+   "term_start": "2022-01-01",
+   "term_end": "2023-12-31"
+  },
+  {
+   "office_id": 5228,
+   "person_id": 7821,
+   "name": "Jennifer Gutiérrez",
+   "district": 34,
+   "term_start": "2024-01-01",
+   "term_end": "2025-12-31"
+  },
+  {
+   "office_id": 5817,
+   "person_id": 7821,
+   "name": "Jennifer Gutiérrez",
+   "district": 34,
+   "term_start": "2026-01-01",
+   "term_end": "2029-12-31"
+  },
+  {
+   "office_id": 4492,
+   "person_id": 7826,
+   "name": "Shahana K. Hanif",
+   "district": 39,
+   "term_start": "2022-01-01",
+   "term_end": "2023-12-31"
+  },
+  {
+   "office_id": 5229,
+   "person_id": 7826,
+   "name": "Shahana K. Hanif",
+   "district": 39,
+   "term_start": "2024-01-01",
+   "term_end": "2025-12-31"
+  },
+  {
+   "office_id": 5818,
+   "person_id": 7826,
+   "name": "Shahana K. Hanif",
+   "district": 39,
+   "term_start": "2026-01-01",
+   "term_end": "2029-12-31"
+  }
+ ]
+}

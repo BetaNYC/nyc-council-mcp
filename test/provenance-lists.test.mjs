@@ -5,6 +5,7 @@
 
 import { test, afterEach } from "node:test";
 import assert from "node:assert/strict";
+import { clearLegistarDown } from "../dist/legistar.js";
 import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -21,7 +22,8 @@ import { nyDateString } from "../dist/dates.js";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const realFetch = globalThis.fetch;
-afterEach(() => { globalThis.fetch = realFetch; });
+// #111: a failed call leaves a short "Legistar is down" memory; each test starts without it.
+afterEach(() => { globalThis.fetch = realFetch; clearLegistarDown(); });
 const last = (res) => res.content.at(-1).text;
 
 test("every tool has a link a person can open", () => {

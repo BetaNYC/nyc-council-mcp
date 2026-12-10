@@ -4,6 +4,7 @@
 
 import { test, afterEach } from "node:test";
 import assert from "node:assert/strict";
+import { clearLegistarDown } from "../dist/legistar.js";
 import { readFileSync } from "node:fs";
 
 import {
@@ -13,7 +14,8 @@ import {
 const VERSION = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).version;
 const URL_ = "https://webapi.legistar.com/v1/nyc/matters?token=T0K3N";
 const realFetch = globalThis.fetch;
-afterEach(() => { globalThis.fetch = realFetch; });
+// #111: a failed call leaves a short "Legistar is down" memory; each test starts without it.
+afterEach(() => { globalThis.fetch = realFetch; clearLegistarDown(); });
 
 const reply = (status, { body = "", headers = {} } = {}) =>
   new Response(status === 200 ? JSON.stringify([{ ok: 1 }]) : body, { status, headers });

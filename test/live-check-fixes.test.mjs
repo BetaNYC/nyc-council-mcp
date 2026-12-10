@@ -2,12 +2,14 @@
 
 import { test, afterEach } from "node:test";
 import assert from "node:assert/strict";
+import { clearLegistarDown } from "../dist/legistar.js";
 
 import { handleLiveTool } from "../dist/tools/live.js";
 import { getUpcomingHearingsReport, minutesOfDay, sortByDateAndTime } from "../dist/legistar.js";
 
 const realFetch = globalThis.fetch;
-afterEach(() => { globalThis.fetch = realFetch; });
+// #111: a failed call leaves a short "Legistar is down" memory; each test starts without it.
+afterEach(() => { globalThis.fetch = realFetch; clearLegistarDown(); });
 
 // The order Legistar gave on 2026-11-19 for $orderby=EventDate: same day, no time order.
 const LEGISTAR_ORDER = [

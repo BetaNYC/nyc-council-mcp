@@ -10,6 +10,40 @@ Dates are npm publish dates (`npm view @betanyc/nyc-council-mcp time`).
 For a plain-language list of the changes a reader would notice, including every correction,
 see [WHATS-CHANGED.md](WHATS-CHANGED.md).
 
+## [2.11.0] - Unreleased
+
+### Added
+
+- **Live tools answer from the local index when Legistar can't be reached (#111, part of #110).**
+  On 2026-12-10 at 09:57 ET the Legistar API answered `403 Access Denied` (Akamai's HTML edge
+  page, sent before any token is read, also with no token) and legistar.council.nyc.gov failed
+  its TLS handshake. In hybrid mode, `get_bill`, `search_legislation_live`,
+  `list_recent_legislation`, `get_upcoming_hearings`, `get_council_member`, `get_committee` and
+  `get_votes` now answer from `get_matter`, `search_legislation`, `recent_bills`,
+  `upcoming_events`, the index's people with district, terms and `curated`, `committee_roster`
+  and `vote_breakdown` (the roll call for that event item, mapped to its matter through
+  `votes`, `matter_history` or `event_items`). The answer is the local JSON, then a notice that
+  Legistar could not be reached, when it was tried (New York time) and when the copy was built,
+  then the local source line, last. A local "not found" stays an error, with the notice.
+- `isLegistarDown` (`src/legistar.ts`) decides what is an outage: a network error, a timeout,
+  an HTTP 5xx, or a 403 whose body is the HTML "Access Denied" edge page
+  (`isEdgeAccessDenied`; the real page is `test/fixtures/legistar-down/`). A 400, 401, 404,
+  429, a 403 with any other body, and an unreadable reply are answers and never fall back.
+- With a local answer to fall back on, the live request is tried once (no retry on 5xx) with
+  a 10-second timeout (`LEGISTAR_DOWN_TIMEOUT_MS`) instead of 30, to see whether Legistar is
+  reachable; the follow-up agenda requests in `get_upcoming_hearings` keep their own limits.
+  After a network error, a 5xx or the edge page (not a timeout: slow is not down), those
+  seven tools skip Legistar for 2 minutes (`LEGISTAR_DOWN_MEMORY_MS`, `skipIfDown`) and answer
+  from the index at once; any answer from Legistar ends that. Every other tool still tries
+  Legistar with its normal 30-second timeout and retries. The agenda fan-out in
+  `get_upcoming_hearings` does not set the memory: one missing agenda is not an outage.
+
+### Changed
+
+- A live tool with no local answer (`get_bill_attachments`, and every live tool in live-only
+  mode) now says "Legistar is down", when it was tried and which local tools still work,
+  instead of the bare HTTP status. The edge's HTML page is named, not repeated.
+
 ## [2.10.1] - 2026-12-09
 
 ### Fixed

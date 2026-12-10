@@ -17,8 +17,9 @@ import { failure } from "./tools/errors.js";
 import { withMemberTerms, withMemberSources } from "./tools/member-terms.js";
 import { withCurated } from "./curated.js";
 import { BETANYC_INSTRUCTIONS, createBetanycTools } from "./betanyc-tools.js";
-import { getEventStatuses } from "./legistar.js";
-import { LIVE_TOOL_DEFS, LIVE_SEARCH_TOOL_DEF, handleLiveTool, handleLiveSearch } from "./tools/live.js";
+import { getEventStatuses, LEGISTAR_DOWN_TIMEOUT_MS } from "./legistar.js";
+import { LIVE_TOOL_DEFS, LIVE_SEARCH_TOOL_DEF, handleLiveTool, handleLiveSearch, type LiveOpts } from "./tools/live.js";
+import { answerFromIndex, hasLocalAnswer } from "./tools/legistar-down.js";
 import { LOCAL_TOOL_DEFS, handleLocalTool } from "./tools/local.js";
 import { openDatabase } from "./db/indexer.js";
 
@@ -154,13 +155,29 @@ export async function liveToolAnswer(
   name: string,
   args: Record<string, unknown>,
   token: string,
-  db: Sqlite.Database | null
+  db: Sqlite.Database | null,
+  /** How long a fallback tool waits for Legistar; tests make it short. */
+  downTimeoutMs: number = LEGISTAR_DOWN_TIMEOUT_MS
 ): Promise<Answer> {
   try {
-    if (name === LIVE_SEARCH_TOOL_DEF.name) return await handleLiveSearch(args, token);
-    const res = await handleLiveTool(name, args, token);
+    // #111: with a local index, a tool that has a local answer tries Legistar once, with a short
+    // timeout, and answers from the index when Legistar cannot be reached. Only these tools skip
+    // Legistar while it is remembered as down; every other tool still tries it for real.
+    let fromIndex = false;
+    const opts: LiveOpts =
+      db && hasLocalAnswer(name)
+        ? {
+            fetch: { retry: false, timeoutMs: downTimeoutMs, skipIfDown: true },
+            onDown: (err) => {
+              fromIndex = true;
+              return answerFromIndex(name, args, db, err, token);
+            },
+          }
+        : {};
+    if (name === LIVE_SEARCH_TOOL_DEF.name) return await handleLiveSearch(args, token, opts);
+    const res = await handleLiveTool(name, args, token, opts);
     // #28: Legistar's person records have no district; the index does.
-    return name === "get_council_member" ? councilMemberAnswer(res, db) : res;
+    return name === "get_council_member" && !fromIndex ? councilMemberAnswer(res, db) : res;
   } catch (err) {
     return failure(err, name, [...LIVE_TOOL_DEFS, LIVE_SEARCH_TOOL_DEF], token);
   }

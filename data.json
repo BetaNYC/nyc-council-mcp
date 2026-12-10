@@ -372,7 +372,7 @@
         "Credit: Source: New York City Council, Legistar.",
         "Terms of use: https://council.nyc.gov/legislation/api/"
       ],
-      "scopeNote": "Caveat: Legistar sometimes changes a meeting's status without updating its timestamp; upcoming_events checks status live when it can. Caveat: A known-bad Legistar profile link (PersonWWW2) is corrected from a small dated list in the code, with the original kept in PersonWWW2_upstream. Upcoming-hearing summaries cut item titles longer than 300 characters and say so (EventItemTitleTruncated). Caveat: get_council_member adds BetaNYC's curated facts (topics party, wikidata, social) and, with a local index, districts (topic districts). Those are separate sources."
+      "scopeNote": "Caveat: Legistar sometimes changes a meeting's status without updating its timestamp; upcoming_events checks status live when it can. Caveat: A known-bad Legistar profile link (PersonWWW2) is corrected from a small dated list in the code, with the original kept in PersonWWW2_upstream. Upcoming-hearing summaries cut item titles longer than 300 characters and say so (EventItemTitleTruncated). Caveat: get_council_member adds BetaNYC's curated facts (topics party, wikidata, social) and, with a local index, districts (topic districts). Those are separate sources. Caveat: When Legistar can't be reached (no answer, no answer within 10 seconds, an HTTP 5xx, or its edge network's 403 \"Access Denied\" page) and the server has a local index, get_bill, search_legislation_live, list_recent_legislation, get_upcoming_hearings, get_council_member, get_committee and get_votes answer from the local index instead (topics bills, events, committees, districts and votes), and say that Legistar could not be reached, when it was tried, and the date of the copy. get_bill_attachments has no local copy and says Legistar is down. A not-found or a bad token is Legistar's answer and never falls back."
     },
     {
       "@id": "https://github.com/BetaNYC/nyc-council-mcp/blob/HEAD/DATA-SOURCES.json#bills",
@@ -471,7 +471,7 @@
         "Credit: Source: New York City Council, Legistar.",
         "Terms of use: https://council.nyc.gov/legislation/api/"
       ],
-      "scopeNote": "Caveat: The jehiah/nyc_legislation archive is not the Council's: it is an independent copy, and it can lag Legistar. How current shows when this server's index was built; the archive commit it was built from, which is how current the copy is, is named at the end of every local answer. Caveat: An empty local answer means 'not in this index', not 'does not exist'."
+      "scopeNote": "Caveat: The jehiah/nyc_legislation archive is not the Council's: it is an independent copy, and it can lag Legistar. How current shows when this server's index was built; the archive commit it was built from, which is how current the copy is, is named at the end of every local answer. Caveat: An empty local answer means 'not in this index', not 'does not exist'. Caveat: When Legistar can't be reached (no answer, no answer within 10 seconds, an HTTP 5xx, or its edge network's 403 \"Access Denied\" page), and the server has a local index, get_bill answers as get_matter, search_legislation_live as search_legislation, and list_recent_legislation as recent_bills. The answer says Legistar could not be reached, when it was tried, and the date of the copy."
     },
     {
       "@id": "https://github.com/BetaNYC/nyc-council-mcp/blob/HEAD/DATA-SOURCES.json#votes",
@@ -570,7 +570,7 @@
         "Credit: Source: New York City Council, Legistar.",
         "Terms of use: https://council.nyc.gov/legislation/api/"
       ],
-      "scopeNote": "Caveat: The jehiah/nyc_legislation archive is not the Council's: it is an independent copy, and it can lag Legistar. How current shows when this server's index was built; the archive commit it was built from, which is how current the copy is, is named at the end of every local answer. Caveat: An empty local answer means 'not in this index', not 'does not exist'."
+      "scopeNote": "Caveat: The jehiah/nyc_legislation archive is not the Council's: it is an independent copy, and it can lag Legistar. How current shows when this server's index was built; the archive commit it was built from, which is how current the copy is, is named at the end of every local answer. Caveat: An empty local answer means 'not in this index', not 'does not exist'. Caveat: When Legistar can't be reached (no answer, no answer within 10 seconds, an HTTP 5xx, or its edge network's 403 \"Access Denied\" page), and the server has a local index, get_votes answers as vote_breakdown, for the roll call of that agenda item when it maps to a matter in the index. The answer says Legistar could not be reached, when it was tried, and the date of the copy."
     },
     {
       "@id": "https://github.com/BetaNYC/nyc-council-mcp/blob/HEAD/DATA-SOURCES.json#events",
@@ -665,7 +665,7 @@
         "Credit: Source: New York City Council, Legistar.",
         "Terms of use: https://council.nyc.gov/legislation/api/"
       ],
-      "scopeNote": "Caveat: The jehiah/nyc_legislation archive is not the Council's: it is an independent copy, and it can lag Legistar. How current shows when this server's index was built; the archive commit it was built from, which is how current the copy is, is named at the end of every local answer. Caveat: An empty local answer means 'not in this index', not 'does not exist'."
+      "scopeNote": "Caveat: The jehiah/nyc_legislation archive is not the Council's: it is an independent copy, and it can lag Legistar. How current shows when this server's index was built; the archive commit it was built from, which is how current the copy is, is named at the end of every local answer. Caveat: An empty local answer means 'not in this index', not 'does not exist'. Caveat: When Legistar can't be reached (no answer, no answer within 10 seconds, an HTTP 5xx, or its edge network's 403 \"Access Denied\" page), and the server has a local index, get_upcoming_hearings answers as upcoming_events, with no agenda items. The answer says Legistar could not be reached, when it was tried, and the date of the copy."
     },
     {
       "@id": "https://github.com/BetaNYC/nyc-council-mcp/blob/HEAD/DATA-SOURCES.json#committees",
@@ -764,7 +764,7 @@
         "Credit: Source: New York City Council, Legistar.",
         "Terms of use: https://council.nyc.gov/legislation/api/"
       ],
-      "scopeNote": "Caveat: The jehiah/nyc_legislation archive is not the Council's: it is an independent copy, and it can lag Legistar. How current shows when this server's index was built; the archive commit it was built from, which is how current the copy is, is named at the end of every local answer. Caveat: An empty local answer means 'not in this index', not 'does not exist'. Caveat: A caucus or party conference is a membership, never a party."
+      "scopeNote": "Caveat: The jehiah/nyc_legislation archive is not the Council's: it is an independent copy, and it can lag Legistar. How current shows when this server's index was built; the archive commit it was built from, which is how current the copy is, is named at the end of every local answer. Caveat: An empty local answer means 'not in this index', not 'does not exist'. Caveat: A caucus or party conference is a membership, never a party. Caveat: When Legistar can't be reached (no answer, no answer within 10 seconds, an HTTP 5xx, or its edge network's 403 \"Access Denied\" page), and the server has a local index, get_committee answers as committee_roster, and get_council_member from the index's active members (no contact details). The answer says Legistar could not be reached, when it was tried, and the date of the copy."
     },
     {
       "@id": "https://github.com/BetaNYC/nyc-council-mcp/blob/HEAD/DATA-SOURCES.json#districts",
