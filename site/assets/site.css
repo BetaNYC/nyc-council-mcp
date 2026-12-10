@@ -79,16 +79,15 @@ nys-accordion { display: block; margin: 11px 0; }
 ul.years { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 16px; }
 ul.soon { padding-left: 1.2em; }
 
-.jump, .search-controls { display: grid; gap: 11px; margin: 16px 0; }
-.jump { padding: 16px; background: var(--card); border: 1px solid var(--border); }
+.search-controls { display: grid; gap: 11px; margin: 16px 0; padding: 16px; background: var(--card); border: 1px solid var(--border); }
 .search-controls { grid-template-columns: 1fr; }
-@media (min-width: 782px) { .search-controls { grid-template-columns: 2fr 1fr 1fr; align-items: end; } }
+@media (min-width: 782px) { .search-controls { grid-template-columns: 2fr 1fr 1fr auto; align-items: end; } }
 .results { padding-left: 1.4em; }
 .results li { margin: 0 0 16px; }
 .results .r-title { font-weight: 600; }
 .results .r-ex { margin: 4px 0 0; font-size: 15px; }
 .results mark { background: var(--accent-soft); color: inherit; }
-.jump-msg:empty, .search-status:empty { display: none; }
+.search-status:empty { display: none; }
 
 footer.site { border-top: 4px solid var(--hdr-rule); background: var(--card); padding: 24px 16px 36px; }
 .source { max-width: 750px; margin: 0 auto; padding: 16px; background: var(--tint); border: 1px solid var(--border); font-size: 15px; }

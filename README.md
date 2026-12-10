@@ -530,7 +530,7 @@ Why this shape, so nobody re-attempts the obvious-looking fix:
 
 ---
 
-## The website: BetaNYC's copy of Council records
+## The website: NYC Council Record (BetaNYC's copy of Council records)
 
 A small read-only website, [council.beta.nyc](https://council.beta.nyc), shows the same local index as web pages: search, a page for every bill with its history and votes, and the meetings coming up. It works when Legistar is down ([#112](https://github.com/BetaNYC/nyc-council-mcp/issues/112), part of [#110](https://github.com/BetaNYC/nyc-council-mcp/issues/110)). It is not the official record, and every page says so.
 

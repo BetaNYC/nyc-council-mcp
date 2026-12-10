@@ -99,13 +99,30 @@ test("the first Tab stop is the skip link, and it moves focus to main", async ()
   }
 });
 
-test("the jump box goes to a bill by its file number", async () => {
-  const { ctx, page } = await open("/");
-  try {
-    await page.locator("#jump-input input").fill("int 1-2024");
-    await page.keyboard.press("Enter");
-    await page.waitForURL(/\/bills\/int-0001-2024\/$/);
-  } finally {
-    await ctx.close();
+test("one search box: a file number goes to its bill, by Enter or the Search button", async () => {
+  for (const [typed, how] of [["int 1-2024", "Enter"], ["Res 5-2024", "button"], ["1-2024", "Enter"]]) {
+    const { ctx, page } = await open("/");
+    try {
+      await page.locator("#q input").fill(typed);
+      if (how === "Enter") await page.keyboard.press("Enter");
+      else await page.locator("nys-button.go button").click();
+      await page.waitForURL(typed.startsWith("Res") ? /\/bills\/res-0005-2024\/$/ : /\/bills\/int-0001-2024\/$/);
+    } finally {
+      await ctx.close();
+    }
+  }
+});
+
+test("one search box: words, or a file number not in this copy, search instead of leaving the page", async () => {
+  for (const typed of ["bike lanes", "Int 9999-2024"]) {
+    const { ctx, page } = await open("/");
+    try {
+      await page.locator("#q input").fill(typed);
+      await page.locator("nys-button.go button").click();
+      await page.waitForFunction(() => document.querySelector(".search-status")?.textContent.trim().length > 0);
+      assert.equal(new URL(page.url()).pathname, "/", typed);
+    } finally {
+      await ctx.close();
+    }
   }
 });

@@ -73,7 +73,7 @@ test("never looks official: no State headers or footers, no State fonts, no NYSD
   for (const p of pages) {
     const h = read(p);
     for (const b of BANNED) assert.ok(!h.includes(b), `${p} has ${b}`);
-    assert.match(h, /<title>[^<]* — BetaNYC's copy<\/title>/, p);
+    assert.match(h, /<title>[^<]* — NYC Council Record<\/title>/, p);
     assert.match(h, /alt="BetaNYC"/, p);
   }
   for (const f of ["site.css", "site.js", "search.js", "upcoming.js"]) {
@@ -177,15 +177,15 @@ test("a meeting page links its agenda items to bill pages", () => {
   assert.match(h, /<a href="\.\.\/\.\.\/bills\/res-0005-2024\/">Res 0005-2024<\/a>/);
 });
 
-test("the jump box's file: every file number to its page", () => {
+test("bills.json, for the search box: every file number to its page", () => {
   const j = JSON.parse(fs.readFileSync(path.join(out, "bills.json"), "utf8"));
   assert.equal(j["int1-2024"], "bills/int-0001-2024/");
   assert.equal(j["res5-2024"], "bills/res-0005-2024/");
   assert.equal(jumpKey("Int 0001-2024"), "int1-2024");
   assert.equal(jumpKey("int. 1-2024"), "int1-2024");
   assert.equal(jumpKey("LU 78-2024"), "lu78-2024");
-  // site.js has the same key function
-  const js = fs.readFileSync(path.join(out, "assets/site.js"), "utf8");
+  // search.js has the same key function
+  const js = fs.readFileSync(path.join(out, "assets/search.js"), "utf8");
   assert.ok(js.includes("/^([a-z]*)0*(\\d+)-(\\d{4})([a-z]?)$/"));
 });
 
@@ -236,4 +236,21 @@ test("the site is not in the npm package, and the version guard does not watch s
   const guard = /git diff --name-only "\$BASE_SHA\.\.\.HEAD" -- ([^\n]+)/.exec(ci);
   assert.ok(guard, "version guard's path list not found");
   assert.ok(!/\bsite\b/.test(guard[1]), "the version guard must not fire on site/-only changes");
+});
+
+test("home: the site name, the one-line intro, and one search box with one label, one hint and one button", () => {
+  const h = read("index.html");
+  assert.match(h, /<a class="crumb" href="\.\/">NYC Council Record<\/a>/);
+  assert.match(h, /<img class="logo" [^>]*alt="BetaNYC"/);
+  assert.match(h, /<title>Search Council records — NYC Council Record<\/title>/);
+  assert.match(h, /<p class="lede">An unofficial copy of the Council's bills, votes and meetings, kept by BetaNYC\.<\/p>/);
+  assert.equal(h.match(/<nys-textinput/g).length, 1);
+  assert.match(h, /<nys-textinput id="q" name="q" type="search" label="Search bills and meetings" description="Words, a sponsor or committee, or a file number like Int 1234-2024">/);
+  assert.equal(h.match(/<nys-button[^>]*type="submit"/g).length, 1);
+  assert.match(h, /<nys-button class="go" type="submit" label="Search"/);
+  assert.match(h, /<form class="search" role="search" action="bills\/" data-search>/);
+  assert.match(h, /<nys-select id="f-kind" label="Show">/);
+  assert.match(h, /<nys-select id="f-type" label="Type of bill">/);
+  for (const gone of ["data-jump", "jump-input", "Go to a bill", "It works when the Council", "<h2 id=\"search-h\""]) assert.ok(!h.includes(gone), gone);
+  assert.ok(!fs.readFileSync(path.join(out, "assets/site.js"), "utf8").includes("bills.json"), "the old jump code is gone");
 });

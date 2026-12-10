@@ -30,35 +30,4 @@
       });
     });
   }
-
-  // Jump box: "Int 1234-2024" → that bill's page. Same key as jumpKey() in site/lib/render.mjs.
-  function key(s) {
-    var t = String(s || '').toLowerCase().replace(/[\s.]+/g, '');
-    var m = /^([a-z]*)0*(\d+)-(\d{4})([a-z]?)$/.exec(t);
-    return m ? m[1] + m[2] + '-' + m[3] + m[4] : t;
-  }
-  var jumpMap = null;
-  function load() {
-    if (!jumpMap) jumpMap = fetch(root + 'bills.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
-    return jumpMap;
-  }
-  document.querySelectorAll('form[data-jump]').forEach(function (form) {
-    var input = form.querySelector('nys-textinput');
-    var msg = form.querySelector('.jump-msg');
-    function go(e) {
-      if (e) e.preventDefault();
-      var raw = (input && input.value || '').trim();
-      if (!raw) { msg.textContent = 'Type a file number, for example Int 1234-2024.'; return; }
-      var k = key(raw);
-      load().then(function (map) {
-        var hit = map[k] || (/^\d/.test(k) && (map['int' + k] || map['res' + k] || map['lu' + k]));
-        if (hit) { location.href = root + hit; return; }
-        msg.textContent = 'No bill ' + raw + ' in this copy. Try the search below, or check Legistar.';
-      }).catch(function () { msg.textContent = 'Could not load the list of bills. Try again.'; });
-    }
-    form.addEventListener('submit', go);
-    var btn = form.querySelector('nys-button');
-    if (btn) btn.addEventListener('nys-click', go);
-    if (input) input.addEventListener('keydown', function (e) { if (e.key === 'Enter') go(e); });
-  });
 })();

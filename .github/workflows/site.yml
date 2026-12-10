@@ -1,4 +1,4 @@
-# BetaNYC's copy of Council records (issue #112): test, build and publish the static site in site/.
+# NYC Council Record, BetaNYC's copy of Council records (issue #112): test, build and publish the static site in site/.
 #
 # - test: the site's offline build tests and the axe check on a sample of pages, plus the MCP build they import.
 # - build: clones jehiah/nyc_legislation (public), builds the index with this repo's own CLI, writes the pages,

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Build BetaNYC's copy of Council records (issue #112): static pages from the local index.
+// Build NYC Council Record, BetaNYC's copy of Council records (issue #112): static pages from the local index.
 //
 //   node site/build.mjs --db <legistar.db> --out <folder> [--now <ISO time>]
 //

@@ -1,4 +1,4 @@
-// Page templates for BetaNYC's copy of Council records (issue #112).
+// Page templates for NYC Council Record, BetaNYC's copy of Council records (issue #112).
 // Pure functions: data in, HTML out. build.mjs reads the index and writes the files.
 //
 // Rules every page keeps (tests in site/test/):
@@ -10,7 +10,7 @@
 // - Relative links only, so the site works at council.beta.nyc and at betanyc.github.io/nyc-council-mcp/.
 
 export const NYSDS_VERSION = "1.24.0";
-export const SITE_NAME = "BetaNYC's copy of Council records";
+export const SITE_NAME = "NYC Council Record";
 export const LEGISTAR = "https://legistar.council.nyc.gov";
 export const OFFICIAL = {
   legislation: { label: "NYC Council Legistar: Legislation", url: `${LEGISTAR}/Legislation.aspx` },
@@ -66,7 +66,7 @@ export function billSlug(fileNumber) {
   return String(fileNumber).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "bill";
 }
 
-/** The key the jump box looks up: "Int 0001-2024", "int 1-2024", "INT. 1-2024" → "int1-2024". */
+/** The key the search box looks up a file number by: "Int 0001-2024", "int 1-2024", "INT. 1-2024" → "int1-2024". */
 export function jumpKey(s) {
   const t = String(s ?? "").toLowerCase().replace(/[\s.]+/g, "");
   const m = /^([a-z]*)0*(\d+)-(\d{4})([a-z]?)$/.exec(t);
@@ -191,7 +191,7 @@ export function page(opts) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(opts.title)} — BetaNYC's copy</title>
+<title>${esc(opts.title)} — ${esc(SITE_NAME)}</title>
 <meta name="description" content="${esc(opts.description || "BetaNYC's unofficial copy of New York City Council records, built from jehiah/nyc_legislation. Not the official record.")}">
 <link rel="icon" href="${r}assets/favicon.svg" type="image/svg+xml">
 ${FONTS}
@@ -424,24 +424,15 @@ ${bills.map((b) => `<tr><td><a href="${esc(b.href)}">${esc(b.file_number)}</a></
   return page({ title: `Bills ${label}`, root, facts, official: OFFICIAL.legislation, current: "bills", body });
 }
 
-function jumpForm(root) {
-  return `<form class="jump" action="${root}bills/" data-jump>
-<nys-textinput id="jump-input" name="file" label="Go to a bill by its file number" description="For example: Int 1234-2024, Res 56-2024, LU 78-2024"></nys-textinput>
-<nys-button type="submit" label="Go to the bill" variant="filled"></nys-button>
-<p class="jump-msg" role="status" aria-live="polite"></p>
-</form>`;
-}
 
 export function homePage({ root, facts, counts, next }) {
   const body = `<div class="wrap">
 <h1>Search New York City Council records</h1>
-<p class="lede">An unofficial copy of the Council's bills, votes and meetings, kept by BetaNYC. It works when the Council's Legistar site is down. Use <a href="${LEGISTAR}/">Legistar</a> for the official record.</p>
-${jumpForm(root)}
-<section class="search" aria-labelledby="search-h" data-search>
-<h2 id="search-h">Search bills and meetings</h2>
+<p class="lede">An unofficial copy of the Council's bills, votes and meetings, kept by BetaNYC.</p>
+<form class="search" role="search" action="${root}bills/" data-search>
 <noscript><p>Search needs JavaScript. Without it, browse <a href="${root}bills/">bills by year</a> or <a href="${root}meetings/">meetings</a>.</p></noscript>
 <div class="search-controls">
-<nys-textinput id="q" type="search" label="Words to search for" description="Words in a bill's title, summary or text, a sponsor's name, or a committee"></nys-textinput>
+<nys-textinput id="q" name="q" type="search" label="Search bills and meetings" description="Words, a sponsor or committee, or a file number like Int 1234-2024"></nys-textinput>
 <nys-select id="f-kind" label="Show">
 <nys-option value="all" label="Bills and meetings" selected></nys-option>
 <nys-option value="Bill" label="Bills only"></nys-option>
@@ -453,11 +444,12 @@ ${jumpForm(root)}
 <nys-option value="Resolution" label="Resolutions"></nys-option>
 <nys-option value="Land Use Application" label="Land use applications"></nys-option>
 </nys-select>
+<nys-button class="go" type="submit" label="Search" variant="filled"></nys-button>
 </div>
 <p class="search-status" role="status" aria-live="polite"></p>
 <ol class="results"></ol>
 <nys-button class="more" label="Show more results" variant="outline" hidden></nys-button>
-</section>
+</form>
 <h2 id="soon">Meetings in the next week</h2>
 ${next.length ? `<ul class="soon">${next.map((ev) => `<li data-day="${esc(ev.date)}"><a href="${esc(ev.href)}">${esc(ev.body_name)}</a>, ${esc(meetingTime(ev))}</li>`).join("")}</ul>` : "<p>None in this copy.</p>"}
 <p><a href="${root}meetings/">All meetings coming up</a></p>
