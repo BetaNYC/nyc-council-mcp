@@ -49,7 +49,6 @@ header.site .crumb:hover { text-decoration: underline; }
 .sitenav a[aria-current=page] { color: var(--ink); font-weight: 700; text-decoration: none; }
 @media (max-width: 600px) { header.site .logo { height: 22px; } .sitenav { margin-left: 0; width: 100%; } }
 
-.unofficial { max-width: 750px; margin: 0 auto 16px; font-size: 15px; }
 .stale { max-width: 1230px; margin: 16px auto 0; padding: 0 16px; }
 
 .wrap { max-width: 750px; margin: 0 auto; padding: 24px 16px 54px; }
@@ -95,5 +94,6 @@ footer.site { border-top: 4px solid var(--hdr-rule); background: var(--card); pa
 .source { max-width: 750px; margin: 0 auto; padding: 16px; background: var(--tint); border: 1px solid var(--border); font-size: 15px; }
 .source-h { font-size: 18px; margin: 0 0 8px; }
 .source p { margin: 0 0 8px; }
+.source .source-tz { font-size: 14px; color: var(--muted); }
 .source-dates { margin: 0 0 8px; padding-left: 1.2em; }
 .foot { max-width: 750px; margin: 16px auto 0; font-size: 15px; }

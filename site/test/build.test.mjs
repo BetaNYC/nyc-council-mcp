@@ -33,19 +33,28 @@ test("two bills with one file number get two pages", () => {
   assert.ok(pages.includes("bills/t2024-0001-104/index.html"));
 });
 
-test("every page has the source box: BetaNYC modified this copy, the commit, both dates, the official record", () => {
+test("every page has the one source box: unofficial, BetaNYC modified this copy, the commit, both dates, the official record", () => {
   for (const p of pages) {
     const h = read(p);
-    assert.match(h, /<strong>BetaNYC modified this copy\.<\/strong>/, p);
-    assert.match(h, /jehiah\/nyc_legislation@f9248f2f/, p);
-    assert.match(h, /Archive commit date: <time datetime="2026-12-05T00:02:53\.000Z">December 4, 2026 at 7:02 PM New York time<\/time>|Archive commit date: <time datetime="2026-12-05T00:02:53\.000Z">December 4, 2026, 7:02 PM New York time<\/time>/, p);
-    assert.match(h, /Built: <time datetime="2026-12-10T09:30:17\.123Z">December 10, 2026(,| at) 4:30 AM New York time<\/time>/, p);
-    assert.match(h, /should not be considered the official record/, p);
-    assert.match(h, /Official record: <a class="official" href="https:\/\/legistar\.council\.nyc\.gov\//, p);
-    // The "Unofficial" line is at the bottom, in the footer, not at the top (Noel, 2026-12-10).
-    assert.match(h, /<footer class="site">\n<p class="unofficial"><strong>Unofficial\.<\/strong>/, p);
-    assert.equal(h.match(/class="unofficial"/g).length, 1, p);
-    assert.ok(h.indexOf('class="unofficial"') > h.indexOf("</main>"), p);
+    const box = h.slice(h.indexOf('<aside class="source"'), h.indexOf("</aside>") + 8);
+    const text = box.replace(/<[^>]+>/g, "").replace(/\n+/g, "\n").trim();
+    assert.equal(text, [
+      "Where this comes from",
+      "Unofficial. BetaNYC modified this copy. It is built from jehiah/nyc_legislation@f9248f2f, a mirror of the Council's Legistar records. " +
+        "We trim committee names and role titles, leave out rows with no ID, and shorten most dates to the day.",
+      "Archive last updated: December 4, 2026, 7:02 p.m.",
+      "This copy built: December 10, 2026, 4:30 a.m.",
+      "Times are New York time.",
+      "For the official record, use the Council's Legistar.",
+    ].join("\n"), p);
+    assert.match(box, /<strong>Unofficial\. BetaNYC modified this copy\.<\/strong>/, p);
+    assert.match(box, /href="https:\/\/github\.com\/jehiah\/nyc_legislation\/commit\/f9248f2f"/, p);
+    assert.match(box, /<time datetime="2026-12-05T00:02:53\.000Z">/, p);
+    assert.match(box, /<time datetime="2026-12-10T09:30:17\.123Z">/, p);
+    assert.match(box, /<a class="official" href="https:\/\/legistar\.council\.nyc\.gov\//, p);
+    // One box, at the bottom: no separate "Unofficial" line any more (Noel, 2026-12-10).
+    assert.doesNotMatch(h, /class="unofficial"/, p);
+    assert.ok(h.indexOf('<aside class="source"') > h.indexOf("</main>"), p);
   }
 });
 

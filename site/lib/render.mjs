@@ -6,7 +6,7 @@
 //   with the site, never nys-unavheader, nys-unavfooter, nys-globalheader or nys-globalfooter.
 // - The source box: "BetaNYC modified this copy", the archive commit and its date, the build date,
 //   and the official record, linked.
-// - It never looks like an official City or State site: BetaNYC's logo and name, an "Unofficial" strip.
+// - It never looks like an official City or State site: BetaNYC's logo and name, and "Unofficial" in every page's source box.
 // - Relative links only, so the site works at council.beta.nyc and at betanyc.github.io/nyc-council-mcp/.
 
 export const NYSDS_VERSION = "1.24.0";
@@ -134,20 +134,28 @@ export function staleNotice(facts) {
   return `<div class="stale" data-legistar="${esc(lg.status)}"${hidden}><nys-alert type="warning" heading="This copy may be out of date"><p>${first} ${archive} Legistar may have newer records.</p></nys-alert></div>`;
 }
 
-/** The source box. official: { label, url } for this page's own record. */
+/** An instant → "December 4, 2026, 7:02 p.m." in New York time. */
+export function nyLongMinute(date) {
+  return date
+    .toLocaleString("en-US", { timeZone: TZ, month: "long", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" })
+    .replace(/ at /, ", ").replace(/\s?AM$/, " a.m.").replace(/\s?PM$/, " p.m.");
+}
+
+/** The source box at the foot of every page. official: { label, url } for this page's own record. */
 export function sourceBox(facts, official) {
   const commitLink = facts.commit !== "unknown"
     ? `<a href="https://github.com/jehiah/nyc_legislation/commit/${esc(facts.commit)}"><code>jehiah/nyc_legislation@${esc(facts.commit)}</code></a>`
     : "<code>jehiah/nyc_legislation</code>";
-  const t = (iso, text) => (iso ? `<time datetime="${esc(iso)}">${esc(text)}</time>` : esc(text));
+  const t = (iso) => (iso ? `<time datetime="${esc(iso)}">${esc(nyLongMinute(new Date(iso)))}</time>` : "unknown");
   return `<aside class="source" aria-labelledby="source-h">
 <h2 id="source-h" class="source-h">Where this comes from</h2>
-<p><strong>BetaNYC modified this copy.</strong> It is built from ${commitLink}, an unofficial mirror of the Council's Legistar records. ${esc(WHAT_BETANYC_CHANGED)} This copy should not be considered the official record.</p>
+<p><strong>Unofficial. BetaNYC modified this copy.</strong> It is built from ${commitLink}, a mirror of the Council's Legistar records. We trim committee names and role titles, leave out rows with no ID, and shorten most dates to the day.</p>
 <ul class="source-dates">
-<li>Archive commit date: ${t(facts.commitIso, facts.commitText)}</li>
-<li>Built: ${t(facts.builtIso, facts.builtText)}</li>
+<li>Archive last updated: ${t(facts.commitIso)}</li>
+<li>This copy built: ${t(facts.builtIso)}</li>
 </ul>
-<p>Official record: <a class="official" href="${esc(official.url)}">${esc(official.label)}</a></p>
+<p class="source-tz">Times are New York time.</p>
+<p>For the official record, use <a class="official" href="${esc(official.url)}" title="${esc(official.label)}">the Council's Legistar</a>.</p>
 </aside>`;
 }
 
@@ -204,7 +212,6 @@ ${staleNotice(opts.facts)}
 ${pfData}${opts.body}
 </main>
 <footer class="site">
-<p class="unofficial"><strong>Unofficial.</strong> BetaNYC made this copy. The official record is the Council's <a href="${LEGISTAR}/">Legistar</a>.</p>
 ${sourceBox(opts.facts, opts.official)}
 <p class="foot">Made by <a href="https://beta.nyc">BetaNYC</a>, a civic organization. Not a City or State website. <a href="${r}about/">About this copy</a> · <a href="mailto:lab@beta.nyc">lab@beta.nyc</a></p>
 </footer>
