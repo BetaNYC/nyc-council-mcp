@@ -10,9 +10,7 @@ Dates are npm publish dates (`npm view @betanyc/nyc-council-mcp time`).
 For a plain-language list of the changes a reader would notice, including every correction,
 see [WHATS-CHANGED.md](WHATS-CHANGED.md).
 
-## [2.10.1] - Unreleased
-
-The number is a placeholder for the next release; it may change when the release is cut.
+## [2.10.1] - 2026-12-09
 
 ### Fixed
 

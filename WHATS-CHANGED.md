@@ -7,7 +7,7 @@ This page lists the changes to nyc-council-mcp that a reader would notice: new t
 
 To report a bug in this server or ask for a new feature, [open an issue on GitHub](https://github.com/BetaNYC/nyc-council-mcp/issues).
 
-## Unreleased: Meeting times were missing from the local index
+## 2026-12-09: Meeting times were missing from the local index
 
 - **Tags:** MCP, Data, Correction
 - **What changed:** Answers about Council meetings from the local index gave the date but never the time of day, for every meeting, since the local index was added on May 26, 2026. For example, the November 19, 2026 Stated Meeting showed no time; Legistar lists it at 1:30 PM. Meetings now show the time the Council lists, in New York time, or say "time not listed"; meetings on the same day are in time order, and a list of a meeting's agenda now also says which meeting it is, its date and time.
