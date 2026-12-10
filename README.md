@@ -544,6 +544,27 @@ Why this shape, so nobody re-attempts the obvious-looking fix:
 
 ---
 
+## The website: NYC Council Record (BetaNYC's copy of Council records)
+
+A small read-only website, [council.beta.nyc](https://council.beta.nyc), shows the same local index as web pages: search, a page for every bill with its history and votes, and the meetings coming up. It works when Legistar is down ([#112](https://github.com/BetaNYC/nyc-council-mcp/issues/112), part of [#110](https://github.com/BetaNYC/nyc-council-mcp/issues/110)). It is not the official record, and every page says so.
+
+- **Where:** the `site/` folder. It is **not** in the npm package (`package.json` `files` leaves it out, and a site test checks), and the version guard does not watch it, so a site-only change needs no release.
+- **How it is built:** [`.github/workflows/site.yml`](.github/workflows/site.yml) clones `jehiah/nyc_legislation`, builds the index with this repo's `index` command, writes static pages with `site/build.mjs`, adds [Pagefind](https://pagefind.app) search, checks the size (it fails over 900 MB; GitHub Pages' limit is 1 GB) and deploys to GitHub Pages from `main`, every day at 06:00 New York time. The database itself is never published.
+- **The look:** BetaNYC's theme, with New York State Design System (NYSDS) 1.24.0 components hosted in `site/assets/nysds/`, never from a CDN. It never uses the State's Universal Navigation header or footer, and never looks like a City or State site. Light mode only for now; dark mode is [#114](https://github.com/BetaNYC/nyc-council-mcp/issues/114).
+- **Every page** ends with one source box: unofficial, BetaNYC modified this copy and how, the archive commit (linked) and its date, the build date (New York time), and the official Legistar record for that page, linked.
+- **Legistar's status:** the build sends one GET, with no token, to Legistar's API and records in `build-stats.json` whether it could be reached, and when (the same outage rule as the live tools: no answer, a timeout, a 5xx or the edge's "Access Denied" 403 means down). The yellow notice says it on every page: it shows at once when Legistar was down, or when the archive is more than 3 days old. `--no-legistar-check` skips the check, and the notice then says it was not checked.
+- **Visits** are counted with GoatCounter through BetaNYC's own `betanyc-count.js`, which never sends searches.
+
+```bash
+npm run build                                              # the MCP (the site imports its schema)
+cd site && npm ci
+node build.mjs --db ~/legistar/legistar.db --out dist      # the pages
+npx pagefind --site dist                                    # search
+node check-size.mjs dist                                    # size, fails over 900 MB
+npm test                                                    # offline build tests
+npx playwright install chromium && npm run test:a11y        # axe on sample pages
+```
+
 ## Testing and CI
 
 ```bash

@@ -1,0 +1,180 @@
+# NYC Council Record, BetaNYC's copy of Council records (issue #112): test, build and publish the static site in site/.
+#
+# - test: the site's offline build tests and the axe check on a sample of pages, plus the MCP build they import.
+# - build: clones jehiah/nyc_legislation (public), builds the index with this repo's own CLI, writes the pages,
+#   runs Pagefind, and checks the size. GitHub Pages refuses a site over 1 GB; this fails at 900 MB. The
+#   database is never published: only the pages built from it.
+# - deploy: GitHub Pages, from main only (a push, the nightly run, or a manual run). Pull requests build and
+#   measure but never deploy.
+#
+# Nightly at 06:00 New York time. Cron is in UTC, so it is set for both 10:00 and 11:00 UTC and the job skips
+# the one that is not 06:00 in New York, so it stays right across daylight saving.
+#
+# Before the first deploy, a person sets Settings → Pages → Source: GitHub Actions, and the custom domain
+# council.beta.nyc after its DNS record exists (the CNAME file is in the build). See the PR for #112.
+
+name: Council data site
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "src/**"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/site.yml"
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "src/**"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/site.yml"
+  schedule:
+    - cron: "0 10 * * *"
+    - cron: "0 11 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: council-site-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  test:
+    name: Site tests (build, a11y)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.x"
+          cache: "npm"
+          cache-dependency-path: |
+            package-lock.json
+            site/package-lock.json
+
+      - name: Install and build the MCP (the site imports its schema)
+        run: npm ci && npm run build
+
+      - name: Install the site's tools
+        working-directory: site
+        run: npm ci
+
+      - name: Build tests (offline)
+        working-directory: site
+        run: npm test
+
+      - name: Accessibility check (axe, sample pages)
+        working-directory: site
+        run: |
+          npx playwright install --with-deps chromium
+          npm run test:a11y
+
+  build:
+    name: Build the site from the archive
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs:
+      run: ${{ steps.gate.outputs.run }}
+    steps:
+      - name: Only at 06:00 New York time on the nightly run
+        id: gate
+        run: |
+          H=$(TZ=America/New_York date +%H)
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$H" != "06" ]; then
+            echo "Nightly run at $H:00 New York time, not 06:00: skipping."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout
+        if: steps.gate.outputs.run == 'true'
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        if: steps.gate.outputs.run == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.x"
+          cache: "npm"
+          cache-dependency-path: |
+            package-lock.json
+            site/package-lock.json
+
+      - name: Install and build the MCP
+        if: steps.gate.outputs.run == 'true'
+        run: npm ci && npm run build && (cd site && npm ci)
+
+      - name: Clone the archive (jehiah/nyc_legislation)
+        if: steps.gate.outputs.run == 'true'
+        run: git clone --depth 1 https://github.com/jehiah/nyc_legislation.git "$RUNNER_TEMP/archive"
+
+      - name: Build the index
+        if: steps.gate.outputs.run == 'true'
+        run: node dist/index.js index --archive "$RUNNER_TEMP/archive" --db "$RUNNER_TEMP/legistar.db" --full
+
+      - name: Build the pages
+        if: steps.gate.outputs.run == 'true'
+        run: node site/build.mjs --db "$RUNNER_TEMP/legistar.db" --out site/dist
+
+      - name: Search index (Pagefind)
+        if: steps.gate.outputs.run == 'true'
+        working-directory: site
+        run: npx pagefind --site dist
+
+      - name: Size check (fails over 900 MB)
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          rm -f site/dist/.council-site
+          node site/check-size.mjs site/dist
+          cat site/dist/build-stats.json
+          cat site/dist/build-stats.json >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the Pages artifact
+        if: steps.gate.outputs.run == 'true' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/dist
+          retention-days: 1
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    if: needs.build.outputs.run == 'true' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
+        with:
+          timeout: 600000
+
+      - name: Smoke check
+        env:
+          URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          set -e
+          for p in "" "meetings/" "bills/" "about/" "bills.json" "pagefind/pagefind.js"; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' -L "${URL}${p}")
+            echo "$code ${URL}${p}"
+            [ "$code" = "200" ]
+          done

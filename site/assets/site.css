@@ -1,0 +1,98 @@
+/* BetaNYC's copy of Council records (nyc-council-mcp #112).
+   The look: BetaNYC's theme (workspace archive/betanyc/brand.md), as on the POPS map v6 (pops-map code/site_nav.py).
+   Inside: NYSDS 1.24.0 components, hosted with the site. NYSDS's tokens are pointed at the palette below, so no
+   State font or State color is ever asked for.
+   Light mode only for now. Dark mode (#114) adds one block that redefines the tokens in :root below; nothing
+   else in this file names a color. */
+
+:root {
+  --accent: #2359a8; --accent-hover: #1a4380; --accent-soft: #B8D6FF; --tint: #EEF4FF; --page: #F9FAFF; --card: #fff;
+  --ink: #414141; --muted: #4d4d4d; --border: #949494; --hdr-bg: #fff; --hdr-ink: #2359a8; --hdr-rule: #2359a8;
+  --on-accent: #fff;
+  --display: Poppins, 'Helvetica Neue', Arial, sans-serif; --headf: Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --bodyf: Poppins, 'Helvetica Neue', Arial, sans-serif; --fs: 17px; --lh: 1.65;
+
+  /* NYSDS theme steps (designsystem.ny.gov/foundations/themes/), from the palette, as on POPS */
+  --nys-color-theme-faint: #F9FAFF; --nys-color-theme-weaker: #EEF4FF; --nys-color-theme-weak: #B8D6FF;
+  --nys-color-theme-mid: #2359a8; --nys-color-theme: #2359a8; --nys-color-theme-strong: #1a4380; --nys-color-theme-stronger: #1a4380;
+  /* NYSDS links, focus, text and fonts: BetaNYC's, never the State's */
+  --nys-color-link: var(--accent); --nys-color-link-strong: var(--accent-hover); --nys-color-link-strongest: var(--accent-hover);
+  --nys-color-focus: var(--accent); --nys-color-ink: var(--ink); --nys-color-text: var(--ink); --nys-color-text-weak: var(--muted);
+  --nys-font-family-sans: var(--bodyf); --nys-font-family-ui: var(--bodyf); --nys-font-family-body: var(--bodyf);
+  --nys-font-family-heading: var(--headf); --nys-font-family-display: var(--display); --nys-font-family-agency: var(--headf);
+  --nys-font-family-alt: var(--headf); --nys-accordion-content-max-width: none;
+}
+
+* { box-sizing: border-box; }
+html { scroll-padding-top: 16px; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 400 var(--fs)/var(--lh) var(--bodyf); }
+a { color: var(--accent); text-underline-offset: 2px; text-decoration: underline; }
+a:hover { color: var(--accent-hover); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+main:focus { outline: none; }
+.vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+[hidden] { display: none !important; }
+
+/* NYSDS hides its tags until nysds.js runs. Keep the content inside tables and accordions readable without it. */
+nys-table:not(:defined), nys-accordion:not(:defined), nys-alert:not(:defined) { visibility: visible; display: block; }
+
+/* the header: BetaNYC's, never the State's Universal Navigation or global header */
+header.site { background: var(--hdr-bg); border-bottom: 4px solid var(--hdr-rule); padding: 10px 16px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+header.site .brand { display: flex; align-items: center; line-height: 0; }
+header.site .logo { height: 30px; width: auto; display: block; }
+header.site .sep { width: 1px; height: 24px; background: var(--border); }
+header.site .crumb { font: 600 15px var(--headf); color: var(--hdr-ink); text-transform: uppercase; letter-spacing: .03em; text-decoration: none; }
+header.site .crumb:hover { text-decoration: underline; }
+.sitenav { margin-left: auto; font-size: 16px; }
+.sitenav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px 18px; flex-wrap: wrap; }
+.sitenav a { color: var(--accent); font-weight: 600; }
+.sitenav a[aria-current=page] { color: var(--ink); font-weight: 700; text-decoration: none; }
+@media (max-width: 600px) { header.site .logo { height: 22px; } .sitenav { margin-left: 0; width: 100%; } }
+
+.stale { max-width: 1230px; margin: 16px auto 0; padding: 0 16px; }
+
+.wrap { max-width: 750px; margin: 0 auto; padding: 24px 16px 54px; }
+.wrap.wide { max-width: 1230px; }
+h1 { font: 700 clamp(28px, 5vw, 40px)/1.25 var(--display); color: var(--ink); margin: 8px 0 16px; overflow-wrap: anywhere; }
+h1 .fileno { display: block; color: var(--accent); font-size: .7em; }
+h2 { font: 700 26px/1.35 var(--headf); color: var(--ink); margin: 36px 0 11px; }
+h3 { font: 700 20px/1.4 var(--headf); }
+p, li, dd { overflow-wrap: anywhere; }
+.lede { font-size: 19px; }
+.kicker { margin: 0; display: flex; gap: 11px; align-items: center; flex-wrap: wrap; font-weight: 600; color: var(--muted); }
+.note { color: var(--muted); font-size: 15px; }
+.count { color: var(--muted); }
+
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 16px 0 24px; padding: 16px; background: var(--card); border: 1px solid var(--border); }
+.facts div { display: contents; }
+.facts dt { font-weight: 700; }
+.facts dd { margin: 0; }
+@media (max-width: 600px) { .facts { grid-template-columns: 1fr; } .facts dd { margin-bottom: 8px; } }
+
+table { border-collapse: collapse; width: 100%; background: var(--card); font-size: 15px; }
+th, td { text-align: left; vertical-align: top; padding: 7px 11px; border-bottom: 1px solid var(--border); }
+th { background: var(--tint); font-family: var(--headf); }
+nys-table { display: block; overflow-x: auto; }
+nys-accordion { display: block; margin: 11px 0; }
+.billtext { white-space: pre-line; font-size: 16px; }
+
+ul.years { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 16px; }
+ul.soon { padding-left: 1.2em; }
+
+.search-controls { display: grid; gap: 11px; margin: 16px 0; padding: 16px; background: var(--card); border: 1px solid var(--border); }
+.search-controls { grid-template-columns: 1fr; }
+@media (min-width: 782px) { .search-controls { grid-template-columns: 2fr 1fr 1fr auto; align-items: end; } }
+.results { padding-left: 1.4em; }
+.results li { margin: 0 0 16px; }
+.results .r-title { font-weight: 600; }
+.results .r-ex { margin: 4px 0 0; font-size: 15px; }
+.results mark { background: var(--accent-soft); color: inherit; }
+.search-status:empty { display: none; }
+
+footer.site { border-top: 4px solid var(--hdr-rule); background: var(--card); padding: 24px 16px 36px; }
+.source { max-width: 750px; margin: 0 auto; padding: 16px; background: var(--tint); border: 1px solid var(--border); font-size: 15px; }
+.source-h { font-size: 18px; margin: 0 0 8px; }
+.source p { margin: 0 0 8px; }
+.source .source-tz { font-size: 14px; color: var(--muted); }
+.source-dates { margin: 0 0 8px; padding-left: 1.2em; }
+.foot { max-width: 750px; margin: 16px auto 0; font-size: 15px; }
