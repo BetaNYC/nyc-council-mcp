@@ -76,8 +76,8 @@ async function built() {
 
 const files = (rows) => rows.map((r) => r.file_number).sort();
 
-test("schema version is 6, so existing corpora rebuild in full", () => {
-  assert.equal(SCHEMA_VERSION, 6);
+test("schema version is at least 6, so a pre-v6 corpus rebuilds in full", () => {
+  assert.ok(SCHEMA_VERSION >= 6);
 });
 
 test("a phrase only in the body text is found", async () => {

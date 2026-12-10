@@ -6,7 +6,9 @@
  * Snippets are built at query-time by reading source JSON from the bills/events tables.
  */
 
-export const SCHEMA_VERSION = 6;
+// 7: events.time is read from the archive's Date (#107). No DDL change; the bump
+// forces one full rebuild so every existing meeting gets its time.
+export const SCHEMA_VERSION = 7;
 
 export const CREATE_TABLES = `
 PRAGMA journal_mode = WAL;

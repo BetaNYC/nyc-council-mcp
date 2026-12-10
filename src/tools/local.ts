@@ -243,7 +243,8 @@ const DEFS = [
   {
     name: "upcoming_events",
     description:
-      "Scheduled committee hearings and events in the next N days from the local index. " +
+      "Scheduled committee hearings and events in the next N days from the local index, soonest first, " +
+      "with each meeting's time (New York local, e.g. \"10:00 AM\", or \"time not listed\"). " +
       "When LEGISTAR_TOKEN is set, each meeting's agenda_status is checked against the live API " +
       "(status_checked_live; the index's value is kept in agenda_status_index when they differ), " +
       "because the archive can miss a status change such as a deferral. Use get_upcoming_hearings for the full live agenda.",
@@ -331,7 +332,7 @@ const DEFS = [
   {
     name: "get_bill_hearings",
     description:
-      "Events where a bill appeared on the agenda, identified by file number.",
+      "Events where a bill appeared on the agenda, identified by file number. Each row gives the meeting's date and its time, New York local (\"9:30 AM\") or \"time not listed\".",
     inputSchema: {
       type: "object",
       additionalProperties: false,
@@ -344,7 +345,7 @@ const DEFS = [
   {
     name: "get_event_bills",
     description:
-      "Bills and other items on a specific event's agenda, identified by event ID. Paged: returns { event_id, total, offset, limit, items }. A stated meeting can have ~180 items, so the default page is 50; raise offset to read the rest.",
+      "Bills and other items on a specific event's agenda, identified by event ID. Paged: returns { event_id, date, time, body_name, total, offset, limit, items }; time is New York local (e.g. \"1:30 PM\") or \"time not listed\". A stated meeting can have ~180 items, so the default page is 50; raise offset to read the rest.",
     inputSchema: {
       type: "object",
       additionalProperties: false,
