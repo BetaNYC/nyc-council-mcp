@@ -10,8 +10,8 @@ To report a bug in this server or ask for a new feature, [open an issue on GitHu
 ## Unreleased: Meeting times were missing from the local index
 
 - **Tags:** MCP, Data, Correction
-- **What changed:** Answers about Council meetings from the local index gave the date but never the time of day, for every meeting, since the local index was added on May 26, 2026. For example, the November 19, 2026 Stated Meeting showed no time; Legistar lists it at 1:30 PM. Meetings now show the time the Council lists, in New York time, or say "time not listed", and meetings on the same day are in time order. A list of a meeting's agenda now also says which meeting it is, its date and time.
-- **If you used the old numbers:** If an answer gave a meeting without a time, or if you took a meeting's time from somewhere else in that answer, check the time on the meeting's page on the Council's calendar at legistar.council.nyc.gov. Dates were right. Answers from the live hearings tool already had times.
+- **What changed:** Answers about Council meetings from the local index gave the date but never the time of day, for every meeting, since the local index was added on May 26, 2026. For example, the November 19, 2026 Stated Meeting showed no time; Legistar lists it at 1:30 PM. Meetings now show the time the Council lists, in New York time, or say "time not listed"; meetings on the same day are in time order, and a list of a meeting's agenda now also says which meeting it is, its date and time.
+- **If you used the old numbers:** If an answer gave a meeting with no time, at midnight, or with a time it did not show from the Council's record, check the time on the meeting's page on the Council's calendar at legistar.council.nyc.gov. Dates were right. Answers from the live hearings tool already had times.
 - **MCP version:** [nyc-council-mcp 2.10.1](CHANGELOG.md#2101---unreleased)
 - **More detail:** [The issue](https://github.com/BetaNYC/nyc-council-mcp/issues/107) · [Release notes](CHANGELOG.md#2101---unreleased)
 

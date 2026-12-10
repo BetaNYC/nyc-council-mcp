@@ -370,17 +370,19 @@ export function upcomingEvents(
       FROM events
       WHERE date >= ? AND date <= ?
       ORDER BY date ASC, event_id ASC
-      LIMIT ?
     `
     )
-    .all(today, nyDateString(future), limit) as EventRow[];
+    .all(today, nyDateString(future)) as EventRow[];
   // "10:00 AM" sorts after "1:30 PM" as text, so order each day by the clock in JS.
   // A meeting with no time goes last on its day.
   const key = (r: EventRow) => minutesOfDay(r.time) ?? 24 * 60;
   const ordered = rows
     .map((r, i) => ({ r, i }))
     .sort((a, b) => a.r.date.localeCompare(b.r.date) || key(a.r) - key(b.r) || a.i - b.i)
-    .map(({ r }) => r);
+    .map(({ r }) => r)
+    // Cut to the limit only after ordering by the clock, so a day split by the
+    // limit keeps its earliest meetings, not its lowest event IDs.
+    .slice(0, limit);
   return withShownTime(ordered);
 }
 

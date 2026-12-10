@@ -196,12 +196,15 @@ function isoDate(raw: string | null | undefined): string | null {
  * archive event file. The archive has no Time field: it folds the time into Date,
  * as New York local time with its offset ("2026-11-19T13:30:00-05:00"). The clock
  * digits are read as written and never converted, so the time stays New York
- * local. A Time field, if the archive ever adds one, wins. Midnight and anything
+ * local. A date with any offset other than -05:00 or -04:00 gives null. A Time
+ * field, if the archive ever adds one, wins. Midnight and anything
  * unreadable give null ("time not listed"), never a guessed time.
  */
 export function archiveEventTime(event: { Date?: string | null; Time?: string | null }): string | null {
   if (typeof event.Time === "string" && event.Time.trim() !== "") return event.Time.trim();
-  const m = /^\d{4}-\d{2}-\d{2}T(\d{2}):(\d{2})/.exec(event.Date ?? "");
+  // Only the two New York offsets are trusted: EST (-05:00) and EDT (-04:00).
+  // Any other offset, or none, means the clock may not be New York time.
+  const m = /^\d{4}-\d{2}-\d{2}T(\d{2}):(\d{2})(?::\d{2}(?:\.\d+)?)?(-0[45]:00)$/.exec(event.Date ?? "");
   if (!m) return null;
   const h = Number(m[1]);
   const min = Number(m[2]);

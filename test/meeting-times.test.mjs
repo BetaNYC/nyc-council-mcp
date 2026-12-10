@@ -62,6 +62,12 @@ test("archiveEventTime: midnight, a bare date or no Date is 'not listed' (null),
   assert.equal(archiveEventTime({ ...real, Date: "2026-11-19T00:00:00-05:00" }), null);
   assert.equal(archiveEventTime({ ...real, Date: "2026-11-19" }), null);
   assert.equal(archiveEventTime({ ...real, Date: undefined }), null);
+  // Only New York's two offsets are trusted; any other offset, or none, is not listed.
+  assert.equal(archiveEventTime({ ...real, Date: "2026-11-19T13:30:00Z" }), null);
+  assert.equal(archiveEventTime({ ...real, Date: "2026-11-19T13:30:00+00:00" }), null);
+  assert.equal(archiveEventTime({ ...real, Date: "2026-11-19T13:30:00-08:00" }), null);
+  assert.equal(archiveEventTime({ ...real, Date: "2026-11-19T13:30:00" }), null);
+  assert.equal(archiveEventTime({ ...real, Date: "2026-07-09T11:00:00-04:00" }), "11:00 AM");
   // Noon and 12:xx stay PM.
   assert.equal(archiveEventTime({ ...real, Date: "2026-11-19T12:00:00-05:00" }), "12:00 PM");
   // A Time field, if the archive ever writes one, wins.
@@ -129,6 +135,17 @@ test("upcoming_events gives times, orders a day by the clock, and says when a ti
     ]
   );
   assert.equal(TIME_NOT_LISTED, "time not listed");
+});
+
+test("upcoming_events cuts to the limit after ordering by the clock, keeping a day's earliest meeting", async () => {
+  const { dbPath } = await built();
+  const db = new Database(dbPath);
+  const today = nyDateString();
+  // 22545 (1:30 PM) has the lower event ID; 22881 (10:00 AM) is earlier by the clock.
+  db.prepare("UPDATE events SET date = ? WHERE event_id IN (22545, 22881)").run(today);
+  const rows = upcomingEvents(db, { days: 1, limit: 1 });
+  db.close();
+  assert.deepEqual(rows.map((r) => [r.event_id, r.time]), [[22881, "10:00 AM"]]);
 });
 
 test("an index built before times were read rebuilds once and gains them", async () => {
