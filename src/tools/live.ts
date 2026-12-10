@@ -19,6 +19,9 @@ import {
   legistarUrl,
   summarizeHearing,
   UPCOMING_HEARINGS_MAX,
+  isLegistarDown,
+  type LegistarError,
+  type LegistarFetchOpts,
   type LegistarMatter,
 } from "../legistar.js";
 import { failure } from "./errors.js";
@@ -209,20 +212,51 @@ function capped(rows: unknown[], asked: number | undefined, fallback: number, ma
   return notes.length ? { content: [body, { type: "text", text: notes.join(" ") }] } : { content: [body] };
 }
 
-export async function handleLiveTool(name: string, args: Record<string, unknown>, token: string): Promise<LiveResult> {
-  return withLiveSource(name, await runLiveTool(name, args, token));
+/**
+ * How a live tool behaves when the server can answer without Legistar (#111). `fetch` sets the
+ * Legistar request (one try, a short timeout); `onDown` gives the answer when Legistar cannot be
+ * reached (isLegistarDown). That answer carries its own source line, not the live one.
+ */
+export type LiveOpts = {
+  fetch?: LegistarFetchOpts;
+  onDown?: (err: LegistarError) => LiveResult | Promise<LiveResult>;
+};
+
+/** Thrown inside a live tool to hand an outage to onDown, past the tool's own error answer. */
+class Down {
+  constructor(readonly err: LegistarError) {}
+}
+
+export async function handleLiveTool(
+  name: string,
+  args: Record<string, unknown>,
+  token: string,
+  opts: LiveOpts = {}
+): Promise<LiveResult> {
+  try {
+    return withLiveSource(name, await runLiveTool(name, args, token, opts));
+  } catch (down) {
+    if (!(down instanceof Down) || !opts.onDown) throw down;
+    try {
+      return await opts.onDown(down.err);
+    } catch (err) {
+      return failure(err, name, LIVE_TOOL_DEFS, token);
+    }
+  }
 }
 
 async function runLiveTool(
   name: string,
   args: Record<string, unknown>,
-  token: string
+  token: string,
+  opts: LiveOpts
 ): Promise<LiveResult> {
+  const f = opts.fetch ?? {};
   try {
     switch (name) {
       case "get_bill": {
         const { file_number } = z.object({ file_number: z.string() }).strict().parse(args);
-        const results = await getBill(token, file_number);
+        const results = await getBill(token, file_number, f);
         if (results.length === 0) {
           return { content: [{ type: "text", text: `No bill found with file number ${file_number}.` }] };
         }
@@ -269,7 +303,8 @@ async function runLiveTool(
         const { events: results, missingAgendas } = await getUpcomingHearingsReport(
           token,
           days_ahead ?? 14,
-          include_agenda ?? true
+          include_agenda ?? true,
+          { fetch: f }
         );
         // #22: short shape by default; the raw payload only on request.
         const out = (detail ?? "summary") === "full" ? results : results.map(summarizeHearing);
@@ -292,7 +327,7 @@ async function runLiveTool(
 
       case "get_council_member": {
         const { name: memberName } = z.object({ name: z.string() }).strict().parse(args);
-        const { people: results, total } = await getCouncilMemberMatches(token, memberName);
+        const { people: results, total } = await getCouncilMemberMatches(token, memberName, f);
         if (total > COUNCIL_MEMBER_MAX) {
           return {
             content: [
@@ -321,13 +356,13 @@ async function runLiveTool(
 
       case "get_committee": {
         const { name: committeeName } = z.object({ name: z.string() }).strict().parse(args);
-        const results = await getCommittee(token, committeeName, 11);
+        const results = await getCommittee(token, committeeName, 11, f);
         return capped(results, 10, 10, 10, "use more of the committee's name");
       }
 
       case "get_votes": {
         const { event_item_id } = z.object({ event_item_id: z.number() }).strict().parse(args);
-        const results = await getVotes(token, event_item_id);
+        const results = await getVotes(token, event_item_id, f);
         if (results.length > 0) return json(results);
         // An empty list is not "nobody voted": say what it can mean (found in the live check, 2026-11-19).
         return {
@@ -347,7 +382,7 @@ async function runLiveTool(
         const { limit } = z
           .object({ limit: limitArg() })
           .strict().parse(args ?? {});
-        const results = await listRecentLegislation(token, Math.min(limit ?? 25, LIVE_LIST_MAX) + 1);
+        const results = await listRecentLegislation(token, Math.min(limit ?? 25, LIVE_LIST_MAX) + 1, f);
         return capped(results.map(withLegistarUrl), limit, 25, LIVE_LIST_MAX, "use search_legislation_live or recent_bills");
       }
 
@@ -355,6 +390,7 @@ async function runLiveTool(
         return { content: [{ type: "text", text: `Unknown live tool: ${name}` }], isError: true };
     }
   } catch (err) {
+    if (opts.onDown && isLegistarDown(err)) throw new Down(err);
     return failure(err, name, LIVE_TOOL_DEFS, token);
   }
 }
@@ -383,11 +419,20 @@ export const LIVE_SEARCH_TOOL_DEF = annotateTools([{
   },
 }], true)[0];
 
-export async function handleLiveSearch(args: Record<string, unknown>, token: string): Promise<LiveResult> {
-  return withLiveSource(LIVE_SEARCH_TOOL_DEF.name, await runLiveSearch(args, token));
+export async function handleLiveSearch(args: Record<string, unknown>, token: string, opts: LiveOpts = {}): Promise<LiveResult> {
+  try {
+    return withLiveSource(LIVE_SEARCH_TOOL_DEF.name, await runLiveSearch(args, token, opts));
+  } catch (down) {
+    if (!(down instanceof Down) || !opts.onDown) throw down;
+    try {
+      return await opts.onDown(down.err);
+    } catch (err) {
+      return failure(err, LIVE_SEARCH_TOOL_DEF.name, [LIVE_SEARCH_TOOL_DEF], token);
+    }
+  }
 }
 
-async function runLiveSearch(args: Record<string, unknown>, token: string): Promise<LiveResult> {
+async function runLiveSearch(args: Record<string, unknown>, token: string, opts: LiveOpts): Promise<LiveResult> {
   // Every failure is an isError answer, as in handleLiveTool. Re-throwing turned a bad
   // argument or an upstream failure into an MCP protocol error (found on home-hearth, 2026-11-13).
   try {
@@ -398,9 +443,10 @@ async function runLiveSearch(args: Record<string, unknown>, token: string): Prom
         order: z.enum(["date_desc", "date_asc"]).optional(),
       })
       .strict().parse(args);
-    const results = await searchLegislation(token, query, Math.min(limit ?? 20, LIVE_LIST_MAX) + 1, order ?? "date_desc");
+    const results = await searchLegislation(token, query, Math.min(limit ?? 20, LIVE_LIST_MAX) + 1, order ?? "date_desc", opts.fetch);
     return capped(results.map(withLegistarUrl), limit, 20, LIVE_LIST_MAX, "add words to the query, or set order='date_asc' for the oldest");
   } catch (err) {
+    if (opts.onDown && isLegistarDown(err)) throw new Down(err);
     return failure(err, LIVE_SEARCH_TOOL_DEF.name, [LIVE_SEARCH_TOOL_DEF], token);
   }
 }

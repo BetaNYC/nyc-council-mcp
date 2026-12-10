@@ -2,6 +2,7 @@
 
 import { test, afterEach } from "node:test";
 import assert from "node:assert/strict";
+import { clearLegistarDown } from "../dist/legistar.js";
 import Database from "better-sqlite3";
 
 import { handleLiveTool, liveSourceLine, LIVE_TOOL_DEFS } from "../dist/tools/live.js";
@@ -15,7 +16,8 @@ import {
 } from "../dist/legistar.js";
 
 const realFetch = globalThis.fetch;
-afterEach(() => { globalThis.fetch = realFetch; });
+// #111: a failed call leaves a short "Legistar is down" memory; each test starts without it.
+afterEach(() => { globalThis.fetch = realFetch; clearLegistarDown(); });
 const last = (res) => res.content.at(-1).text;
 const URL_ = "https://webapi.legistar.com/v1/nyc/matters?token=T0K3N";
 

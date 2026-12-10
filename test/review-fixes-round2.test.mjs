@@ -2,6 +2,7 @@
 
 import { test, afterEach } from "node:test";
 import assert from "node:assert/strict";
+import { clearLegistarDown } from "../dist/legistar.js";
 import { readFileSync } from "node:fs";
 import Database from "better-sqlite3";
 
@@ -16,7 +17,8 @@ import { nyDateString } from "../dist/dates.js";
 import { getUpcomingHearingsReport, AGENDA_BUDGET_MS, AGENDA_CONCURRENCY } from "../dist/legistar.js";
 
 const realFetch = globalThis.fetch;
-afterEach(() => { globalThis.fetch = realFetch; });
+// #111: a failed call leaves a short "Legistar is down" memory; each test starts without it.
+afterEach(() => { globalThis.fetch = realFetch; clearLegistarDown(); });
 const last = (res) => res.content.at(-1).text;
 const DATA_SOURCES = JSON.parse(readFileSync(new URL("../DATA-SOURCES.json", import.meta.url), "utf8"));
 const topic = (id) => DATA_SOURCES.sources.find((s) => s.id === id);

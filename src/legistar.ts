@@ -1,4 +1,4 @@
-import { nyDateString } from "./dates.js";
+import { nyDateString, nyMinuteString } from "./dates.js";
 import { nameMatches } from "./names.js";
 import { USER_AGENT } from "./version.js";
 import { errorSummary } from "./betanyc-tools.js";
@@ -342,16 +342,87 @@ export const LEGISTAR_MAX_WAIT_MS = 10_000;
 
 /** A failed Legistar request. The message never carries the request URL, which holds the token. */
 export class LegistarError extends Error {
+  /** When Legistar was tried. For a call skipped because Legistar was just found down
+   * (`skipped`), the time of the try that found it down. */
+  readonly triedAt: Date;
+  /** True when no request was sent, because Legistar was found down moments before (#111). */
+  readonly skipped: boolean;
   constructor(
     message: string,
     readonly status: number | null = null,
     readonly body: string | null = null,
     /** True when the request or its reply ran out of time (timeoutMs). */
-    readonly timedOut = false
+    readonly timedOut = false,
+    opts: { triedAt?: Date; skipped?: string } = {}
   ) {
     super(message);
     this.name = "LegistarError";
+    this.triedAt = opts.triedAt ?? new Date();
+    this.skipped = opts.skipped !== undefined;
+    this.downReason = opts.skipped ?? null;
   }
+  /** For a skipped call: why Legistar could not be reached at triedAt. */
+  readonly downReason: string | null;
+}
+
+// ---------------------------------------------------------------------------
+// When Legistar is down (#111)
+// ---------------------------------------------------------------------------
+
+/** How long a live tool waits for Legistar when the local index can answer instead (#111). The
+ * slowest calls seen take about 5 seconds; the usual limit is LEGISTAR_TIMEOUT_MS. */
+export const LEGISTAR_DOWN_TIMEOUT_MS = 10_000;
+/** How long this server remembers that Legistar could not be reached. Calls in that time fail at
+ * once, without a request, so each one does not wait out the timeout (#111). */
+export const LEGISTAR_DOWN_MEMORY_MS = 2 * 60_000;
+
+/**
+ * The page Akamai, Legistar's edge network, sends instead of the API: HTML titled "Access
+ * Denied", HTTP 403, served before any token is read and also with no token. Seen 2026-12-10
+ * (test/fixtures/legistar-down/edge-403-access-denied.html). Legistar's own answers are JSON, so
+ * a 403 with any other body is not treated as an outage.
+ */
+export function isEdgeAccessDenied(body: string | null | undefined): boolean {
+  const b = (body ?? "").trim();
+  return /^<(!doctype\s+)?html[\s>]/i.test(b) && /<title>\s*Access Denied\s*<\/title>/i.test(b);
+}
+
+/**
+ * True when a failed call means Legistar could not be reached (#111): no answer (a network
+ * error), no answer in time, a 5xx, or the edge's "Access Denied" page. A 404, a 400, a 429, a
+ * 401 or 403 from Legistar itself (a bad token), and a reply that could not be read are true
+ * answers, not outages, so they are not.
+ */
+export function isLegistarDown(err: unknown): err is LegistarError {
+  if (!(err instanceof LegistarError)) return false;
+  if (err.skipped || err.timedOut) return true;
+  if (err.status === null) return true;
+  if (err.status >= 500) return true;
+  return err.status === 403 && isEdgeAccessDenied(err.body);
+}
+
+/** Why Legistar could not be reached, in one plain phrase with no final period (#111). */
+export function legistarDownReason(err: LegistarError): string {
+  if (err.skipped) {
+    return `${err.downReason}; it was found down moments before, and this server waits ${LEGISTAR_DOWN_MEMORY_MS / 60_000} minutes before trying again`;
+  }
+  if (err.status === 403 && isEdgeAccessDenied(err.body)) {
+    return 'the Legistar API\'s edge network answered HTTP 403 "Access Denied", before reading any token';
+  }
+  return err.message.replace(/\.$/, "");
+}
+
+let lastDown: { at: Date; why: string } | null = null;
+
+/** The last time Legistar could not be reached, and why, if it was within LEGISTAR_DOWN_MEMORY_MS. */
+export function legistarDownRecently(now: number = Date.now()): { at: Date; why: string } | null {
+  if (lastDown && now - lastDown.at.getTime() < LEGISTAR_DOWN_MEMORY_MS && now >= lastDown.at.getTime()) return lastDown;
+  return null;
+}
+
+/** Forget that Legistar was down (after an answer, and in tests). */
+export function clearLegistarDown(): void {
+  lastDown = null;
 }
 
 /**
@@ -377,11 +448,47 @@ export function retryWaitMs(retryAfter: string | null | undefined, attempt: numb
  * built here includes the URL, and the token is removed from anything the network layer or
  * Legistar says (#87). The reply is read and parsed inside the same try as the request, so a
  * timeout or a bad body while reading it is a plain LegistarError too.
+ *
+ * When a request finds Legistar down (isLegistarDown), the server remembers it for
+ * LEGISTAR_DOWN_MEMORY_MS: requests in that time fail at once with a `skipped` LegistarError,
+ * and any answer from Legistar ends it (#111).
  */
 export async function legistarFetch<T>(
   url: string,
-  opts: { timeoutMs?: number; sleep?: (ms: number) => Promise<void>; retry?: boolean } = {}
+  opts: LegistarFetchOpts & { sleep?: (ms: number) => Promise<void> } = {}
 ): Promise<T> {
+  const recent = legistarDownRecently();
+  if (recent) {
+    throw new LegistarError(
+      `Legistar could not be reached at ${nyMinuteString(recent.at)} (${recent.why}), so it was not tried again; ` +
+        `this server waits ${LEGISTAR_DOWN_MEMORY_MS / 60_000} minutes before trying again.`,
+      null,
+      null,
+      false,
+      { triedAt: recent.at, skipped: recent.why }
+    );
+  }
+  try {
+    const out = await fetchOnce<T>(url, opts);
+    lastDown = null;
+    return out;
+  } catch (err) {
+    if (opts.noteDown !== false && isLegistarDown(err)) {
+      lastDown = { at: err.triedAt, why: legistarDownReason(err) };
+    }
+    throw err;
+  }
+}
+
+/** Options for one Legistar request. `noteDown: false` keeps a failure out of the "Legistar is
+ * down" memory (#111): the agenda fan-out uses it, as one missing agenda is not an outage. */
+export type LegistarFetchOpts = { timeoutMs?: number; retry?: boolean; noteDown?: boolean };
+
+async function fetchOnce<T>(
+  url: string,
+  opts: { timeoutMs?: number; sleep?: (ms: number) => Promise<void>; retry?: boolean }
+): Promise<T> {
+  const triedAt = new Date();
   const timeoutMs = opts.timeoutMs ?? LEGISTAR_TIMEOUT_MS;
   const sleep = opts.sleep ?? ((ms: number) => new Promise<void>((r) => setTimeout(r, ms)));
   const retry = opts.retry ?? true;
@@ -404,11 +511,12 @@ export async function legistarFetch<T>(
             : `The Legistar API did not answer within ${timeoutMs / 1000} seconds.`,
           null,
           null,
-          true
+          true,
+          { triedAt }
         );
       }
-      if (res) throw new LegistarError(`The Legistar API's reply could not be read (${why}).`, res.status);
-      throw new LegistarError(`Could not reach the Legistar API (${why}).`);
+      if (res) throw new LegistarError(`The Legistar API's reply could not be read (${why}).`, res.status, null, false, { triedAt });
+      throw new LegistarError(`Could not reach the Legistar API (${why}).`, null, null, false, { triedAt });
     }
     const retryable = retry && (res.status === 429 || res.status >= 500);
     const wait = retryable && attempt <= LEGISTAR_MAX_RETRIES ? retryWaitMs(res.headers?.get("retry-after"), attempt) : null;
@@ -421,7 +529,9 @@ export async function legistarFetch<T>(
     throw new LegistarError(
       `The Legistar API answered HTTP ${res.status}${res.statusText ? ` ${res.statusText}` : ""}.`,
       res.status,
-      hide(body)
+      hide(body),
+      false,
+      { triedAt }
     );
   }
 }
@@ -470,7 +580,8 @@ export async function searchLegislation(
   token: string,
   query: string,
   limit = 20,
-  order: MatterSearchOrder = "date_desc"
+  order: MatterSearchOrder = "date_desc",
+  fetchOpts: LegistarFetchOpts = {}
 ): Promise<LegistarMatter[]> {
   const filter = buildMatterSearchFilter(query);
   // An empty query would otherwise build an empty $filter that matches every
@@ -485,7 +596,7 @@ export async function searchLegislation(
     // legislation without a very high limit.
     $orderby: `MatterIntroDate ${order === "date_asc" ? "asc" : "desc"}`,
   });
-  return legistarFetch<LegistarMatter[]>(url);
+  return legistarFetch<LegistarMatter[]>(url, fetchOpts);
 }
 
 // MatterFile values are type-prefixed in Legistar (verified live 2026-07-06:
@@ -498,7 +609,7 @@ export async function searchLegislation(
 // stays a single query.
 const MATTER_FILE_PREFIXES = ["Int", "Res", "LU"];
 
-export async function getBill(token: string, fileNumber: string): Promise<LegistarMatter[]> {
+export async function getBill(token: string, fileNumber: string, fetchOpts: LegistarFetchOpts = {}): Promise<LegistarMatter[]> {
   const trimmed = fileNumber.trim();
   const candidates = /^\d{4}-\d{4}$/.test(trimmed)
     ? [fileNumber, ...MATTER_FILE_PREFIXES.map((prefix) => `${prefix} ${trimmed}`)]
@@ -514,7 +625,8 @@ export async function getBill(token: string, fileNumber: string): Promise<Legist
         buildUrl("/matters", token, {
           $filter: `MatterFile eq '${odataString(candidate)}'`,
           $top: "1",
-        })
+        }),
+        fetchOpts
       )
     )
   );
@@ -572,7 +684,7 @@ export async function getBillHistory(token: string, matterId: number): Promise<L
 export async function getEventItems(
   token: string,
   eventId: number,
-  opts: { retry?: boolean; timeoutMs?: number } = {}
+  opts: LegistarFetchOpts = {}
 ): Promise<LegistarEventItem[]> {
   const url = buildUrl(`/events/${eventId}/eventitems`, token);
   return legistarFetch<LegistarEventItem[]>(url, opts);
@@ -627,7 +739,7 @@ export async function getUpcomingHearingsReport(
   token: string,
   daysAhead = 14,
   includeAgenda = true,
-  opts: { clock?: () => number; budgetMs?: number } = {}
+  opts: { clock?: () => number; budgetMs?: number; fetch?: LegistarFetchOpts } = {}
 ): Promise<{ events: LegistarEvent[]; missingAgendas: MissingAgenda[] }> {
   const now = new Date();
   const future = new Date(now.getTime() + daysAhead * 24 * 60 * 60 * 1000);
@@ -638,7 +750,7 @@ export async function getUpcomingHearingsReport(
     $orderby: "EventDate asc",
     $top: String(UPCOMING_HEARINGS_MAX),
   });
-  const events = sortByDateAndTime(await legistarFetch<LegistarEvent[]>(url));
+  const events = sortByDateAndTime(await legistarFetch<LegistarEvent[]>(url, opts.fetch));
   if (!includeAgenda) return { events, missingAgendas: [] };
 
   const clock = opts.clock ?? Date.now;
@@ -662,7 +774,11 @@ export async function getUpcomingHearingsReport(
       // The request may take only the time left in the budget.
       const cut = left < LEGISTAR_TIMEOUT_MS;
       try {
-        event.EventItems = await getEventItems(token, event.EventId, { retry: false, timeoutMs: cut ? left : LEGISTAR_TIMEOUT_MS });
+        event.EventItems = await getEventItems(token, event.EventId, {
+          retry: false,
+          timeoutMs: cut ? left : LEGISTAR_TIMEOUT_MS,
+          noteDown: false,
+        });
       } catch (err) {
         let reason: string;
         if (err instanceof LegistarError && err.timedOut && cut) {
@@ -768,13 +884,14 @@ export async function getCouncilMember(
 /** Active members whose name matches, the first COUNCIL_MEMBER_MAX of them, and how many matched. */
 export async function getCouncilMemberMatches(
   token: string,
-  name: string
+  name: string,
+  fetchOpts: LegistarFetchOpts = {}
 ): Promise<{ people: CouncilMemberRecord[]; total: number }> {
   // Fetch every active member (about 180 rows, one request) and match the name
   // here: upstream substringof misses middle initials, odd spacing and accents
   // (#40). See names.ts. All of them are in hand, so the total is known.
   const url = buildUrl("/persons", token, { $filter: "PersonActiveFlag eq 1" });
-  const people = await legistarFetch<LegistarPerson[]>(url);
+  const people = await legistarFetch<LegistarPerson[]>(url, fetchOpts);
   const matched = people.filter((p) => nameMatches(name, p.PersonFullName));
   return { people: correctPersonProfiles(matched.slice(0, COUNCIL_MEMBER_MAX)), total: matched.length };
 }
@@ -782,30 +899,33 @@ export async function getCouncilMemberMatches(
 export async function getCommittee(
   token: string,
   name: string,
-  limit = 10
+  limit = 10,
+  fetchOpts: LegistarFetchOpts = {}
 ): Promise<LegistarBody[]> {
   const url = buildUrl("/bodies", token, {
     $filter: `substringof('${odataString(name)}',BodyName) and BodyActiveFlag eq 1`,
     $top: String(limit),
   });
-  return legistarFetch<LegistarBody[]>(url);
+  return legistarFetch<LegistarBody[]>(url, fetchOpts);
 }
 
 export async function getVotes(
   token: string,
-  eventItemId: number
+  eventItemId: number,
+  fetchOpts: LegistarFetchOpts = {}
 ): Promise<LegistarVote[]> {
   const url = buildUrl(`/eventitems/${eventItemId}/votes`, token);
-  return legistarFetch<LegistarVote[]>(url);
+  return legistarFetch<LegistarVote[]>(url, fetchOpts);
 }
 
 export async function listRecentLegislation(
   token: string,
-  limit = 25
+  limit = 25,
+  fetchOpts: LegistarFetchOpts = {}
 ): Promise<LegistarMatter[]> {
   const url = buildUrl("/matters", token, {
     $orderby: "MatterIntroDate desc",
     $top: String(limit),
   });
-  return legistarFetch<LegistarMatter[]>(url);
+  return legistarFetch<LegistarMatter[]>(url, fetchOpts);
 }

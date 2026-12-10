@@ -4,6 +4,7 @@
 
 import { test, afterEach } from "node:test";
 import assert from "node:assert/strict";
+import { clearLegistarDown } from "../dist/legistar.js";
 import Database from "better-sqlite3";
 
 import { handleLiveTool, handleLiveSearch, LIVE_TOOL_DEFS } from "../dist/tools/live.js";
@@ -13,7 +14,8 @@ import { UPSTREAM_BODY_MAX } from "../dist/betanyc-tools.js";
 
 const TOKEN = "s3cr3t-T0KEN+/=";
 const realFetch = globalThis.fetch;
-afterEach(() => { globalThis.fetch = realFetch; });
+// #111: a failed call leaves a short "Legistar is down" memory; each test starts without it.
+afterEach(() => { globalThis.fetch = realFetch; clearLegistarDown(); });
 
 const ARGS = {
   get_bill: { file_number: "Int 0001-2024" }, get_bill_history: { matter_id: 1 }, get_bill_attachments: { matter_id: 1 },
@@ -55,7 +57,8 @@ test("a server error says to try again and names the tools that still work", asy
   globalThis.fetch = async () => new Response("", { status: 500 });
   const res = await handleLiveTool("get_votes", { event_item_id: 1 }, TOKEN);
   assert.equal(res.isError, true);
-  assert.match(text(res), /^Error: The Legistar API answered HTTP 500.*Try again in a minute\..*local-index tools/s);
+  // #111: a 5xx means Legistar is down, so the error says so (no local index in this call).
+  assert.match(text(res), /^Error: Legistar is down: .*The Legistar API answered HTTP 500.*Try again in a few minutes\..*local tools/s);
 }, { timeout: 10_000 });
 
 test("a bad argument is a plain sentence, not a JSON dump of schema issues", () => {

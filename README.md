@@ -262,6 +262,20 @@ These require `LEGISTAR_DB_PATH` and a built index (see [Setup](#installation)).
 
 These require `LEGISTAR_TOKEN`.
 
+**When Legistar can't be reached.** With a local index (hybrid mode), these tools try Legistar once, wait at most 10 seconds, and, if Legistar cannot be reached, answer from the local index instead. "Cannot be reached" means no answer (a network error), no answer in time, an HTTP 5xx, or the `403 Access Denied` page Legistar's edge network sends before it reads any token (seen on 2026-12-10). The answer says that Legistar could not be reached, when it was tried (New York time), and when the local copy was built; then the local tool's usual source line, last. Its fields are the local tool's, not Legistar's. After one failed try the server remembers for 2 minutes that Legistar is down, so the next calls answer at once instead of each waiting. A real "not found", a bad token or a rate limit is Legistar's answer, not an outage, and never falls back.
+
+| Live tool | Answers from |
+|---|---|
+| `get_bill` | `get_matter` |
+| `search_legislation_live` | `search_legislation` (ordered by match, so `order` is not applied) |
+| `list_recent_legislation` | `recent_bills` (the last year) |
+| `get_upcoming_hearings` | `upcoming_events` (no agenda items; use `get_event_bills`) |
+| `get_council_member` | the index's active members, with district, terms and the `curated` block (no contact details) |
+| `get_committee` | `committee_roster` |
+| `get_votes` | `vote_breakdown`, the roll call for that agenda item, when the item maps to a matter in the index |
+
+`get_bill_attachments` has no local copy: it says Legistar is down and points to `get_matter`, which lists the attachments the index has. Without a local index, every live tool says Legistar is down, when it was tried, and to try again in a few minutes.
+
 | Tool | Description |
 |---|---|
 | `get_bill` | Current status and record for a bill. A bare `NNNN-YYYY` number is ambiguous (it can be both an `Int` and a `Res`); an ambiguous match is rejected with an error naming every candidate, so re-call with the exact type-prefixed number |

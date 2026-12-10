@@ -6,7 +6,8 @@
 
 import { ZodError } from "zod";
 import { errorSummary, toolError, type ToolResult } from "../betanyc-tools.js";
-import { LegistarError } from "../legistar.js";
+import { LegistarError, isEdgeAccessDenied, isLegistarDown, legistarDownReason } from "../legistar.js";
+import { nyMinuteString } from "../dates.js";
 import { unknownParamMessage } from "./unknown-param.js";
 
 type ToolDefLike = Parameters<typeof unknownParamMessage>[2][number];
@@ -31,10 +32,32 @@ export function failure(
     const what = err.issues.map((i) => `${i.path.join(".") || "input"}: ${i.message}`).join("; ");
     return toolError(`${toolName} got arguments it cannot use (${what}). Check the arguments and try again.`, { secrets });
   }
+  if (isLegistarDown(err)) {
+    // The edge's HTML page is named in the reason, not repeated; any other body is kept.
+    const body = isEdgeAccessDenied(err.body) ? null : err.body;
+    return toolError(legistarDownMessage(err, toolName), { upstreamBody: body, secrets });
+  }
   if (err instanceof LegistarError) {
     return toolError(`${err.message} ${legistarHint(err.status)}`, { upstreamBody: err.body, secrets });
   }
   // One plain line (errorSummary, shared module 1.5.2): never a stack frame, at most 300
   // characters. toolError then removes the token.
   return toolError(errorSummary(err), { secrets });
+}
+
+/**
+ * The error a live tool gives when Legistar cannot be reached and it has no local answer (#111):
+ * get_bill_attachments, every live tool when the server has no local index, and get_bill_history
+ * in live-only mode. It says Legistar is down, when it was tried, and which tools still answer.
+ * The edge's HTML page is not repeated: the reason names it.
+ */
+export function legistarDownMessage(err: LegistarError, toolName: string): string {
+  const head = `Legistar is down: it could not be reached when this server tried it at ${nyMinuteString(err.triedAt)} (${legistarDownReason(err)}).`;
+  const local =
+    toolName === "get_bill_attachments"
+      ? " get_bill_attachments has no copy in the local index, so it cannot answer until Legistar is back. " +
+        "The local tools still answer from BetaNYC's copy of the Council's records: get_matter (by file number) lists the attachments the index has, with download links; " +
+        "search_legislation and get_bill_history work too (they need LEGISTAR_DB_PATH)."
+      : " Try again in a few minutes. The local tools (search_legislation, get_matter, get_bill_history, upcoming_events) still answer from BetaNYC's copy of the Council's records (they need LEGISTAR_DB_PATH).";
+  return head + local;
 }
