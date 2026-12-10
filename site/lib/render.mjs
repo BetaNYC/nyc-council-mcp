@@ -101,6 +101,39 @@ export function sourceFacts(state) {
   };
 }
 
+/** An instant → "Dec 10, 2026, 6:00 a.m." in New York time. */
+export function nyShortMinute(date) {
+  return date
+    .toLocaleString("en-US", { timeZone: TZ, month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" })
+    .replace(/\s?AM$/, " a.m.").replace(/\s?PM$/, " p.m.");
+}
+
+/** An instant → its New York day, "December 4, 2026". */
+export function nyLongDay(date) {
+  return date.toLocaleDateString("en-US", { timeZone: TZ, month: "long", day: "numeric", year: "numeric" });
+}
+
+/**
+ * The out-of-date notice: what Legistar's API did when this copy was made (facts.legistar, from
+ * lib/legistar-check.mjs), and the archive's date. Shown from the start when Legistar was down;
+ * otherwise hidden, and site.js shows it when the archive is more than 3 days old.
+ */
+export function staleNotice(facts) {
+  const lg = facts.legistar || { status: "not checked", checked_at: null };
+  const at = lg.checked_at ? new Date(lg.checked_at) : null;
+  const when = at && !isNaN(at) ? `<time datetime="${esc(at.toISOString())}">${esc(nyShortMinute(at))}</time>` : null;
+  let first;
+  if (lg.status === "down" && when) first = `When this copy was made (${when}), the Council's Legistar API could not be reached.`;
+  else if (lg.status === "up" && when) first = `When this copy was made (${when}), the Council's Legistar API could be reached.`;
+  else first = "Whether the Council's Legistar API could be reached when this copy was made was not checked.";
+  const d = facts.commitIso ? new Date(facts.commitIso) : null;
+  const archive = d && !isNaN(d)
+    ? `The archive this copy is built from was last updated on <time datetime="${esc(d.toISOString())}">${esc(nyLongDay(d))}</time>.`
+    : "The date the archive this copy is built from was last updated is unknown.";
+  const hidden = lg.status === "down" && when ? "" : " hidden";
+  return `<div class="stale" data-legistar="${esc(lg.status)}"${hidden}><nys-alert type="warning" heading="This copy may be out of date"><p>${first} ${archive} Legistar may have newer records.</p></nys-alert></div>`;
+}
+
 /** The source box. official: { label, url } for this page's own record. */
 export function sourceBox(facts, official) {
   const commitLink = facts.commit !== "unknown"
@@ -166,12 +199,12 @@ ${scripts}<script src="${r}assets/betanyc-count.js" defer></script>
 <a class="brand" href="https://beta.nyc"><img class="logo" src="${r}assets/betanyc-wordmark-blue.svg" alt="BetaNYC" width="89" height="30"></a><span class="sep" aria-hidden="true"></span><a class="crumb" href="${r || "./"}">${esc(SITE_NAME)}</a>
 <nav class="sitenav" aria-label="Site"><ul>${nav}</ul></nav>
 </header>
-<p class="unofficial"><strong>Unofficial.</strong> BetaNYC made this copy. The official record is the Council's <a href="${LEGISTAR}/">Legistar</a>.</p>
-<div class="stale" hidden><nys-alert type="warning" heading="This copy may be out of date"><p>The archive this copy is built from was last updated <span class="stale-age"></span>. Legistar may have newer records.</p></nys-alert></div>
+${staleNotice(opts.facts)}
 <main id="main" tabindex="-1"${pfAttrs}>
 ${pfData}${opts.body}
 </main>
 <footer class="site">
+<p class="unofficial"><strong>Unofficial.</strong> BetaNYC made this copy. The official record is the Council's <a href="${LEGISTAR}/">Legistar</a>.</p>
 ${sourceBox(opts.facts, opts.official)}
 <p class="foot">Made by <a href="https://beta.nyc">BetaNYC</a>, a civic organization. Not a City or State website. <a href="${r}about/">About this copy</a> · <a href="mailto:lab@beta.nyc">lab@beta.nyc</a></p>
 </footer>

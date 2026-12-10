@@ -69,13 +69,22 @@ export function makeDb(file) {
   db.close();
 }
 
+/** Legistar's API was down when the fixture copy was made (the edge's "Access Denied" 403), at NOW. */
+export const LEGISTAR_DOWN = {
+  status: "down",
+  checked_at: NOW.toISOString(),
+  http_status: 403,
+  url: "https://webapi.legistar.com/v1/nyc/bodies?$top=1",
+  reason: 'the Legistar API\'s edge network answered HTTP 403 "Access Denied", before reading any token',
+};
+
 /** Build the fixture site into a new temporary folder. Returns { out, stats, tmp }. */
-export function buildFixtureSite() {
+export function buildFixtureSite({ legistar = LEGISTAR_DOWN } = {}) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "council-site-"));
   const dbFile = path.join(tmp, "fixture.db");
   makeDb(dbFile);
   const out = path.join(tmp, "site");
-  const stats = build({ db: dbFile, out, now: NOW, log: () => {} });
+  const stats = build({ db: dbFile, out, now: NOW, log: () => {}, legistar });
   return { out, stats, tmp, dbFile };
 }
 

@@ -5,19 +5,16 @@
   var html = document.documentElement;
   var root = html.getAttribute('data-root') || './';
 
-  // Out-of-date notice: the archive's last commit is more than STALE_DAYS old, counted in the reader's browser,
+  // Out-of-date notice (already shown when Legistar was down at build time): the archive's last commit is more than STALE_DAYS old, counted in the reader's browser,
   // so a page served days after a failed build still says so.
   var iso = html.getAttribute('data-archive-date');
   if (iso) {
     var t = Date.parse(iso);
     var days = Math.floor((Date.now() - t) / 86400000);
     if (!isNaN(t) && days > STALE_DAYS) {
+      // The notice's words are written at build time (staleNotice in site/lib/render.mjs); this only shows it.
       var box = document.querySelector('.stale');
-      var age = document.querySelector('.stale-age');
-      if (box && age) {
-        age.textContent = days + ' days ago, on ' + new Date(t).toLocaleDateString('en-US', { timeZone: 'America/New_York', month: 'long', day: 'numeric', year: 'numeric' });
-        box.hidden = false;
-      }
+      if (box) box.hidden = false;
     }
   }
 

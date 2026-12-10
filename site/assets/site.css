@@ -49,7 +49,7 @@ header.site .crumb:hover { text-decoration: underline; }
 .sitenav a[aria-current=page] { color: var(--ink); font-weight: 700; text-decoration: none; }
 @media (max-width: 600px) { header.site .logo { height: 22px; } .sitenav { margin-left: 0; width: 100%; } }
 
-.unofficial { margin: 0; padding: 8px 16px; background: var(--tint); border-bottom: 1px solid var(--border); font-size: 15px; }
+.unofficial { max-width: 750px; margin: 0 auto 16px; font-size: 15px; }
 .stale { max-width: 1230px; margin: 16px auto 0; padding: 0 16px; }
 
 .wrap { max-width: 750px; margin: 0 auto; padding: 24px 16px 54px; }

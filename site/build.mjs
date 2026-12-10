@@ -12,6 +12,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import Database from "better-sqlite3";
+import { checkLegistar, notChecked } from "./lib/legistar-check.mjs";
 import {
   OFFICIAL, aboutPage, billPage, billSlug, billsIndexPage, billsYearPage, homePage, jumpKey,
   meetingPage, meetingsYearPage, notFoundPage, nyDay, sourceFacts, upcomingPage,
@@ -49,7 +50,11 @@ function copyDir(from, to) {
   }
 }
 
-export function build({ db: dbPath, out, now = new Date(), log = console.log }) {
+/**
+ * legistar: what Legistar's API did when this copy was made (checkLegistar in lib/legistar-check.mjs).
+ * Left out, the pages and build-stats.json say it was not checked.
+ */
+export function build({ db: dbPath, out, now = new Date(), log = console.log, legistar = notChecked() }) {
   if (!dbPath || !out) throw new Error("build: --db and --out are required");
   const db = new Database(dbPath, { readonly: true, fileMustExist: true });
   try {
@@ -64,7 +69,7 @@ export function build({ db: dbPath, out, now = new Date(), log = console.log }) 
     fs.writeFileSync(path.join(out, ".council-site"), "made by site/build.mjs\n");
 
     const state = Object.fromEntries(db.prepare("SELECT key, value FROM index_state").all().map((r) => [r.key, r.value]));
-    const facts = sourceFacts(state);
+    const facts = { ...sourceFacts(state), legistar };
     const today = nyDay(now);
 
     // ---- slugs: one path per bill; file numbers that repeat get the matter id
@@ -183,7 +188,7 @@ export function build({ db: dbPath, out, now = new Date(), log = console.log }) 
     if (billPages !== dbBills || events.length !== dbEvents) {
       throw new Error(`parity: ${billPages} bill pages for ${dbBills} bills, ${events.length} meeting pages for ${dbEvents} meetings`);
     }
-    const stats = { ...counts, billPages, meetingPages: events.length, archive_commit: facts.commit, archive_commit_date: facts.commitIso, built: facts.builtIso };
+    const stats = { ...counts, billPages, meetingPages: events.length, archive_commit: facts.commit, archive_commit_date: facts.commitIso, built: facts.builtIso, legistar };
     fs.writeFileSync(path.join(out, "build-stats.json"), JSON.stringify(stats, null, 1) + "\n");
     log(`built ${billPages} bill pages and ${events.length} meeting pages into ${out}`);
     return stats;
@@ -204,7 +209,10 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   const get = (k) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : undefined; };
   const now = get("--now") ? new Date(get("--now")) : new Date();
   try {
-    build({ db: get("--db") || process.env.LEGISTAR_DB_PATH, out: get("--out") || path.join(HERE, "dist"), now });
+    // One GET to Legistar's API, no token (lib/legistar-check.mjs). --no-legistar-check skips it.
+    const legistar = args.includes("--no-legistar-check") ? notChecked() : await checkLegistar();
+    console.log(`Legistar API: ${legistar.status} (${legistar.reason})`);
+    build({ db: get("--db") || process.env.LEGISTAR_DB_PATH, out: get("--out") || path.join(HERE, "dist"), now, legistar });
   } catch (e) {
     console.error(e.message);
     process.exit(1);

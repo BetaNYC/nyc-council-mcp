@@ -42,7 +42,10 @@ test("every page has the source box: BetaNYC modified this copy, the commit, bot
     assert.match(h, /Built: <time datetime="2026-12-10T09:30:17\.123Z">December 10, 2026(,| at) 4:30 AM New York time<\/time>/, p);
     assert.match(h, /should not be considered the official record/, p);
     assert.match(h, /Official record: <a class="official" href="https:\/\/legistar\.council\.nyc\.gov\//, p);
-    assert.match(h, /<p class="unofficial"><strong>Unofficial\.<\/strong>/, p);
+    // The "Unofficial" line is at the bottom, in the footer, not at the top (Noel, 2026-12-10).
+    assert.match(h, /<footer class="site">\n<p class="unofficial"><strong>Unofficial\.<\/strong>/, p);
+    assert.equal(h.match(/class="unofficial"/g).length, 1, p);
+    assert.ok(h.indexOf('class="unofficial"') > h.indexOf("</main>"), p);
   }
 });
 
