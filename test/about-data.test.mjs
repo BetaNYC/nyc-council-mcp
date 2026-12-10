@@ -163,7 +163,8 @@ test("an unreadable DATA-SOURCES.json: the answer says so, with no error flag", 
 
 test("a tool name works as a topic: get_council_member covers live, districts and the curated facts", () => {
   const { body } = ask({ topic: "get_council_member" });
-  assert.deepEqual(body.sources.map((s) => s.topic), ["live", "districts", "party", "wikidata", "social"]);
+  // committees too since #111: when Legistar can't be reached it answers from the index's people.
+  assert.deepEqual(body.sources.map((s) => s.topic), ["live", "committees", "districts", "party", "wikidata", "social"]);
 });
 
 test("an unknown topic is an error that lists the topics", () => {
