@@ -449,15 +449,17 @@ export function retryWaitMs(retryAfter: string | null | undefined, attempt: numb
  * Legistar says (#87). The reply is read and parsed inside the same try as the request, so a
  * timeout or a bad body while reading it is a plain LegistarError too.
  *
- * When a request finds Legistar down (isLegistarDown), the server remembers it for
- * LEGISTAR_DOWN_MEMORY_MS: requests in that time fail at once with a `skipped` LegistarError,
- * and any answer from Legistar ends it (#111).
+ * When a request finds Legistar down (a network error, a 5xx or the edge's "Access Denied"
+ * page; never a timeout), the server remembers it for LEGISTAR_DOWN_MEMORY_MS. In that time only
+ * requests with `skipIfDown` (the live tools that can answer from the local index) fail at once
+ * with a `skipped` LegistarError; every other request still tries Legistar. Any answer from
+ * Legistar ends the memory (#111).
  */
 export async function legistarFetch<T>(
   url: string,
   opts: LegistarFetchOpts & { sleep?: (ms: number) => Promise<void> } = {}
 ): Promise<T> {
-  const recent = legistarDownRecently();
+  const recent = opts.skipIfDown ? legistarDownRecently() : null;
   if (recent) {
     throw new LegistarError(
       `Legistar could not be reached at ${nyMinuteString(recent.at)} (${recent.why}), so it was not tried again; ` +
@@ -473,7 +475,8 @@ export async function legistarFetch<T>(
     lastDown = null;
     return out;
   } catch (err) {
-    if (opts.noteDown !== false && isLegistarDown(err)) {
+    // A timeout is only slow, not down (#111 review): it falls back, but is not remembered.
+    if (opts.noteDown !== false && isLegistarDown(err) && !err.timedOut) {
       lastDown = { at: err.triedAt, why: legistarDownReason(err) };
     }
     throw err;
@@ -481,8 +484,9 @@ export async function legistarFetch<T>(
 }
 
 /** Options for one Legistar request. `noteDown: false` keeps a failure out of the "Legistar is
- * down" memory (#111): the agenda fan-out uses it, as one missing agenda is not an outage. */
-export type LegistarFetchOpts = { timeoutMs?: number; retry?: boolean; noteDown?: boolean };
+ * down" memory (#111): the agenda fan-out uses it, as one missing agenda is not an outage.
+ * `skipIfDown: true` fails at once while that memory holds; only the fallback tools set it. */
+export type LegistarFetchOpts = { timeoutMs?: number; retry?: boolean; noteDown?: boolean; skipIfDown?: boolean };
 
 async function fetchOnce<T>(
   url: string,

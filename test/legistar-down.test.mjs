@@ -292,9 +292,58 @@ test("with a local index, the live call gets the short timeout and no retry", as
   legistar(status(503, ""));
   await liveToolAnswer("get_committee", { name: "Technology" }, TOKEN, fixtureDb());
   assert.equal(calls.length, 1);
-  assert.ok(calls[0].signal instanceof AbortSignal);
-  assert.ok(LEGISTAR_DOWN_TIMEOUT_MS <= 10_000);
+  assert.equal(LEGISTAR_DOWN_TIMEOUT_MS, 10_000);
 });
+
+test("a Legistar that never answers times out within the short timeout, and the tool falls back", async () => {
+  // A stub that never answers: it only ends when the request's AbortSignal fires.
+  calls = [];
+  globalThis.fetch = (url, init) => {
+    calls.push({ url: String(url), signal: init?.signal });
+    return new Promise((_, reject) => {
+      init.signal.addEventListener("abort", () => reject(init.signal.reason), { once: true });
+    });
+  };
+  const SHORT_MS = 50; // a small injected timeout, so the test does not wait 10 s
+  const t0 = performance.now();
+  const res = await liveToolAnswer("get_bill", { file_number: "Res 0540-2026" }, TOKEN, fixtureDb(), SHORT_MS);
+  const took = performance.now() - t0;
+  assert.ok(took < SHORT_MS + 2_000, `gave up after ${took} ms`);
+  assert.equal(calls.length, 1, "one try");
+  assert.equal(calls[0].signal.aborted, true);
+  assert.equal(calls[0].signal.reason.name, "TimeoutError");
+  assertFromIndex(res, "get_matter", `The Legistar API did not answer within ${SHORT_MS / 1000} seconds`);
+});
+
+test("a timeout falls back but is not remembered: the next call tries Legistar", async () => {
+  const db = fixtureDb();
+  legistar(timeout);
+  await liveToolAnswer("get_bill", { file_number: "Res 0540-2026" }, TOKEN, db);
+  assert.equal(calls.length, 1);
+  const res = await liveToolAnswer("get_committee", { name: "Technology" }, TOKEN, db);
+  assert.equal(calls.length, 2, "slow is not down: Legistar is tried again");
+  assertFromIndex(res, "committee_roster", "did not answer within");
+});
+
+for (const [kind, respond] of [["a 503", status(503, "")], ["the edge page", status(403, EDGE_403)], ["a network error", networkError]]) {
+  test(`after ${kind}, a tool with no local answer still tries Legistar, with its retries`, async () => {
+    const db = fixtureDb();
+    legistar(respond);
+    await liveToolAnswer("get_bill", { file_number: "Res 0540-2026" }, TOKEN, db);
+    assert.equal(calls.length, 1);
+    // Legistar is back, but first limits the rate once: get_bill_history retries (a 0 s wait).
+    let n = 0;
+    legistar(() =>
+      n++ === 0
+        ? new Response("", { status: 429, headers: { "retry-after": "0" } })
+        : new Response("[]", { status: 200, headers: { "content-type": "application/json" } })
+    );
+    const res = await liveToolAnswer("get_bill_history", { matter_id: 79146 }, TOKEN, db);
+    assert.equal(calls.length, 2, "tried for real, and retried");
+    assert.notEqual(res.isError, true, texts(res).join("\n"));
+    assert.doesNotMatch(texts(res).join("\n"), /Legistar is down|could not be reached/);
+  });
+}
 
 test("after an outage, calls skip Legistar for a while, then try again", async () => {
   const db = fixtureDb();
@@ -307,12 +356,15 @@ test("after an outage, calls skip Legistar for a while, then try again", async (
   const res = await liveToolAnswer("get_committee", { name: "Technology" }, TOKEN, db);
   assert.equal(calls.length, 1, "no request while Legistar is remembered as down");
   assertFromIndex(res, "committee_roster", "found down moments before");
+  // A tool with no local answer is not skipped: it tries Legistar, which still sends the edge page.
   const att = await liveToolAnswer("get_bill_attachments", { matter_id: 79146 }, TOKEN, db);
-  assert.equal(calls.length, 1);
+  assert.equal(calls.length, 2, "get_bill_attachments tries Legistar for real");
   assert.match(texts(att)[0], /Legistar is down/);
+  assert.doesNotMatch(texts(att)[0], /found down moments before/);
 
-  // After the memory runs out, Legistar is tried again, and an answer ends the memory.
-  mock.timers.setTime(NOW.getTime() + LEGISTAR_DOWN_MEMORY_MS);
+  // After the memory runs out (it restarted with that last try), Legistar is tried again, and
+  // an answer ends the memory.
+  mock.timers.setTime(NOW.getTime() + 60_000 + LEGISTAR_DOWN_MEMORY_MS);
   legistar(() => new Response("[]", { status: 200, headers: { "content-type": "application/json" } }));
   const back = await liveToolAnswer("get_bill", { file_number: "Res 0540-2026" }, TOKEN, db);
   assert.equal(calls.length, 1);

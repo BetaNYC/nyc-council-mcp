@@ -30,10 +30,13 @@ see [WHATS-CHANGED.md](WHATS-CHANGED.md).
   (`isEdgeAccessDenied`; the real page is `test/fixtures/legistar-down/`). A 400, 401, 404,
   429, a 403 with any other body, and an unreadable reply are answers and never fall back.
 - With a local answer to fall back on, the live request is tried once (no retry on 5xx) with
-  a 10-second timeout (`LEGISTAR_DOWN_TIMEOUT_MS`) instead of 30. After an outage, every
-  Legistar request fails at once for 2 minutes (`LEGISTAR_DOWN_MEMORY_MS`) without being
-  sent; any answer from Legistar ends that. The agenda fan-out in `get_upcoming_hearings` does
-  not set it: one missing agenda is not an outage.
+  a 10-second timeout (`LEGISTAR_DOWN_TIMEOUT_MS`) instead of 30, to see whether Legistar is
+  reachable; the follow-up agenda requests in `get_upcoming_hearings` keep their own limits.
+  After a network error, a 5xx or the edge page (not a timeout: slow is not down), those
+  seven tools skip Legistar for 2 minutes (`LEGISTAR_DOWN_MEMORY_MS`, `skipIfDown`) and answer
+  from the index at once; any answer from Legistar ends that. Every other tool still tries
+  Legistar with its normal 30-second timeout and retries. The agenda fan-out in
+  `get_upcoming_hearings` does not set the memory: one missing agenda is not an outage.
 
 ### Changed
 

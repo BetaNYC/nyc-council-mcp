@@ -155,16 +155,19 @@ export async function liveToolAnswer(
   name: string,
   args: Record<string, unknown>,
   token: string,
-  db: Sqlite.Database | null
+  db: Sqlite.Database | null,
+  /** How long a fallback tool waits for Legistar; tests make it short. */
+  downTimeoutMs: number = LEGISTAR_DOWN_TIMEOUT_MS
 ): Promise<Answer> {
   try {
     // #111: with a local index, a tool that has a local answer tries Legistar once, with a short
-    // timeout, and answers from the index when Legistar cannot be reached.
+    // timeout, and answers from the index when Legistar cannot be reached. Only these tools skip
+    // Legistar while it is remembered as down; every other tool still tries it for real.
     let fromIndex = false;
     const opts: LiveOpts =
       db && hasLocalAnswer(name)
         ? {
-            fetch: { retry: false, timeoutMs: LEGISTAR_DOWN_TIMEOUT_MS },
+            fetch: { retry: false, timeoutMs: downTimeoutMs, skipIfDown: true },
             onDown: (err) => {
               fromIndex = true;
               return answerFromIndex(name, args, db, err, token);
