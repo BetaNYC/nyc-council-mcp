@@ -305,8 +305,12 @@ test("a Legistar that never answers times out within the short timeout, and the 
     });
   };
   const SHORT_MS = 50; // a small injected timeout, so the test does not wait 10 s
+  // AbortSignal.timeout's timer does not keep Node running, and nothing else would while the stub
+  // waits; this timer does, so the test runner does not end before the timeout fires.
+  const keepAlive = setTimeout(() => {}, 5_000);
   const t0 = performance.now();
-  const res = await liveToolAnswer("get_bill", { file_number: "Res 0540-2026" }, TOKEN, fixtureDb(), SHORT_MS);
+  const res = await liveToolAnswer("get_bill", { file_number: "Res 0540-2026" }, TOKEN, fixtureDb(), SHORT_MS)
+    .finally(() => clearTimeout(keepAlive));
   const took = performance.now() - t0;
   assert.ok(took < SHORT_MS + 2_000, `gave up after ${took} ms`);
   assert.equal(calls.length, 1, "one try");
