@@ -215,7 +215,7 @@
           "filtered",
           "reshaped"
         ],
-        "detail": "The index build changes some values (src/db/indexer.ts): meeting dates are cut to the day, and the time is read from the archive's date as written, in New York time and Legistar's own form (\"1:30 PM\"), or given as \"time not listed\" when there is none; meetings and agenda items with no ID are left out. Lists come in BetaNYC's own order from the index: search_events and get_bill_hearings newest day first, upcoming_events soonest first and by time within a day, and get_event_bills by agenda item ID; search_events and get_bill_hearings leave meetings on the same day in no set order."
+        "detail": "The index build changes some values (src/db/indexer.ts): meeting dates are cut to the day, and the time is read from the archive's date as written, in New York time and Legistar's own form (\"1:30 PM\"), or given as \"time not listed\" when there is none; meetings and agenda items with no ID are left out. Lists come in BetaNYC's own order from the index: search_events and get_bill_hearings newest day first, upcoming_events soonest first, all three by time within a day (with no listed time last on its day), and get_event_bills by agenda item ID."
       },
       "verify_at": "https://legistar.council.nyc.gov/",
       "freshness": {

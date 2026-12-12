@@ -76,6 +76,28 @@ function withShownTime<T extends { time: string | null }>(rows: T[]): T[] {
   return rows.map((r) => ({ ...r, time: shownTime(r.time) }));
 }
 
+/**
+ * Order meeting rows by day ("asc" soonest first, "desc" newest first) and by
+ * clock time within each day. "10:00 AM" sorts after "1:30 PM" as text, so
+ * each day is ordered by minutesOfDay(); a meeting with no readable time goes
+ * last on its day, and ties keep SQL's order.
+ */
+function orderEventsByClock<T extends { date: string | null; time: string | null }>(
+  rows: T[],
+  dayOrder: "asc" | "desc"
+): T[] {
+  const key = (r: T) => minutesOfDay(r.time) ?? 24 * 60;
+  return rows
+    .map((r, i) => ({ r, i }))
+    .sort((a, b) => {
+      const ad = a.r.date ?? "";
+      const bd = b.r.date ?? "";
+      const dayCmp = dayOrder === "asc" ? ad.localeCompare(bd) : bd.localeCompare(ad);
+      return dayCmp || key(a.r) - key(b.r) || a.i - b.i;
+    })
+    .map(({ r }) => r);
+}
+
 export interface EventRow {
   event_id: number;
   date: string;
@@ -295,10 +317,12 @@ export function searchEvents(
     params.push(nyDateString(cutoff));
   }
 
-  sql += " ORDER BY e.date DESC LIMIT ?";
-  params.push(limit);
+  sql += " ORDER BY e.date DESC, e.event_id ASC";
 
-  return withShownTime(db.prepare(sql).all(...params) as EventRow[]);
+  const rows = db.prepare(sql).all(...params) as EventRow[];
+  // Cut to the limit only after ordering by the clock, so a day split by the
+  // limit keeps its earliest meetings, not its lowest event IDs.
+  return withShownTime(orderEventsByClock(rows, "desc").slice(0, limit));
 }
 
 // ---------------------------------------------------------------------------
@@ -373,17 +397,9 @@ export function upcomingEvents(
     `
     )
     .all(today, nyDateString(future)) as EventRow[];
-  // "10:00 AM" sorts after "1:30 PM" as text, so order each day by the clock in JS.
-  // A meeting with no time goes last on its day.
-  const key = (r: EventRow) => minutesOfDay(r.time) ?? 24 * 60;
-  const ordered = rows
-    .map((r, i) => ({ r, i }))
-    .sort((a, b) => a.r.date.localeCompare(b.r.date) || key(a.r) - key(b.r) || a.i - b.i)
-    .map(({ r }) => r)
-    // Cut to the limit only after ordering by the clock, so a day split by the
-    // limit keeps its earliest meetings, not its lowest event IDs.
-    .slice(0, limit);
-  return withShownTime(ordered);
+  // Cut to the limit only after ordering by the clock, so a day split by the
+  // limit keeps its earliest meetings, not its lowest event IDs.
+  return withShownTime(orderEventsByClock(rows, "asc").slice(0, limit));
 }
 
 // ---------------------------------------------------------------------------
@@ -689,11 +705,14 @@ export function getBillHearings(
       FROM event_items ei
       JOIN events e ON ei.event_id = e.event_id
       WHERE ei.file_number = ?
-      ORDER BY e.date DESC
+      ORDER BY e.date DESC, e.event_id ASC, ei.event_item_id ASC
     `
     )
     .all(fileNumber) as Omit<EventItemRow, "legistar_url">[];
-  return withShownTime(rows).map((r) => ({ ...r, legistar_url: legistarUrl(r.matter_id) }));
+  return withShownTime(orderEventsByClock(rows, "desc")).map((r) => ({
+    ...r,
+    legistar_url: legistarUrl(r.matter_id),
+  }));
 }
 
 // ---------------------------------------------------------------------------
