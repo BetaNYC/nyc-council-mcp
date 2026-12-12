@@ -6,13 +6,11 @@
 # sibling nyc-charter-laws-rules MCP runs (test.yml), extended to this repo.
 # Owned by the software-engineer agent.
 #
-# Node matrix: 20.x and 22.x. package.json declares "engines.node >= 18", and
-# this matrix satisfies that floor while testing only actively-maintained LTS
-# releases. Node 18 reached End-of-Life on 2025-04-30 and is excluded on
-# purpose — the same call the sibling nyc-charter-laws-rules repo made — so CI
-# never greenlights code against an unpatched runtime. If the engines floor is
-# raised to >= 20 in a future release, drop this note. 22.x is the current LTS,
-# so the matrix still tests both ends of the supported range.
+# Node matrix: 22.13.0, 22.x and 24.x. package.json declares "engines.node >= 22.13",
+# the first Node 22 release with the built-in node:sqlite available without a flag,
+# so 22.13.0 backs that floor, 22.x is the newest 22 and 24.x the current LTS.
+# Node 20 reached End-of-Life on 2026-04-30 and was dropped from the matrix
+# when the floor was raised from 18 to 22.13.
 #
 # Windows: one extra windows-latest job on Node 22.x (#12). The index build
 # silently produced an empty index on Windows because glob patterns were built
@@ -74,8 +72,9 @@ jobs:
       matrix:
         os: [ubuntu-latest]
         node-version:
-          - "20.x"
+          - "22.13.0"
           - "22.x"
+          - "24.x"
         include:
           - os: windows-latest
             node-version: "22.x"

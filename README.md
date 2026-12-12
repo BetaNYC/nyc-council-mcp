@@ -86,7 +86,7 @@ Set only `LEGISTAR_TOKEN` for live-only mode, or only `LEGISTAR_DB_PATH` for loc
 
 ## Prerequisites
 
-- Node.js 18 or later
+- Node.js 22.13 or later
 - **For live tools:** a free Legistar API key — [register here](https://council.nyc.gov/legislation/api/)
 - **For local tools:** the `jehiah/nyc_legislation` archive (~920 MB, one-time clone)
 
@@ -573,7 +573,7 @@ npm run test:live                          # the live checks in test/live/ (read
 npm run eval                               # the evaluation set in eval/ (see below)
 ```
 
-Tests use Node's built-in runner (`node --test test/*.test.mjs`) and never need the network. Live checks live in `test/live/`, which `npm test` and CI never run. [CI](.github/workflows/ci.yml) runs them on every pull request to `main`, on Ubuntu (Node 20 and 22) and Windows (Node 22), and a version guard fails any PR that changes shipped code without a version bump.
+Tests use Node's built-in runner (`node --test test/*.test.mjs`) and never need the network. Live checks live in `test/live/`, which `npm test` and CI never run. [CI](.github/workflows/ci.yml) runs them on every pull request to `main`, on Ubuntu (Node 22.13, 22 and 24) and Windows (Node 22), and a version guard fails any PR that changes shipped code without a version bump.
 
 CI fails if `DATA-SOURCES.json` is invalid or leaves a tool without a source (a test checks this too), or if [`data.json`](data.json), the DCAT-US 3.0 catalog made from it, is out of date or invalid. These checks follow BetaNYC's about-data standard. Rebuild it with `python3 scripts/whats_changed.py about-data catalog DATA-SOURCES.json`. CI also checks [WHATS-CHANGED.md](WHATS-CHANGED.md) on every pull request: its format, that a published entry is only ever added to, and that a version bump comes with an entry naming the new version. `src/betanyc-tools.ts`, `scripts/whats_changed.py`, `scripts/tests/catalog_validate.py` and `scripts/mcp_shared/` are copies of BetaNYC's shared files: do not edit them here.
 

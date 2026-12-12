@@ -43,6 +43,10 @@ see [WHATS-CHANGED.md](WHATS-CHANGED.md).
 - A live tool with no local answer (`get_bill_attachments`, and every live tool in live-only
   mode) now says "Legistar is down", when it was tried and which local tools still work,
   instead of the bare HTTP status. The edge's HTML page is named, not repeated.
+- **Needs Node 22.13 or newer.** `engines.node` is now `>=22.13` (was `>=18`), so the server
+  can later use the built-in `node:sqlite`, which needs no flag from Node 22.13. CI drops Node
+  20, which reached End-of-Life on 2026-04-30, and tests Node 22.13.0 (the floor), 22.x and
+  24.x on Ubuntu, and 22.x on Windows.
 
 ## [2.10.1] - 2026-12-09
 

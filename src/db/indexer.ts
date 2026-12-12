@@ -248,8 +248,8 @@ const CURRENT_SOURCE_SET = [...MATTER_DIRS].sort().join(",");
 // built with path.join from real directory entries, so nothing is ever parsed
 // as a pattern: the Windows backslash bug (#12) and archive paths containing
 // glob syntax such as "(x86)" or "[...]" cannot happen. Manual recursion rather
-// than readdirSync({ recursive: true }), which needs Node 18.17+ and this
-// package supports Node 18. Sorted, so the walk order is the same everywhere.
+// than readdirSync({ recursive: true }), written when this package still
+// supported Node 18 (before 18.17 it lacked the option). Sorted, so the walk order is the same everywhere.
 export function archiveJsonFiles(archiveRoot: string, dir: string, recursive: boolean): string[] {
   const out: string[] = [];
   const walk = (abs: string) => {
