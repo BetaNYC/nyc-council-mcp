@@ -305,22 +305,46 @@ export function searchEvents(
 // list_committees
 // ---------------------------------------------------------------------------
 
+/**
+ * The council's committees, with the bills referred to each and the meetings it held (#118).
+ *
+ * `bills.body_name` and `events.body_name` hold whatever Legistar's `BodyName` says, and the index
+ * keeps only that name: no body type. Not every body is a committee: `Withdrawn` is where
+ * Legistar parks withdrawn bills, `City Planning Commission` is a City agency, and `City Council`
+ * is the full Council. A committee is told the way committee_roster tells it, by `classifyBody`
+ * (src/roles.ts). Names are trimmed here, because an index built before the build trimmed
+ * them has `"... Organizations "` and `"... Organizations"` as two bodies.
+ *
+ * Bills and events are counted in two separate groups, then joined. Joining the two tables row
+ * by row first (every bill against every meeting of its body) took about 7 seconds on the
+ * 2026-12-13 index (22,000 bills, 17,600 meetings) and counted the same numbers.
+ */
 export function listCommittees(db: Database.Database): CommitteeRow[] {
-  return db
+  const rows = db
     .prepare(
       `
       SELECT
-        b.body_name,
-        COUNT(DISTINCT b.matter_id) AS bill_count,
-        COUNT(DISTINCT e.event_id)  AS event_count
-      FROM bills b
-      LEFT JOIN events e ON e.body_name = b.body_name
-      WHERE b.body_name IS NOT NULL
-      GROUP BY b.body_name
-      ORDER BY bill_count DESC
+        b.name AS body_name,
+        b.bill_count,
+        COALESCE(e.event_count, 0) AS event_count
+      FROM (
+        SELECT TRIM(body_name) AS name, COUNT(*) AS bill_count
+        FROM bills
+        WHERE body_name IS NOT NULL
+        GROUP BY TRIM(body_name)
+      ) b
+      LEFT JOIN (
+        SELECT TRIM(body_name) AS name, COUNT(*) AS event_count
+        FROM events
+        WHERE body_name IS NOT NULL
+        GROUP BY TRIM(body_name)
+      ) e ON e.name = b.name
     `
     )
     .all() as CommitteeRow[];
+  return rows
+    .filter((r) => r.body_name && classifyBody(r.body_name) === "committee")
+    .sort((a, b) => b.bill_count - a.bill_count || a.body_name.localeCompare(b.body_name));
 }
 
 // ---------------------------------------------------------------------------

@@ -271,7 +271,7 @@
           "reshaped",
           "counted"
         ],
-        "detail": "The index build changes some values (src/db/indexer.ts): committee names, role titles and member types are trimmed; start and end dates are cut to the day; people with no ID, and office records with no ID or no committee name, are left out. list_committees counts the bills and meetings recorded for each body."
+        "detail": "The index build changes some values (src/db/indexer.ts): committee names, role titles and member types are trimmed; start and end dates are cut to the day; people with no ID, and office records with no ID or no committee name, are left out. body names in bills, events and history are trimmed too. list_committees lists the bodies whose name says committee or subcommittee (not Withdrawn, City Planning Commission or City Council) and counts the bills and meetings recorded for each."
       },
       "verify_at": "https://legistar.council.nyc.gov/",
       "freshness": {
