@@ -43,9 +43,11 @@ see [WHATS-CHANGED.md](WHATS-CHANGED.md).
 - **`list_committees` lists only committees, with trimmed names, and answers fast (#118).**
   It listed every body a bill was ever referred to, so `Withdrawn` (where Legistar parks
   withdrawn bills), `City Planning Commission` and `City Council` appeared as committees. The
-  index keeps only Legistar's `BodyName`, not a body type, so a committee is now told the way
-  `committee_roster` tells it, by `classifyBody` (`src/roles.ts`: a name with "committee" or
-  "subcommittee" in it). Names are trimmed in the query, so `"... Intergroup Organizations "`
+  index keeps only Legistar's `BodyName`, not a body type, so caucuses, delegations, task forces
+  and the full Council are dropped by `classifyBody` (`src/roles.ts`), and `Withdrawn` and
+  `City Planning Commission` by name. Any other body is kept, because some real committees lack
+  the word "committee" (the 1998-2001 "Parks, Recreation, Cultural Affairs, and International
+  Intergroup Relations", 216 bills). Names are trimmed in the query, so `"... Intergroup Organizations "`
   with a trailing space is one committee with `"... Intergroup Organizations"`, not two. The
   index build now trims `body_name` for bills, events and matter history too (it already
   trimmed the committee names in roles); an index built before this has the spaces, and the

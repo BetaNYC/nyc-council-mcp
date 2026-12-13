@@ -34,6 +34,7 @@ function fixtureDb() {
   bill("City Planning Commission");
   bill("City Council"); event("City Council");
   bill("Committee of the Whole");
+  bill("Parks, Recreation, Cultural Affairs, and International Intergroup Relations"); // a real 1998-2001 committee with no "committee" in its name
   event("Brooklyn Delegation of the New York City Council "); // events only, and not a committee
   bill(null);
   return db;
@@ -48,12 +49,13 @@ test("a trailing space does not split or survive in a committee name", () => {
   assert.equal(cultural[0].event_count, 2);
 });
 
-test("only committees are listed: no Withdrawn, no City Planning Commission, no City Council", () => {
+test("only committees are listed: no Withdrawn, no City Planning Commission, no City Council; a committee without the word is kept", () => {
   const names = listCommittees(fixtureDb()).map((r) => r.body_name).sort();
   assert.deepEqual(names, [
     CULTURAL,
     "Committee of the Whole",
     "Committee on Finance",
+    "Parks, Recreation, Cultural Affairs, and International Intergroup Relations",
     "Subcommittee on Zoning and Franchises",
   ].sort());
 });

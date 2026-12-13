@@ -311,14 +311,26 @@ export function searchEvents(
  * `bills.body_name` and `events.body_name` hold whatever Legistar's `BodyName` says, and the index
  * keeps only that name: no body type. Not every body is a committee: `Withdrawn` is where
  * Legistar parks withdrawn bills, `City Planning Commission` is a City agency, and `City Council`
- * is the full Council. A committee is told the way committee_roster tells it, by `classifyBody`
- * (src/roles.ts). Names are trimmed here, because an index built before the build trimmed
+ * is the full Council. Caucuses, delegations, task forces and the full Council are dropped by
+ * `classifyBody` (src/roles.ts). A body it calls "other" is kept unless it is named in
+ * NON_COMMITTEE_BODIES: some real committees lack the word "committee" (the 1998-2001 "Parks,
+ * Recreation, Cultural Affairs, and International Intergroup Relations", 216 bills), so a name
+ * test alone would hide them. Names are trimmed here, because an index built before the build trimmed
  * them has `"... Organizations "` and `"... Organizations"` as two bodies.
  *
  * Bills and events are counted in two separate groups, then joined. Joining the two tables row
  * by row first (every bill against every meeting of its body) took about 7 seconds on the
  * 2026-12-13 index (22,000 bills, 17,600 meetings) and counted the same numbers.
  */
+/** Bodies in `bills`/`events` that are not committees and carry no word that says so (#118). */
+const NON_COMMITTEE_BODIES = new Set(["withdrawn", "city planning commission"]);
+
+function isListedCommittee(name: string): boolean {
+  const kind = classifyBody(name);
+  if (kind === "committee") return true;
+  return kind === "other" && !NON_COMMITTEE_BODIES.has(name.trim().toLowerCase());
+}
+
 export function listCommittees(db: Database.Database): CommitteeRow[] {
   const rows = db
     .prepare(
@@ -343,7 +355,7 @@ export function listCommittees(db: Database.Database): CommitteeRow[] {
     )
     .all() as CommitteeRow[];
   return rows
-    .filter((r) => r.body_name && classifyBody(r.body_name) === "committee")
+    .filter((r) => r.body_name && isListedCommittee(r.body_name))
     .sort((a, b) => b.bill_count - a.bill_count || a.body_name.localeCompare(b.body_name));
 }
 
