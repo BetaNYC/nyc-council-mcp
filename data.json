@@ -727,7 +727,7 @@
       "provenance": [
         "BetaNYC modified this data: cleaned it, left some records out, reshaped it, and counted or added up records. This copy should not be considered the official record. Official record: NYC Council Legistar: Committees, https://legistar.council.nyc.gov/Departments.aspx",
         "This server answers from a local SQLite index, with no network call. The index is built from a clone of jehiah/nyc_legislation (https://github.com/jehiah/nyc_legislation), an unofficial mirror that copies the Council's Legistar records through the Legistar API. Every local answer ends with a line naming when the index was built and the archive commit it was built from.",
-        "Modified by BetaNYC: The index build changes some values (src/db/indexer.ts): committee names, role titles and member types are trimmed; start and end dates are cut to the day; people with no ID, and office records with no ID or no committee name, are left out. list_committees counts the bills and meetings recorded for each body."
+        "Modified by BetaNYC: The index build changes some values (src/db/indexer.ts): committee names, role titles and member types are trimmed; start and end dates are cut to the day; people with no ID, and office records with no ID or no committee name, are left out. body names in bills, events and history are trimmed too. list_committees lists the bodies whose name says committee or subcommittee (not Withdrawn, City Planning Commission or City Council) and counts the bills and meetings recorded for each."
       ],
       "page": [
         {

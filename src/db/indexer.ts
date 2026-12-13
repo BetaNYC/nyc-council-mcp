@@ -17,6 +17,12 @@ import { existsSync, readFileSync, readdirSync, statSync } from "fs";
 import { join, basename } from "path";
 import { execFileSync } from "child_process";
 import { classifyBody, roleOf } from "../roles.js";
+
+/** A body name as the index stores it: trimmed, and null when empty (#118: Legistar sends
+ * "Committee on Cultural Affairs, Libraries and International Intergroup Organizations "). */
+export function bodyName(name: string | null | undefined): string | null {
+  return name?.trim() || null;
+}
 import {
   CREATE_TABLES,
   DROP_DATA_TABLES,
@@ -404,7 +410,7 @@ function indexBills(
           matter.Title || matter.Name || "",
           matter.TypeName ?? null,
           matter.StatusName ?? null,
-          matter.BodyName ?? null,
+          bodyName(matter.BodyName),
           isoDate(matter.IntroDate),
           isoDate(matter.PassedDate),
           isoDate(matter.EnactmentDate),
@@ -442,7 +448,7 @@ function indexBills(
               // (a 1:30pm Stated meeting reads 13:30:00Z). Drop the Z so no
               // client converts it from UTC.
               typeof action.Date === "string" ? action.Date.replace(/Z$/, "") : null,
-              action.BodyName ?? null,
+              bodyName(action.BodyName),
               action.EventID ?? null,
               action.PassedFlagName ?? null,
             );
@@ -543,7 +549,7 @@ function indexEvents(
           event.ID,
           isoDate(event.Date) ?? "",
           archiveEventTime(event),
-          event.BodyName ?? null,
+          bodyName(event.BodyName),
           event.Location ?? null,
           event.AgendaStatusName ?? null,
           raw
