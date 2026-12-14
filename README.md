@@ -20,6 +20,19 @@ The local index holds every matter in the [jehiah/nyc_legislation](https://githu
 
 ---
 
+## What's new in 2.11.0
+
+- **Live tools answer when Legistar is down.** On 2026-12-10 the Council's Legistar service could not be reached, and the live tools gave only an error. With a local index (hybrid mode), `get_bill`, `search_legislation_live`, `list_recent_legislation`, `get_upcoming_hearings`, `get_council_member`, `get_committee` and `get_votes` now answer from the local copy when Legistar cannot be reached. The answer says Legistar could not be reached, when it was tried (New York time) and when the copy was built. A real "not found", a bad token or a rate limit is still Legistar's answer and is never replaced. Details are under [Confirm-path tools](#confirm-path-tools-live-legistar-api).
+- **Clearer message with no local copy.** `get_bill_attachments`, and every live tool in live-only mode, now says Legistar is down, when it was tried and which local tools still work, instead of a bare HTTP status.
+- **`list_committees` lists only committees.** It no longer shows "Withdrawn", "City Planning Commission" or "City Council", names have no stray trailing space, and the list comes back in about 70 milliseconds instead of about 7 seconds. If you copied the old list, see the entry in [WHATS-CHANGED.md](WHATS-CHANGED.md).
+- **Needs Node.js 22.13 or newer.** The package's `engines.node` was `>=18`. Node 20 and older no longer get security fixes, and from Node 22.13 the built-in database works without extra setup. Check with `node --version`.
+- **Tool count.** No tool was added or removed. The server lists 28 tools with both data sources set up, 20 with a local index only, and 12 with a token only (the 9 live tools plus `whats_changed`, `about_betanyc` and `about_data`). `list_committees` and `search_bills` need the local index.
+
+## What's new in 2.10.1
+
+- **Meeting times in the local index.** The local index had no time of day for any of its 17,587 meetings. `upcoming_events`, `search_events` and `get_bill_hearings` now give each meeting's time in New York time, or "time not listed". `get_event_bills` names its meeting (`date`, `time`, `body_name`), and `get_upcoming_hearings` gives `EventDate` as the day alone.
+- **One more rebuild.** The first `index` run after upgrading rebuilds the index in full, once.
+
 ## What's new in 2.10.0
 
 - **Every tool says it only reads.** Each tool carries MCP annotations: a title, `readOnlyHint: true`, and `openWorldHint` (true when it calls the live Legistar API). An AI app can use them to skip asking before it runs a tool.
