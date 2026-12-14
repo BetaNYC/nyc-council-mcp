@@ -12,7 +12,8 @@
 export const LEGISTAR_CHECK_URL = "https://webapi.legistar.com/v1/nyc/bodies?$top=1";
 /** LEGISTAR_DOWN_TIMEOUT_MS in #113. */
 export const LEGISTAR_CHECK_TIMEOUT_MS = 10_000;
-const USER_AGENT = "BetaNYC council-site build (+https://github.com/BetaNYC/nyc-council-mcp)";
+// No web address: Legistar's edge refuses a User-Agent with a URL in it (2026-12-14).
+const USER_AGENT = "BetaNYC council-site build (beta.nyc)";
 
 /** #113's isEdgeAccessDenied, unchanged. */
 export function isEdgeAccessDenied(body) {

@@ -16,7 +16,8 @@ const BASE = "https://data.cityofnewyork.us";
 const out = process.argv[2] ?? new URL("../data/council-member-terms.json", import.meta.url);
 
 const VERSION = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).version;
-const USER_AGENT = `@betanyc/nyc-council-mcp/${VERSION} (+https://github.com/BetaNYC/nyc-council-mcp)`;
+// No web address: Legistar's edge refuses a User-Agent with a URL in it (2026-12-14).
+const USER_AGENT = `@betanyc/nyc-council-mcp/${VERSION} (beta.nyc)`;
 // 60 s, not the server's 30 s: the rows request returns every council term since 1999 in one
 // response, and this runs unattended once a month, where waiting longer costs nothing (#83).
 const TIMEOUT_MS = 60_000;
