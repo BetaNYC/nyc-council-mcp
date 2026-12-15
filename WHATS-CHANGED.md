@@ -7,14 +7,14 @@ This page lists the changes to nyc-council-mcp that a reader would notice: new t
 
 To report a bug in this server or ask for a new feature, [open an issue on GitHub](https://github.com/BetaNYC/nyc-council-mcp/issues).
 
-## Unreleased: Live tools work again after Legistar's change
+## 2026-12-14: Live tools work again after Legistar's change
 
 - **Tags:** MCP, Correction
 - **What changed:** On December 14, 2026, the Council's Legistar service began refusing requests from programs that put a web address in the name they send. This server sent one, so every live tool was refused and answered from the local copy, or gave an error where there is no copy. The server now names itself without a web address, and the live tools reach Legistar again.
 - **If you used the old numbers:** Nothing to redo. Answers from the local copy during the outage said so and gave the copy's date; if one mattered, ask again once you have updated.
-- **Who it affects:** Everyone who uses the live tools. Update the server once this release is out.
-- **MCP version:** [nyc-council-mcp 2.11.1](CHANGELOG.md#2111---unreleased)
-- **More detail:** [Release notes](CHANGELOG.md#2111---unreleased)
+- **Who it affects:** Everyone who uses the live tools. Update the server to 2.11.1 (`npx -y @betanyc/nyc-council-mcp@latest`).
+- **MCP version:** [nyc-council-mcp 2.11.1](CHANGELOG.md#2111---2026-12-15)
+- **More detail:** [Release notes](CHANGELOG.md#2111---2026-12-15)
 
 ## 2026-12-13: Live tools answer from the local copy when Legistar is down
 

@@ -20,6 +20,10 @@ The local index holds every matter in the [jehiah/nyc_legislation](https://githu
 
 ---
 
+## What's new in 2.11.1
+
+- **Live tools work again.** On 2026-12-14 the Council's Legistar service began refusing requests whose User-Agent carries a web address, and every live tool got HTTP 403. The server now sends `@betanyc/nyc-council-mcp/<version> (beta.nyc)`. Update to 2.11.1. No tool was added or removed.
+
 ## What's new in 2.11.0
 
 - **Live tools answer when Legistar is down.** On 2026-12-10 the Council's Legistar service could not be reached, and the live tools gave only an error. With a local index (hybrid mode), `get_bill`, `search_legislation_live`, `list_recent_legislation`, `get_upcoming_hearings`, `get_council_member`, `get_committee` and `get_votes` now answer from the local copy when Legistar cannot be reached. The answer says Legistar could not be reached, when it was tried (New York time) and when the copy was built. A real "not found", a bad token or a rate limit is still Legistar's answer and is never replaced. Details are under [Confirm-path tools](#confirm-path-tools-live-legistar-api).
