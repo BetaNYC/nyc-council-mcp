@@ -36,7 +36,9 @@ test("every request names the package and version, and has a timeout signal", as
   const calls = script(reply(200));
   await legistarFetch(URL_, { sleep });
   const ua = new Headers(calls[0].init.headers).get("user-agent");
-  assert.equal(ua, `@betanyc/nyc-council-mcp/${VERSION} (+https://github.com/BetaNYC/nyc-council-mcp)`);
+  assert.equal(ua, `@betanyc/nyc-council-mcp/${VERSION} (beta.nyc)`);
+  // Legistar's edge refuses a User-Agent carrying a web address (2026-12-14).
+  assert.doesNotMatch(ua, /https?:|github/i);
   assert.ok(calls[0].init.signal instanceof AbortSignal);
   assert.ok(LEGISTAR_TIMEOUT_MS >= 15_000 && LEGISTAR_TIMEOUT_MS <= 30_000);
 });

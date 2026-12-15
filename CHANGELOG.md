@@ -10,6 +10,15 @@ Dates are npm publish dates (`npm view @betanyc/nyc-council-mcp time`).
 For a plain-language list of the changes a reader would notice, including every correction,
 see [WHATS-CHANGED.md](WHATS-CHANGED.md).
 
+## [2.11.1] - Unreleased
+
+### Fixed
+- **Live Legistar calls were refused (403) because of the User-Agent.** Since 2026-12-14
+  Legistar's edge refuses any User-Agent that carries a web address; ours named the GitHub
+  repo. The User-Agent is now `@betanyc/nyc-council-mcp/<version> (beta.nyc)`, also in the
+  site build check and `scripts/refresh-member-terms.mjs`. Same fix as
+  [jehiah/legislator@057b051](https://github.com/jehiah/legislator/commit/057b0517bf0270c88a7475a2af0215a8db0ffc54).
+
 ## [2.11.0] - 2026-12-13
 
 ### Added
