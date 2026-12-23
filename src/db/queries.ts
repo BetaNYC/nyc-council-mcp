@@ -203,6 +203,10 @@ function titleFromJson(sourceJson: string): string {
 // search_bills / search_legislation
 // ---------------------------------------------------------------------------
 
+/** SQL for a date column, with the archive's zero date read as null: an index built before schema
+ * 8 still holds "0001-01-01" until it is rebuilt (bench loop 2, 2026-12-23). */
+const dateOrNull = (col: string) => `NULLIF(${col}, '0001-01-01')`;
+
 export function searchBills(
   db: Database.Database,
   query: string,
@@ -217,7 +221,7 @@ export function searchBills(
   const v6 = hasMatterAttributes(db);
   let sql = `
     SELECT b.matter_id, b.file_number, b.title, b.type_name, b.status_name,
-           b.body_name, b.intro_date, b.passed_date, b.sponsor_names,
+           b.body_name, b.intro_date, ${dateOrNull("b.passed_date")} AS passed_date, b.sponsor_names,
            ${v6 ? "b.version, b.local_law," : "NULL AS version, NULL AS local_law,"}
            b.source_json
     FROM bills_fts
@@ -375,7 +379,7 @@ export function recentBills(
     .prepare(
       `
       SELECT matter_id, file_number, title, type_name, status_name, body_name,
-             intro_date, passed_date, sponsor_names
+             intro_date, ${dateOrNull("passed_date")} AS passed_date, sponsor_names
       FROM bills
       WHERE intro_date >= ? AND intro_date <= ?
       ORDER BY intro_date DESC
@@ -443,7 +447,7 @@ export function aggregateBills(
   const colMap: Record<string, string> = {
     status: "status_name",
     type: "type_name",
-    committee: "body_name",
+    committee: "TRIM(body_name)", // an older index holds some names with a trailing space (#118)
     year: "SUBSTR(intro_date, 1, 4)",
   };
 
@@ -897,7 +901,8 @@ export function getMatter(
   const m = db
     .prepare(
       `SELECT matter_id, file_number, title, type_name, status_name, body_name,
-              intro_date, passed_date, enact_date, sponsor_names,
+              ${dateOrNull("intro_date")} AS intro_date, ${dateOrNull("passed_date")} AS passed_date,
+              ${dateOrNull("enact_date")} AS enact_date, sponsor_names,
               version, local_law, summary${opts.include_text ? ", text" : ""}
        FROM bills WHERE matter_id = ?`
     )

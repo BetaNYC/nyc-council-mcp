@@ -28,13 +28,15 @@ see [WHATS-CHANGED.md](WHATS-CHANGED.md).
   JSON is unchanged.
 - **`passed_date` and `enact_date` read `0001-01-01` for bills that had not passed.** The
   archive writes Go's zero time where Legistar has no date; the index now stores it as null.
-  Schema version 8: the next index run rebuilds once to clear the old values.
+  Schema version 8: the next index run rebuilds once to clear the old values. Until then,
+  `search_bills`, `recent_bills` and `get_matter` read an old zero date as null.
 - **`vote_breakdown`'s own example failed.** Its description gave `'0001-2024'`, which matches
   three matters and is rejected as ambiguous. It now gives `'Int 0001-2024'` and says a bare
   number can be rejected; `get_bill_hearings` likewise asks for a type-prefixed number.
 - **`aggregate_bills` by committee counted "Withdrawn" as a committee.** `results` now holds
   committees only (the same test `list_committees` uses, #118), and other bodies are counted
-  apart in a new `not_committees` list.
+  apart in a new `not_committees` list. Names are trimmed, as in `list_committees`, so an older
+  index's `"... Organizations "` no longer fails to match.
 
 ## [2.11.1] - 2026-12-15
 

@@ -11,7 +11,7 @@ import Database from "better-sqlite3";
 import { clearLegistarDown } from "../dist/legistar.js";
 import { handleLiveTool } from "../dist/tools/live.js";
 import { handleLocalTool, LOCAL_TOOL_DEFS } from "../dist/tools/local.js";
-import { recentBills, aggregateBills } from "../dist/db/queries.js";
+import { recentBills, aggregateBills, getMatter, searchBills } from "../dist/db/queries.js";
 import { buildIndex } from "../dist/db/indexer.js";
 import { CREATE_TABLES, SCHEMA_VERSION } from "../dist/db/schema.js";
 import { nyDateString } from "../dist/dates.js";
@@ -206,4 +206,28 @@ test("aggregate_bills by committee counts committees only and lists other bodies
   assert.deepEqual(out.not_committees, [{ label: "City Council", count: 1 }, { label: "Withdrawn", count: 1 }]);
   // The other groupings keep their old shape.
   assert.equal(aggregateBills(db, "status").not_committees, undefined);
+});
+
+// --- loop 2: an index built before these fixes must not leak old values ----------------------
+
+test("aggregate_bills by committee trims names, so an older index's two spellings are one committee", () => {
+  const db = memDb();
+  const ins = db.prepare("INSERT INTO bills (matter_id, file_number, title, body_name, source_json) VALUES (?, ?, 't', ?, '{}')");
+  ins.run(1, "Int 0001-2026", "Committee on Cultural Affairs ");
+  ins.run(2, "Int 0002-2026", "Committee on Cultural Affairs");
+  assert.deepEqual(aggregateBills(db, "committee").results, [{ label: "Committee on Cultural Affairs", count: 2 }]);
+});
+
+test("a zero date still in an older index is answered as null", () => {
+  const db = memDb();
+  db.prepare(
+    "INSERT INTO bills (matter_id, file_number, title, intro_date, passed_date, enact_date, source_json) VALUES (1, 'Int 0233-2026', 'housing', ?, '0001-01-01', '0001-01-01', '{}')"
+  ).run(today);
+  db.exec("INSERT INTO bills_fts (rowid, file_number, title) SELECT rowid, file_number, title FROM bills WHERE NOT EXISTS (SELECT 1 FROM bills_fts WHERE bills_fts MATCH 'housing')");
+  assert.equal(recentBills(db, { days: 5 })[0].passed_date, null);
+  assert.equal(searchBills(db, "housing")[0].passed_date, null);
+  const m = getMatter(db, { file_number: "Int 0233-2026" });
+  assert.equal(m.passed_date, null);
+  assert.equal(m.enact_date, null);
+  assert.equal(m.intro_date, today);
 });
