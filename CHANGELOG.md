@@ -30,6 +30,10 @@ see [WHATS-CHANGED.md](WHATS-CHANGED.md).
   archive writes Go's zero time where Legistar has no date; the index now stores it as null.
   Schema version 8: the next index run rebuilds once to clear the old values. Until then,
   `search_bills`, `recent_bills` and `get_matter` read an old zero date as null.
+- **`recent_bills` answered an empty list for days the index does not cover.** When the index was
+  built before the whole window, the answer now says so and points to `list_recent_legislation`.
+  `upcoming_events` with no meetings no longer carries a live-check time, which read as if the
+  live calendar had been searched.
 - **`vote_breakdown`'s own example failed.** Its description gave `'0001-2024'`, which matches
   three matters and is rejected as ambiguous. It now gives `'Int 0001-2024'` and says a bare
   number can be rejected; `get_bill_hearings` likewise asks for a type-prefixed number.

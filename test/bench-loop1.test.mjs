@@ -11,6 +11,7 @@ import Database from "better-sqlite3";
 import { clearLegistarDown } from "../dist/legistar.js";
 import { handleLiveTool } from "../dist/tools/live.js";
 import { handleLocalTool, LOCAL_TOOL_DEFS } from "../dist/tools/local.js";
+import { sourceNote } from "../dist/tools/local-source.js";
 import { recentBills, aggregateBills, getMatter, searchBills } from "../dist/db/queries.js";
 import { buildIndex } from "../dist/db/indexer.js";
 import { CREATE_TABLES, SCHEMA_VERSION } from "../dist/db/schema.js";
@@ -230,4 +231,26 @@ test("a zero date still in an older index is answered as null", () => {
   assert.equal(m.passed_date, null);
   assert.equal(m.enact_date, null);
   assert.equal(m.intro_date, today);
+});
+
+// --- loop 3: an empty answer from an index that does not cover the days asked --------------------
+
+test("recent_bills says when the index was built before the whole window", () => {
+  const db = memDb();
+  const set = (at) => db.prepare("INSERT OR REPLACE INTO index_state (key, value) VALUES ('last_indexed_at', ?)").run(at);
+  set(`${daysFromNow(-7)}T12:00:00Z`);
+  const said = texts(handleLocalTool("recent_bills", { days: 5 }, db));
+  assert.match(said, /last built .* before these days began .* cannot show/);
+  assert.match(said, /list_recent_legislation/);
+  assert.doesNotMatch(texts(handleLocalTool("recent_bills", { days: 10 }, db)), /cannot show/);
+  set(`${today}T12:00:00Z`);
+  assert.doesNotMatch(texts(handleLocalTool("recent_bills", { days: 5 }, db)), /cannot show/);
+});
+
+test("an empty upcoming_events answer does not claim a live check of the calendar", () => {
+  const db = memDb();
+  const at = new Date();
+  assert.doesNotMatch(sourceNote(db, { hasLive: true, empty: true, tool: "upcoming_events", liveCheckedAt: at }), /is the live Legistar value/);
+  assert.match(sourceNote(db, { hasLive: true, empty: true, tool: "upcoming_events", liveCheckedAt: at }), /live calendar was not searched/);
+  assert.match(sourceNote(db, { hasLive: true, empty: false, tool: "upcoming_events", liveCheckedAt: at }), /is the live Legistar value/);
 });

@@ -31,6 +31,8 @@ import {
 import { failure } from "./errors.js";
 
 import { json } from "./json.js";
+import { indexDay } from "./local-source.js";
+import { nyDateString } from "../dates.js";
 import { withCurated } from "../curated.js";
 import { annotateTools } from "../betanyc-tools.js";
 
@@ -430,7 +432,16 @@ export function handleLocalTool(
           .object({ days: z.number().optional(), limit: limitArg() })
           .strict().parse(args ?? {});
         const results = recentBills(db, { days, limit: plusOne(name, limit) });
-        return capped(name, results, limit);
+        const res = capped(name, results, limit);
+        // An index built before the whole window has nothing to say about it (bench loop 3).
+        const built = indexDay(db);
+        const from = nyDateString(new Date(Date.now() - (days ?? 30) * 24 * 60 * 60 * 1000));
+        if (results.length > 0 || !built || built >= from) return res;
+        return withNote(
+          res,
+          `The local index was last built ${built}, before these days began (${from}), so it cannot show whether any bill was introduced since. ` +
+            "list_recent_legislation asks Legistar live; or give more days."
+        );
       }
 
       case "upcoming_events": {

@@ -87,7 +87,10 @@ export function sourceNote(
   // get_member_roles adds BetaNYC's curated block, which is not an official record.
   if (opts.tool === "get_member_roles") lines.push(CURATED_SOURCE_LINE);
   // upcoming_events in hybrid mode takes agenda_status from the live API (#42).
-  if (opts.liveCheckedAt) {
+  if (opts.liveCheckedAt && opts.empty) {
+    // No meeting, so no status was checked: a live date here would read as a checked calendar (bench loop 3).
+    lines.push("No meeting is in the local index for these days. The live calendar was not searched for others; get_upcoming_hearings asks it.");
+  } else if (opts.liveCheckedAt) {
     const live = provenance(
       { sourceName: LIVE_SOURCE.sourceName, publisher: LIVE_SOURCE.publisher, sourceUrl: SOURCE_LINK.get_upcoming_hearings, kind: "live" },
       opts.liveCheckedAt
@@ -102,6 +105,13 @@ export function sourceNote(
     lines.push(unchecked);
   }
   return lines.join("\n");
+}
+
+/** The New York day the index was last built, or null when it does not say. */
+export function indexDay(db: Database.Database): string | null {
+  const at = state(db).last_indexed_at;
+  const d = at ? new Date(at) : null;
+  return d && !Number.isNaN(d.getTime()) ? nyDateString(d) : null;
 }
 
 /** Add the source note as the last content item. The JSON in the first item is untouched. */
