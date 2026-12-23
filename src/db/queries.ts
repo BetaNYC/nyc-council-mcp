@@ -377,12 +377,14 @@ export function recentBills(
       SELECT matter_id, file_number, title, type_name, status_name, body_name,
              intro_date, passed_date, sponsor_names
       FROM bills
-      WHERE intro_date >= ?
+      WHERE intro_date >= ? AND intro_date <= ?
       ORDER BY intro_date DESC
       LIMIT ?
     `
     )
-    .all(nyDateString(cutoff), limit) as Omit<BillRow, "legistar_url">[];
+    // Only through today: Legistar dates some matters ahead (oversight topics carry their
+    // hearing date), and those are not "introduced in the last N days" (bench, 2026-12-23).
+    .all(nyDateString(cutoff), nyDateString(), limit) as Omit<BillRow, "legistar_url">[];
   return rows.map((r) => ({ ...r, legistar_url: legistarUrl(r.matter_id) }));
 }
 
@@ -429,6 +431,9 @@ export function upcomingEvents(
 export interface AggregateBillsResult {
   group_by: string;
   results: { label: string; count: number }[];
+  /** group_by "committee" only: bodies that are not committees (the full Council, "Withdrawn", …),
+   * counted apart so they are never read as committees (bench, 2026-12-23). */
+  not_committees?: { label: string; count: number }[];
 }
 
 export function aggregateBills(
@@ -453,7 +458,15 @@ export function aggregateBills(
     )
     .all() as { label: string; count: number }[];
 
-  return { group_by: groupBy, results: rows };
+  if (groupBy !== "committee") return { group_by: groupBy, results: rows };
+  // The same test list_committees uses (#118), so the two tools agree on what a committee is.
+  const byCount = (a: { label: string; count: number }, b: { label: string; count: number }) =>
+    b.count - a.count || a.label.localeCompare(b.label);
+  return {
+    group_by: groupBy,
+    results: rows.filter((r) => isListedCommittee(r.label)).sort(byCount),
+    not_committees: rows.filter((r) => !isListedCommittee(r.label)).sort(byCount),
+  };
 }
 
 // ---------------------------------------------------------------------------
@@ -1214,4 +1227,31 @@ export function committeeRoster(db: Database.Database, committee: string, opts: 
     // On a date, a committee nobody sat on (defunct, or not yet formed) is left
     // out rather than listed empty. include_past keeps every match.
     .filter((r) => opts.include_past || r.members.length > 0);
+}
+
+// ---------------------------------------------------------------------------
+// Lookups that tell "not found" from "none" (bench, 2026-12-23)
+// ---------------------------------------------------------------------------
+
+/** Whether a meeting with this event id is in the index. */
+export function eventKnown(db: Database.Database, eventId: number): boolean {
+  return Boolean(db.prepare("SELECT 1 FROM events WHERE event_id = ?").get(eventId));
+}
+
+/** Whether a name matches anyone in the index: `people` (sponsors, members) or the names
+ * recorded in roll calls (`votes`), matched the way the tools match them (names.ts). */
+export function memberNameKnown(db: Database.Database, memberName: string, where: "people" | "votes"): boolean {
+  const sql = where === "people" ? "SELECT full_name AS n FROM people" : "SELECT DISTINCT person_name AS n FROM votes";
+  return (db.prepare(sql).all() as { n: string | null }[]).some((r) => r.n != null && nameMatches(memberName, r.n));
+}
+
+/** A file number checked against the index: true when it is a matter's exact file number;
+ * otherwise the type-prefixed file numbers a bare "NNNN-YYYY" matches ([] = no such matter). */
+export function matterFileKnown(db: Database.Database, fileNumber: string): true | string[] {
+  const trimmed = fileNumber.trim();
+  if (db.prepare("SELECT 1 FROM bills WHERE file_number = ?").get(trimmed)) return true;
+  const suffix = "% " + trimmed.replace(/[\\%_]/g, (c) => "\\" + c);
+  return (db.prepare("SELECT DISTINCT file_number FROM bills WHERE file_number LIKE ? ESCAPE '\\'").all(suffix) as {
+    file_number: string;
+  }[]).map((r) => r.file_number);
 }

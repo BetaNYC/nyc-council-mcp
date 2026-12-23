@@ -193,8 +193,11 @@ function safeParse<T>(json: string): T | null {
 
 function isoDate(raw: string | null | undefined): string | null {
   if (!raw) return null;
-  // Legistar dates arrive as "2024-01-15T00:00:00" or "2024-01-15"
-  return raw.slice(0, 10) || null;
+  // Legistar dates arrive as "2024-01-15T00:00:00" or "2024-01-15". The archive writes
+  // "0001-01-01T00:00:00Z" (Go's zero time) where Legistar has no date, e.g. the passed date
+  // of a bill still in committee: that is no date, so null (bench, 2026-12-23).
+  const day = raw.slice(0, 10);
+  return day && !day.startsWith("0001-") ? day : null;
 }
 
 /**

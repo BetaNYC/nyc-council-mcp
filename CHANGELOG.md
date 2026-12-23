@@ -10,6 +10,32 @@ Dates are npm publish dates (`npm view @betanyc/nyc-council-mcp time`).
 For a plain-language list of the changes a reader would notice, including every correction,
 see [WHATS-CHANGED.md](WHATS-CHANGED.md).
 
+## [Unreleased]
+
+### Fixed
+- **`list_recent_legislation` called future-dated items "recent".** Legistar dates some
+  matters ahead (oversight topics such as `T2026-3041` carry their 2027 hearing date as
+  `MatterIntroDate`), and a newest-first sort put them at the top. The live request now asks
+  only for matters introduced on or before today (New York), and drops a future date if one
+  comes back anyway. `recent_bills`, which the tool falls back to when Legistar is down, now
+  stops at today too.
+- **Unknown ids and names looked like real empty answers.** `get_event_bills` (unknown
+  `event_id`), `co_sponsors` and `get_voting_record` (a name that matches no one, e.g. a
+  misspelling), and `vote_breakdown`, `get_bill_history` and `get_bill_hearings` (a file number
+  not in the index, or a bare `NNNN-YYYY` for `get_bill_hearings`) now add a note saying the
+  lookup found nothing to look up. `get_bill_attachments` says that an empty list does not
+  confirm the matter exists, since Legistar answers `[]` for an unknown matter id too. The
+  JSON is unchanged.
+- **`passed_date` and `enact_date` read `0001-01-01` for bills that had not passed.** The
+  archive writes Go's zero time where Legistar has no date; the index now stores it as null.
+  Schema version 8: the next index run rebuilds once to clear the old values.
+- **`vote_breakdown`'s own example failed.** Its description gave `'0001-2024'`, which matches
+  three matters and is rejected as ambiguous. It now gives `'Int 0001-2024'` and says a bare
+  number can be rejected; `get_bill_hearings` likewise asks for a type-prefixed number.
+- **`aggregate_bills` by committee counted "Withdrawn" as a committee.** `results` now holds
+  committees only (the same test `list_committees` uses, #118), and other bodies are counted
+  apart in a new `not_committees` list.
+
 ## [2.11.1] - 2026-12-15
 
 ### Fixed

@@ -265,15 +265,15 @@ These require `LEGISTAR_DB_PATH` and a built index (see [Setup](#installation)).
 | `search_bills` | Alias for `search_legislation` (same tool, same results; kept so existing callers work) |
 | `search_events` | Full-text search across committee hearings |
 | `list_committees` | All committees with bill and event counts |
-| `recent_bills` | Bills introduced in the last N days |
+| `recent_bills` | Bills introduced in the last N days, through today (an item Legistar dates in the future is left out) |
 | `upcoming_events` | Scheduled events in the next N days. With `LEGISTAR_TOKEN` set, each meeting's `agenda_status` is checked live (`status_checked_live`; the index's value stays in `agenda_status_index` when they differ), and meetings the index doesn't have yet are listed in a note |
-| `aggregate_bills` | Count bills grouped by status, type, committee, or year |
+| `aggregate_bills` | Count bills grouped by status, type, committee, or year. By committee, `results` holds committees only (as `list_committees` lists them); other bodies (the full Council, `Withdrawn`) are counted apart in `not_committees` |
 | `vote_breakdown` | Every member's vote on a bill (by type-prefixed file number), grouped by roll call — committee and full Council — each with a positions-only tally. Indexed from the archive's `History[].Votes` |
 | `get_voting_record` | All votes cast by a named council member, newest vote first. Each row has `vote_date`, `vote_action` and `vote_body`; `intro_date` is the bill's, not the vote's |
 | `get_bill_history` | A matter's action trail — hearings, referrals, committee/Council actions, outcomes — in chronological order, by file number. No token required |
-| `co_sponsors` | Members who most often co-sponsor with a given member |
-| `get_bill_hearings` | Events where a bill appeared on the agenda, with each event's date, time (New York, or "time not listed"), body, and action |
-| `get_event_bills` | Items on one event's agenda, with the meeting's `date`, `time` and `body_name`, paged: `{ event_id, date, time, body_name, total, offset, limit, items }`, 50 per page by default (max 500; a larger `limit` is lowered to 500, and the answer says so) |
+| `co_sponsors` | Members who most often co-sponsor with a given member. A name that matches no member gives `[]` and a note saying so |
+| `get_bill_hearings` | Events where a bill appeared on the agenda (by type-prefixed file number), with each event's date, time (New York, or "time not listed"), body, and action. A file number not in the index, or a bare one, gives `[]` and a note saying so |
+| `get_event_bills` | Items on one event's agenda, with the meeting's `date`, `time` and `body_name`, paged: `{ event_id, date, time, body_name, total, offset, limit, items }`, 50 per page by default (max 500; a larger `limit` is lowered to 500, and the answer says so). An `event_id` not in the index gives a note saying so |
 
 ### Confirm-path tools (live Legistar API)
 
@@ -302,7 +302,7 @@ These require `LEGISTAR_TOKEN`.
 | `get_council_member` | Current contact info and active status for a council member, plus a `curated` block (Wikidata/Wikipedia, party as every ballot line won on, office social accounts; BetaNYC's, not official) and, with a local index, district and terms. The name matches word by word, ignoring case, accents and middle initials ("Amanda Farias" finds "Amanda C. Farías"); `get_voting_record` and `co_sponsors` match names the same way. `PersonWWW2` (the Legistar profile page) is checked: a known-bad upstream link is corrected from a small dated override list (`PERSON_WWW2_OVERRIDES` in `src/legistar.ts`, with the original kept in `PersonWWW2_upstream`), and a link shared by two people in one result gets a `PersonWWW2_warning`. Returns up to 10 members; when more match, it says "Showing 10 of M" |
 | `get_committee` | Current membership count and details for a committee |
 | `get_votes` | Per-item vote breakdown by event item ID. An empty answer says that the item may not have been voted on yet or was not a roll call |
-| `list_recent_legislation` | Most recently introduced legislation (catches bills since last index) |
+| `list_recent_legislation` | Most recently introduced legislation, through today (catches bills since last index). Legistar dates some items in the future, such as oversight topics carrying their hearing date; those are left out |
 | `search_legislation_live` | Live Legistar search (slower than local, always current). Multi-word queries match all words in any order; quote a `"phrase"` for adjacency. No relevance ranking upstream — results are ordered by intro date (`order='date_asc'` for oldest-first). |
 
 ### About this server (every mode)
@@ -348,7 +348,10 @@ search_bills("tenant protection", committee="Housing")
 
 #### `aggregate_bills`
 
-Count bills grouped by a dimension.
+Count bills grouped by a dimension. With `group_by="committee"`, `results` holds
+committees only, the same ones `list_committees` lists; bills whose body is not a
+committee (the full Council, `Withdrawn`, the City Planning Commission) are counted
+apart in `not_committees`.
 
 | Parameter | Type | Required | Options |
 |---|---|---|---|
@@ -378,7 +381,7 @@ Council roll call (45–6, 51 recorded) and its Committee on Finance roll call (
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `file_number` | string | yes | Type-prefixed file number, e.g. `Res 0540-2026`. A bare `NNNN-YYYY` that matches both an `Int` and a `Res` is rejected, naming each |
+| `file_number` | string | yes | Type-prefixed file number, e.g. `Res 0540-2026`. A bare `NNNN-YYYY` that matches both an `Int` and a `Res` is rejected, naming each. A file number not in the index gives `matter_id: null` and a note saying so |
 
 #### `get_bill_history`
 
@@ -394,7 +397,8 @@ you want to confirm a roll call against the live API.
 
 #### `get_voting_record`
 
-All votes cast by a council member.
+All votes cast by a council member. A name that matches no one in the index's roll calls
+gives `[]` and a note saying so, so a misspelling never reads as "cast no votes".
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
