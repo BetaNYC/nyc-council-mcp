@@ -8,7 +8,9 @@
 
 // 7: events.time is read from the archive's Date (#107). No DDL change; the bump
 // forces one full rebuild so every existing meeting gets its time.
-export const SCHEMA_VERSION = 7;
+// 8: the archive's zero date ("0001-01-01T00:00:00Z") is stored as null, not "0001-01-01"
+// (bench, 2026-12-23). No DDL change; the bump forces one full rebuild to clear the old values.
+export const SCHEMA_VERSION = 8;
 
 export const CREATE_TABLES = `
 PRAGMA journal_mode = WAL;

@@ -162,7 +162,7 @@ test("an index built before times were read rebuilds once and gains them", async
   after.close();
   assert.deepEqual(times, ["1:30 PM", "11:00 AM", "9:30 AM", "10:00 AM"]);
   assert.equal(version, String(SCHEMA_VERSION));
-  assert.equal(SCHEMA_VERSION, 7);
+  assert.ok(SCHEMA_VERSION >= 7);
 });
 
 test("get_upcoming_hearings summary: the day alone, the New York time, and 'time not listed' when blank", () => {

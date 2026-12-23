@@ -25,6 +25,7 @@ import {
   type LegistarMatter,
 } from "../legistar.js";
 import { failure } from "./errors.js";
+import { nyDateString } from "../dates.js";
 
 import { json } from "./json.js";
 import { annotateTools, provenance } from "../betanyc-tools.js";
@@ -71,7 +72,7 @@ const LIVE_TOOL_DEFS = annotateTools([
   {
     name: "get_bill_attachments",
     description:
-      "List the files attached to a bill or other matter — committee reports, resolution text, charts, hearing transcripts, agendas — from the live Legistar API. Each row has MatterAttachmentName and MatterAttachmentHyperlink (a direct download URL). Takes the numeric matter id (MatterId from get_bill or search_legislation_live; matter_id from the local tools). Many matters have none: [] is a normal answer.",
+      "List the files attached to a bill or other matter — committee reports, resolution text, charts, hearing transcripts, agendas — from the live Legistar API. Each row has MatterAttachmentName and MatterAttachmentHyperlink (a direct download URL). Takes the numeric matter id (MatterId from get_bill or search_legislation_live; matter_id from the local tools). Many matters have none: [] is a normal answer, but not proof the id exists (a note says so).",
     inputSchema: {
       type: "object",
       additionalProperties: false,
@@ -158,7 +159,7 @@ const LIVE_TOOL_DEFS = annotateTools([
   {
     name: "list_recent_legislation",
     description:
-      "List the most recently introduced NYC Council legislation. Use this to catch bills introduced since the last index update.",
+      "List the most recently introduced NYC Council legislation, through today; future-dated items are left out. Use this to catch bills introduced since the last index update.",
     inputSchema: {
       type: "object",
       additionalProperties: false,
@@ -289,7 +290,20 @@ async function runLiveTool(
         // MatterAttachmentBinary is null in every NYC row (the file is at the
         // hyperlink), so drop it rather than send a dead field.
         const rows = results.map(({ MatterAttachmentBinary: _bin, ...rest }) => rest);
-        return json(rows);
+        if (rows.length > 0) return json(rows);
+        // Legistar answers [] for a matter id it does not have, too, so [] alone cannot tell
+        // "no files" from "no such matter" (bench, 2026-12-23).
+        return {
+          content: [
+            json(rows).content[0],
+            {
+              type: "text",
+              text:
+                `Legistar lists no attachments for matter ${matter_id}. Legistar gives the same empty answer for a matter id it does not have, ` +
+                `so this does not confirm that matter ${matter_id} exists. Check the id with get_bill (MatterId) or get_matter (matter_id).`,
+            },
+          ],
+        };
       }
 
       case "get_upcoming_hearings": {
@@ -383,7 +397,10 @@ async function runLiveTool(
           .object({ limit: limitArg() })
           .strict().parse(args ?? {});
         const results = await listRecentLegislation(token, Math.min(limit ?? 25, LIVE_LIST_MAX) + 1, f);
-        return capped(results.map(withLegistarUrl), limit, 25, LIVE_LIST_MAX, "use search_legislation_live or recent_bills");
+        // The request already asks for nothing after today; this keeps a future date out if one comes back anyway.
+        const today = nyDateString();
+        const introduced = results.filter((m) => !m.MatterIntroDate || String(m.MatterIntroDate).slice(0, 10) <= today);
+        return capped(introduced.map(withLegistarUrl), limit, 25, LIVE_LIST_MAX, "use search_legislation_live or recent_bills");
       }
 
       default:

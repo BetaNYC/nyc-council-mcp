@@ -927,7 +927,11 @@ export async function listRecentLegislation(
   limit = 25,
   fetchOpts: LegistarFetchOpts = {}
 ): Promise<LegistarMatter[]> {
+  // Legistar dates some matters ahead (oversight topics carry their hearing date as
+  // MatterIntroDate), and a plain newest-first sort put those first (bench, 2026-12-23).
+  // Only matters introduced on or before today (New York) count as recent.
   const url = buildUrl("/matters", token, {
+    $filter: `MatterIntroDate le datetime'${nyDateString()}'`,
     $orderby: "MatterIntroDate desc",
     $top: String(limit),
   });

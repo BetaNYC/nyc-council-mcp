@@ -24,10 +24,15 @@ import {
   committeeRoster,
   districtMember,
   hasMatterAttributes,
+  eventKnown,
+  memberNameKnown,
+  matterFileKnown,
 } from "../db/queries.js";
 import { failure } from "./errors.js";
 
 import { json } from "./json.js";
+import { indexDay } from "./local-source.js";
+import { nyDateString } from "../dates.js";
 import { withCurated } from "../curated.js";
 import { annotateTools } from "../betanyc-tools.js";
 
@@ -73,6 +78,21 @@ function capped(tool: string, rows: unknown[], limit: number | undefined): Local
 }
 
 const plusOne = (tool: string, limit: number | undefined) => effectiveLimit(tool, limit) + 1;
+
+/** An answer with one more text block after it: used to say a lookup found nothing to look up,
+ * so an unknown name, id or file number never reads as a real empty answer (bench, 2026-12-23). */
+function withNote(res: LocalResult, text: string): LocalResult {
+  return { ...res, content: [...res.content, { type: "text", text }] };
+}
+
+/** The note for a file number that names no matter in the index, or only names one with its prefix. */
+function unknownFileNote(fileNumber: string, known: true | string[]): string | null {
+  if (known === true) return null;
+  if (known.length > 0) {
+    return `"${fileNumber}" is not a full file number: use the type-prefixed one (${known.map((f) => `"${f}"`).join(", ")}).`;
+  }
+  return `No matter with file number "${fileNumber}" is in the local index. Check the number and its type prefix (e.g. "Int 0001-2024"); a matter newer than the index is not in it yet.`;
+}
 
 /** search_legislation's order, and its agency filter, are BetaNYC's choices, not Legistar's: say so
  * on every answer, in one line (DATA-SOURCES.json, topic "bills", says the same). */
@@ -260,7 +280,8 @@ const DEFS = [
   {
     name: "aggregate_bills",
     description:
-      "Count bills grouped by status, type, committee, or year. Useful for trend analysis.",
+      "Count bills grouped by status, type, committee, or year. Useful for trend analysis. " +
+      "By committee, bodies that are not committees (the Council, 'Withdrawn') are counted apart in not_committees.",
     inputSchema: {
       type: "object",
       additionalProperties: false,
@@ -277,12 +298,13 @@ const DEFS = [
   {
     name: "vote_breakdown",
     description:
-      "Every council member's vote on a specific bill, identified by file number (e.g. '0001-2024').",
+      "Every council member's vote on a specific bill, by type-prefixed file number (e.g. 'Int 0001-2024'); " +
+      "a bare number that fits several matters is an error naming each. An unknown number gets a note.",
     inputSchema: {
       type: "object",
       additionalProperties: false,
       properties: {
-        file_number: { type: "string", description: "Bill file number" },
+        file_number: { type: "string", description: "Type-prefixed file number, e.g. 'Int 0001-2024'" },
       },
       required: ["file_number"],
     },
@@ -332,12 +354,13 @@ const DEFS = [
   {
     name: "get_bill_hearings",
     description:
-      "Events where a bill appeared on the agenda, identified by file number. Each row gives the meeting's date and its time, New York local (\"9:30 AM\") or \"time not listed\".",
+      "Events where a bill appeared on the agenda, identified by its type-prefixed file number (e.g. 'Int 0582-2026'). Each row gives the meeting's date and its time, New York local (\"9:30 AM\") or \"time not listed\". " +
+      "An unknown or bare number gets a note.",
     inputSchema: {
       type: "object",
       additionalProperties: false,
       properties: {
-        file_number: { type: "string", description: "Bill file number" },
+        file_number: { type: "string", description: "Type-prefixed file number, e.g. 'Int 0582-2026'" },
       },
       required: ["file_number"],
     },
@@ -409,7 +432,16 @@ export function handleLocalTool(
           .object({ days: z.number().optional(), limit: limitArg() })
           .strict().parse(args ?? {});
         const results = recentBills(db, { days, limit: plusOne(name, limit) });
-        return capped(name, results, limit);
+        const res = capped(name, results, limit);
+        // An index built before the whole window has nothing to say about it (bench loop 3).
+        const built = indexDay(db);
+        const from = nyDateString(new Date(Date.now() - (days ?? 30) * 24 * 60 * 60 * 1000));
+        if (results.length > 0 || !built || built >= from) return res;
+        return withNote(
+          res,
+          `The local index was last built ${built}, before these days began (${from}), so it cannot show whether any bill was introduced since. ` +
+            "list_recent_legislation asks Legistar live; or give more days."
+        );
       }
 
       case "upcoming_events": {
@@ -431,7 +463,8 @@ export function handleLocalTool(
       case "vote_breakdown": {
         const { file_number } = z.object({ file_number: z.string() }).strict().parse(args);
         const results = voteBreakdown(db, file_number);
-        return json(results);
+        const note = results.matter_id === null ? unknownFileNote(file_number, matterFileKnown(db, file_number)) : null;
+        return note ? withNote(json(results), note) : json(results);
       }
 
       case "get_voting_record": {
@@ -439,13 +472,16 @@ export function handleLocalTool(
           .object({ member_name: z.string(), limit: limitArg() })
           .strict().parse(args);
         const results = getVotingRecord(db, member_name, { limit: plusOne(name, limit) });
-        return capped(name, results, limit);
+        const res = capped(name, results, limit);
+        if (results.length > 0 || memberNameKnown(db, member_name, "votes")) return res;
+        return withNote(res, `No council member in the local index's roll calls matches "${member_name}". Check the spelling; get_member_roles finds a member by name.`);
       }
 
       case "get_bill_history": {
         const { file_number } = z.object({ file_number: z.string() }).strict().parse(args);
         const results = getBillHistoryLocal(db, file_number);
-        return json(results);
+        const note = results.matter_id === null ? unknownFileNote(file_number, matterFileKnown(db, file_number)) : null;
+        return note ? withNote(json(results), note) : json(results);
       }
 
       case "co_sponsors": {
@@ -453,13 +489,16 @@ export function handleLocalTool(
           .object({ member_name: z.string(), limit: limitArg() })
           .strict().parse(args);
         const results = coSponsors(db, member_name, { limit: plusOne(name, limit) });
-        return capped(name, results, limit);
+        const res = capped(name, results, limit);
+        if (results.length > 0 || memberNameKnown(db, member_name, "people")) return res;
+        return withNote(res, `No council member in the local index matches "${member_name}", so there are no co-sponsors to count. Check the spelling; get_member_roles finds a member by name.`);
       }
 
       case "get_bill_hearings": {
         const { file_number } = z.object({ file_number: z.string() }).strict().parse(args);
         const results = getBillHearings(db, file_number);
-        return json(results);
+        const note = results.length === 0 ? unknownFileNote(file_number, matterFileKnown(db, file_number)) : null;
+        return note ? withNote(json(results), note) : json(results);
       }
 
       case "get_member_roles":
@@ -522,13 +561,17 @@ export function handleLocalTool(
           .parse(args);
         const used = limit === undefined ? undefined : Math.min(limit, EVENT_BILLS_MAX);
         const results = getEventBills(db, event_id, { limit: used, offset });
-        if (limit === undefined || limit <= EVENT_BILLS_MAX) return json(results);
-        return {
-          content: [
-            json(results).content[0],
-            { type: "text", text: `limit ${limit} is over this tool's maximum of ${EVENT_BILLS_MAX}, so ${EVENT_BILLS_MAX} was used.` },
-          ],
-        };
+        let res: LocalResult = json(results);
+        if (limit !== undefined && limit > EVENT_BILLS_MAX) {
+          res = withNote(res, `limit ${limit} is over this tool's maximum of ${EVENT_BILLS_MAX}, so ${EVENT_BILLS_MAX} was used.`);
+        }
+        if (results.total === 0 && !eventKnown(db, event_id)) {
+          res = withNote(
+            res,
+            `No meeting with event_id ${event_id} is in the local index, so its agenda cannot be read here. Check the id (search_events, upcoming_events); a meeting newer than the index is not in it yet.`
+          );
+        }
+        return res;
       }
 
       default:
