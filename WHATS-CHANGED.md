@@ -7,6 +7,15 @@ This page lists the changes to nyc-council-mcp that a reader would notice: new t
 
 To report a bug in this server or ask for a new feature, [open an issue on GitHub](https://github.com/BetaNYC/nyc-council-mcp/issues).
 
+## 2026-12-23: Recent legislation, empty answers and missing dates corrected
+
+- **Tags:** MCP, Correction
+- **What changed:** The list of recently introduced legislation put items the Council had dated in the future, such as 2027 oversight topics, at the top. It now lists only what was introduced through today. When a tool was given a meeting, member name or file number it could not find, it gave an empty answer that looked like "none"; it now says it could not find what you named. A bill that had not passed showed a passed date of January 1 of the year 1; it now shows no date. Counting bills by committee listed "Withdrawn" and the full Council as committees; they are now counted apart. When the local index is older than the days you ask about, the list of recent bills now says so and points to the live tool, instead of coming back empty. The vote tool's own example now works.
+- **If you used the old numbers:** Drop any item dated 2027 from a list of recent legislation. If a co-sponsor, voting record, agenda or hearing list from before this release was empty, check the spelling of the name or number and ask again. If you copied counts by committee, take out "Withdrawn" and "City Council".
+- **Who it affects:** Everyone who uses these tools. If you keep a local index, the next `index` run after you update rebuilds it in full, once.
+- **MCP version:** [nyc-council-mcp 2.12.0](CHANGELOG.md#2120---2026-12-23)
+- **More detail:** [The issue](https://github.com/BetaNYC/nyc-council-mcp/issues/126) · [Release notes](CHANGELOG.md#2120---2026-12-23)
+
 ## 2026-12-14: Live tools work again after Legistar's change
 
 - **Tags:** MCP, Correction

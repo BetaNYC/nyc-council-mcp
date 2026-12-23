@@ -20,6 +20,14 @@ The local index holds every matter in the [jehiah/nyc_legislation](https://githu
 
 ---
 
+## What's new in 2.12.0
+
+- **Recent means recent.** `list_recent_legislation` put items the Council dated in the future, such as 2027 oversight topics, at the top. It now lists only what was introduced through today.
+- **"Not found" is no longer an empty list.** A meeting, member name or file number the server cannot find now gets an answer that says so. An index older than the days `recent_bills` was asked about says that too.
+- **No more year 1.** A bill that has not passed no longer shows `0001-01-01` as its passed or enacted date.
+- **Committee counts.** `aggregate_bills` by committee counts "Withdrawn" and the full Council apart from the committees.
+- **One more rebuild.** The first `index` run after upgrading rebuilds the index in full, once. No tool was added or removed. See [WHATS-CHANGED.md](WHATS-CHANGED.md) for what to recheck.
+
 ## What's new in 2.11.1
 
 - **Live tools work again.** On 2026-12-14 the Council's Legistar service began refusing requests whose User-Agent carries a web address, and every live tool got HTTP 403. The server now sends `@betanyc/nyc-council-mcp/<version> (beta.nyc)`. Update to 2.11.1. No tool was added or removed.
