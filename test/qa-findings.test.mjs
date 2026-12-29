@@ -66,7 +66,7 @@ test("a database path that does not exist is named at startup, not 'no data sour
   const missing = join(tmpdir(), "nyc-council-mcp-no-such-dir", "legistar.db");
   const env = { ...process.env, LEGISTAR_DB_PATH: missing };
   delete env.LEGISTAR_TOKEN;
-  const r = spawnSync(process.execPath, [fileURLToPath(new URL("../dist/index.js", import.meta.url))], { env, input: "", encoding: "utf8", timeout: 20000 });
+  const r = spawnSync(process.execPath, [fileURLToPath(new URL("../dist/index.js", import.meta.url))], { env: { ...env, BETANYC_NOTICES: "off" }, input: "", encoding: "utf8", timeout: 20000 });
   assert.equal(r.status, 1);
   assert.match(r.stderr, /not found/);
   assert.ok(r.stderr.includes(missing), "names the path it looked at");

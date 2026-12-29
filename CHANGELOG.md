@@ -10,6 +10,19 @@ Dates are npm publish dates (`npm view @betanyc/nyc-council-mcp time`).
 For a plain-language list of the changes a reader would notice, including every correction,
 see [WHATS-CHANGED.md](WHATS-CHANGED.md).
 
+## [2.13.0] - Unreleased
+
+Moves to BetaNYC's shared module 1.6.0.
+
+### Added
+
+- **Short notes from BetaNYC in copies run on a person's own computer** (BetaNYC/mcp-server#158), from the
+  public list [mcp-notices](https://github.com/BetaNYC/mcp-notices). Urgent notes go on every answer, errors
+  included, as a last text block. News and new-version notes show once per connection, on the first answer after
+  the list has been read, and in `about_betanyc`. `BETANYC_NOTICES` is `all` (the default), `urgent` or `off`;
+  `off` makes no request. The list is read in the background, at most once an hour. The data in an answer is
+  unchanged.
+
 ## [2.12.0] - 2026-12-23
 
 ### Fixed

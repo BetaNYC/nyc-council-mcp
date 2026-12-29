@@ -46,7 +46,7 @@ async function connect({ index = true, token = null } = {}) {
   if (index) env.LEGISTAR_DB_PATH = tempIndex();
   if (token) env.LEGISTAR_TOKEN = token;
   const client = new Client({ name: "shared-tools-test", version: "0" });
-  await client.connect(new StdioClientTransport({ command: process.execPath, args: [join(ROOT, "dist/index.js")], env, stderr: "ignore" }));
+  await client.connect(new StdioClientTransport({ command: process.execPath, args: [join(ROOT, "dist/index.js")], env: { ...env, BETANYC_NOTICES: "off" }, stderr: "ignore" }));
   return client;
 }
 
@@ -118,7 +118,7 @@ test("whats_changed over MCP stdio answers from WHATS-CHANGED.md", async () => {
   }
 });
 
-test("about_betanyc over MCP stdio says who built the server, with module version 1.5.2", async () => {
+test("about_betanyc over MCP stdio says who built the server, with module version 1.6.0", async () => {
   const client = await connect({ index: false, token: "dummy-token-not-used" });
   try {
     const res = await client.callTool({ name: "about_betanyc", arguments: {} });
@@ -128,9 +128,9 @@ test("about_betanyc over MCP stdio says who built the server, with module versio
       name: "nyc-council-mcp",
       version: PKG.version,
       repository: REPO,
-      shared_module_version: "1.5.2",
+      shared_module_version: "1.6.0",
     });
-    assert.equal(SHARED_MODULE_VERSION, "1.5.2");
+    assert.equal(SHARED_MODULE_VERSION, "1.6.0");
     assert.equal(body.built_by, "BetaNYC, a project of the Fund for the City of New York");
     assert.deepEqual(body.bugs_and_requests, { issues: `${REPO}/issues`, new_issue: `${REPO}/issues/new` });
     assert.equal(body.whats_changed, `${REPO}/blob/HEAD/WHATS-CHANGED.md`);

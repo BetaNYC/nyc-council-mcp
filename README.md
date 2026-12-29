@@ -20,6 +20,10 @@ The local index holds every matter in the [jehiah/nyc_legislation](https://githu
 
 ---
 
+## What's new in 2.13.0
+
+- **Notes from BetaNYC.** Copies you run yourself can show short notes from BetaNYC: urgent ones, such as a data source that is down, and now and then news. You can turn them down or off. See [Notes from BetaNYC](#notes-from-betanyc). No other tool changed.
+
 ## What's new in 2.12.0
 
 - **Recent means recent.** `list_recent_legislation` put items the Council dated in the future, such as 2027 oversight topics, at the top. It now lists only what was introduced through today.
@@ -254,6 +258,32 @@ Add to `claude_desktop_config.json`:
   }
 }
 ```
+
+---
+
+## Notes from BetaNYC
+
+This tool can show short notes from BetaNYC.
+
+Urgent notes tell you when a data source is down, when maintenance is planned, or when there is a newer version. We recommend keeping these on. Without them, you may not know an answer is out of date.
+
+News notes are limited. They share BetaNYC events and calls to take part, like NYC Open Data Week.
+
+To turn off news, set BETANYC_NOTICES to "urgent". To turn off everything, set it to "off". The tool only downloads our list of notes. It never sends us your question.
+
+| `BETANYC_NOTICES` | What shows |
+|---|---|
+| `all` (normal) | Urgent notes on every answer. News and new-version notes once each time your AI app connects, on an early answer, and in `about_betanyc` |
+| `urgent` | The same, without news |
+| `off` | Nothing, and the list is never downloaded |
+
+In Claude Desktop, add it beside `command`:
+
+```json
+"env": { "BETANYC_NOTICES": "urgent" }
+```
+
+The list is public: [BetaNYC/mcp-notices](https://github.com/BetaNYC/mcp-notices). While in use, the server downloads [the file](https://betanyc.github.io/mcp-notices/notices.json) from GitHub at most once an hour, in the background. As with any download, GitHub sees your internet address. A note comes after the data, never inside it, and if the list cannot be read, the server keeps using the last copy it read, or shows nothing.
 
 ---
 

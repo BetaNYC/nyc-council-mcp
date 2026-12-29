@@ -19,7 +19,7 @@ import { CREATE_TABLES } from "../dist/db/schema.js";
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 
 async function session(env) {
-  const child = spawn(process.execPath, [join(ROOT, "dist/index.js")], { env, stdio: ["pipe", "pipe", "pipe"] });
+  const child = spawn(process.execPath, [join(ROOT, "dist/index.js")], { env: { ...env, BETANYC_NOTICES: "off" }, stdio: ["pipe", "pipe", "pipe"] });
   let out = "";
   let err = "";
   child.stdout.on("data", (d) => (out += d));
