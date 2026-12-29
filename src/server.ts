@@ -16,7 +16,7 @@ import { withSourceNote, checkUpcomingLiveReport } from "./tools/local-source.js
 import { failure } from "./tools/errors.js";
 import { withMemberTerms, withMemberSources } from "./tools/member-terms.js";
 import { withCurated } from "./curated.js";
-import { BETANYC_INSTRUCTIONS, createBetanycTools } from "./betanyc-tools.js";
+import { BETANYC_INSTRUCTIONS, createBetanycTools, connectNotices } from "./betanyc-tools.js";
 import { getEventStatuses, LEGISTAR_DOWN_TIMEOUT_MS } from "./legistar.js";
 import { LIVE_TOOL_DEFS, LIVE_SEARCH_TOOL_DEF, handleLiveTool, handleLiveSearch, type LiveOpts } from "./tools/live.js";
 import { answerFromIndex, hasLocalAnswer } from "./tools/legistar-down.js";
@@ -343,6 +343,8 @@ See README for full setup instructions.
     };
   });
 
-  const transport = new StdioServerTransport();
+  // Short notes from BetaNYC (mcp-server#158): read in the background, never part of the data. BETANYC_NOTICES
+  // turns them down or off; off makes no request. The words about it go to stderr: stdout is the protocol's.
+  const transport = connectNotices(new StdioServerTransport(), { serverName: SERVER_NAME, version: PACKAGE_VERSION, repoUrl: REPO_URL });
   await server.connect(transport);
 }

@@ -180,7 +180,7 @@ test("every local answer ends with its source, the index date and a link (over M
   const env = { ...process.env, LEGISTAR_DB_PATH: dbPath };
   delete env.LEGISTAR_TOKEN;
   const client = new Client({ name: "provenance-test", version: "0" });
-  await client.connect(new StdioClientTransport({ command: process.execPath, args: [join(ROOT, "dist/index.js")], env, stderr: "ignore" }));
+  await client.connect(new StdioClientTransport({ command: process.execPath, args: [join(ROOT, "dist/index.js")], env: { ...env, BETANYC_NOTICES: "off" }, stderr: "ignore" }));
   try {
     // Every local tool must answer in this fixture, so none goes unchecked. A tool that cannot
     // answer here goes in this list with its reason; today there are none.

@@ -207,7 +207,7 @@ test("about_data over MCP stdio: live, party and districts", async () => {
   const env = { ...process.env, LEGISTAR_DB_PATH: dbPath };
   delete env.LEGISTAR_TOKEN;
   const client = new Client({ name: "about-data-test", version: "0" });
-  await client.connect(new StdioClientTransport({ command: process.execPath, args: [join(ROOT, "dist/index.js")], env, stderr: "ignore" }));
+  await client.connect(new StdioClientTransport({ command: process.execPath, args: [join(ROOT, "dist/index.js")], env: { ...env, BETANYC_NOTICES: "off" }, stderr: "ignore" }));
   try {
     const listed = (await client.listTools()).tools.find((t) => t.name === "about_data");
     assert.ok(listed, "about_data is listed");
