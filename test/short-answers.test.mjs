@@ -14,7 +14,7 @@ const bytes = (v) => Buffer.byteLength(typeof v === "string" ? v : JSON.stringif
 
 /** The answers to these tools/call requests, in order. */
 async function ask(calls) {
-  const p = spawn(process.execPath, [fileURLToPath(new URL("../dist/index.js", import.meta.url))], { env: { ...process.env, BETANYC_NOTICES: "off" }, stdio: ["pipe", "pipe", "ignore"] });
+  const p = spawn(process.execPath, [fileURLToPath(new URL("../dist/index.js", import.meta.url))], { env: { LEGISTAR_TOKEN: "not-a-real-token", ...process.env, BETANYC_NOTICES: "off" }, stdio: ["pipe", "pipe", "ignore"] });
   const send = (m) => p.stdin.write(`${JSON.stringify({ jsonrpc: "2.0", ...m })}\n`);
   const got = new Map();
   try {
