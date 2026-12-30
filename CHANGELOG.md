@@ -10,7 +10,7 @@ Dates are npm publish dates (`npm view @betanyc/nyc-council-mcp time`).
 For a plain-language list of the changes a reader would notice, including every correction,
 see [WHATS-CHANGED.md](WHATS-CHANGED.md).
 
-## [2.13.0] - Unreleased
+## [2.13.0] - 2026-12-29
 
 Moves to BetaNYC's shared module 1.8.0.
 
