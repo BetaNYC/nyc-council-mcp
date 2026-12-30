@@ -38,7 +38,7 @@ function indexDb() {
 }
 
 const ask = (args, db = null, hasLive = false) => {
-  const res = betanycTools({ db, hasLive, version: VERSION }).call("about_data", args);
+  const res = betanycTools({ db, hasLive, version: VERSION }).call("about_data", { topic: "all", ...args });
   return { res, body: res.structuredContent };
 };
 const one = (body, topic) => body.sources.find((s) => s.topic === topic);
