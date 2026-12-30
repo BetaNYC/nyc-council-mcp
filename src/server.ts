@@ -345,6 +345,6 @@ See README for full setup instructions.
 
   // Short notes from BetaNYC (mcp-server#158): read in the background, never part of the data. BETANYC_NOTICES
   // turns them down or off; off makes no request. The words about it go to stderr: stdout is the protocol's.
-  const transport = connectNotices(new StdioServerTransport(), { serverName: SERVER_NAME, version: PACKAGE_VERSION, repoUrl: REPO_URL });
+  const transport = connectNotices(new StdioServerTransport(), { serverName: SERVER_NAME, version: PACKAGE_VERSION, npmPackage: "@betanyc/nyc-council-mcp", repoUrl: REPO_URL });
   await server.connect(transport);
 }
