@@ -6,7 +6,7 @@
 
 An [MCP (Model Context Protocol)](https://modelcontextprotocol.io/) server for NYC Council legislative data. Version 2 adds a **hybrid mode**: a local SQLite index for sub-second search and exploration, plus the live [NYC Legistar API](https://council.nyc.gov/legislation/api/) for authoritative real-time data.
 
-**Just want to look something up?** [council.beta.nyc](https://council.beta.nyc) shows the same Council records as web pages: search, a page for every bill with its history and votes, and upcoming meetings. It is BetaNYC's unofficial copy.
+**Just want to look something up?** [council.beta.nyc](https://council.beta.nyc) shows the same Council records as web pages: search, a page for every bill with its history and votes, and upcoming meetings. It is BetaNYC's unofficial copy. The code is in [`site/`](site/), and [here is how it works](#the-website-nyc-council-record-betanycs-copy-of-council-records).
 
 Built by [BetaNYC](https://beta.nyc) with [Claude](https://claude.ai).
 
