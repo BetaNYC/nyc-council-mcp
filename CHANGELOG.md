@@ -12,7 +12,7 @@ see [WHATS-CHANGED.md](WHATS-CHANGED.md).
 
 ## [2.13.0] - Unreleased
 
-Moves to BetaNYC's shared module 1.7.0.
+Moves to BetaNYC's shared module 1.8.0.
 
 ### Changed in the answers
 
