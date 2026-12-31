@@ -48,7 +48,7 @@ test("hybrid get_council_member: the source line names Legistar, the terms file 
     lines[1],
     "District and terms: City Council Members (1999 to Present), New York City Council, NYC Open Data uvw5-9znb; " +
       "a copy shipped with this server (fetched 2026-11-13T02:13:52Z), which BetaNYC joined to Legistar members by person ID " +
-      "(a district that is not a number is left blank, and term dates are cut to the day). " +
+      "(term dates are cut to the day; a district the City no longer gives is kept from its earlier file and marked, or left blank). " +
       "Link: https://data.cityofnewyork.us/d/uvw5-9znb"
   );
   assert.equal(lines[2], CURATED_SOURCE_LINE);

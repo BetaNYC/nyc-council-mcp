@@ -3,17 +3,20 @@
 //
 // Source: NYC Open Data uvw5-9znb, "City Council Members (1999 to Present)".
 // Rows are stored exactly as the City publishes them (sorted for stable diffs),
-// with the fetch time and the dataset's own last-updated time. The indexer
+// with the fetch time and the dataset's own last-updated time. Repeated rows stay repeated. A
+// district the City has dropped goes in a separate BetaNYC block (carry-districts.mjs). The indexer
 // reads this file; nothing fetches it at index or query time.
 //
 //   node scripts/refresh-member-terms.mjs [out-path]
 
 import { readFileSync, writeFileSync } from "node:fs";
+import { carryDistricts } from "./carry-districts.mjs";
 import { writeSums } from "./data-checksums.mjs";
 
 const DATASET = "uvw5-9znb";
 const BASE = "https://data.cityofnewyork.us";
-const out = process.argv[2] ?? new URL("../data/council-member-terms.json", import.meta.url);
+const SHIPPED = new URL("../data/council-member-terms.json", import.meta.url);
+const out = process.argv[2] ?? SHIPPED;
 
 const VERSION = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).version;
 // No web address: Legistar's edge refuses a User-Agent with a URL in it (2026-12-14).
@@ -53,6 +56,7 @@ const snapshot = {
   url: `${BASE}/d/${DATASET}`,
   fetched_at: new Date().toISOString().replace(/\.\d{3}Z$/, "Z"),
   rows_updated_at: meta.rowsUpdatedAt ? new Date(meta.rowsUpdatedAt * 1000).toISOString().replace(/\.\d{3}Z$/, "Z") : null,
+  betanyc_kept_districts: carryDistricts(JSON.parse(readFileSync(SHIPPED, "utf8")), rows),
   rows,
 };
 writeFileSync(out, JSON.stringify(snapshot, null, 1) + "\n");

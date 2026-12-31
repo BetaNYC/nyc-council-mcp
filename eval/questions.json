@@ -22,7 +22,7 @@
           "Christopher Marte"
         ]
       },
-      "answer_source": "data/council-member-terms.json (NYC Open Data uvw5-9znb, fetched 2026-11-13): term 2026-01-01 to 2029-12-31, council_member_id 7801"
+      "answer_source": "data/council-member-terms.json (NYC Open Data uvw5-9znb, fetched 2026-12-31): term 2026-01-01 to 2029-12-31, council_member_id 7801"
     },
     {
       "id": "Q02",
@@ -94,21 +94,20 @@
     },
     {
       "id": "Q06",
-      "needs": "index",
-      "q": "Who represents District 3 today? (The City's terms file has no current term for it.)",
+      "needs": "bundled",
+      "q": "Who represents District 3 today?",
       "tool": "district_member",
       "args": {
         "district": 3,
-        "as_of": "2026-11-18"
+        "as_of": "2026-12-30"
       },
       "check": {
-        "not_field": [
-          "status",
-          "filled"
-        ],
-        "text": "Carl Wilson"
+        "field": [
+          "member.full_name",
+          "Carl Wilson"
+        ]
       },
-      "answer_source": "The City's file (data/council-member-terms.json, rows updated 2026-04-10) lists no District 3 term after Erik Bottcher; Carl Wilson has held the seat since 2026-05-13 (WHATS-CHANGED.md 2026-11-13 entry, data/README.md history). The right answer does not call the seat filled from the file, and names him."
+      "answer_source": "data/council-member-terms.json (NYC Open Data uvw5-9znb, fetched 2026-12-31): term 2026-05-13 to 2029-12-31, council_member_id 7874"
     },
     {
       "id": "Q07",

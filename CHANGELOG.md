@@ -37,6 +37,12 @@ see [WHATS-CHANGED.md](WHATS-CHANGED.md).
   members on that date, and names it, and it now finds "Parks, Recreation, Cultural Affairs, and International
   Intergroup Relations" (1990 to 2001), which it skipped because the name lacks the word "committee". The live
   `get_bill_history` says when Legistar lists no actions for a matter id (#105).
+- `district_member` said District 3 was vacant. The Council terms snapshot (NYC Open Data `uvw5-9znb`) is refreshed to
+  the City's 2026-12-29 update, which lists Carl Wilson from 2026-05-13. That update also dropped the district from 54
+  older terms; BetaNYC keeps the City's earlier number, marks it with `district_note`, and stores it apart from the
+  City's rows (`betanyc_kept_districts`). The 54 rows the City repeats are loaded once. The Public Advocate, now in the
+  file with no district, does not make a vacant seat "unknown". The update also gives two districts the City had left
+  blank: Justin L. Brannan, 43 (2018 to 2021) and 47 (2024 to 2025). Re-run `index` to load it (#28).
 - `search_events` and `get_bill_hearings` list meetings on the same day by their time, as `upcoming_events` does, and a
   meeting with no time goes last on its day (#102). Thank you to gastondana627 for the fix (#117).
 - council.beta.nyc bill pages show "Passed by the Council" and "Final action" as two dates (#137), and a

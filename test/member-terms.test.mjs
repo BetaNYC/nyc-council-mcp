@@ -6,7 +6,8 @@
 // comparison. A returning member keeps the same id (Brewer, 5259: out
 // 2013-12-31, back 2022-01-01). 52 rows have no district. On 2026-11-12 the
 // snapshot shows 50 of 51 seats filled: District 3's last term (Bottcher) ended
-// 2026-02-03. Row shapes below are copied from that fetch.
+// 2026-02-03. Row shapes below are copied from that fetch. The 2026-12-31 fetch is
+// tested at the end of this file.
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -20,6 +21,7 @@ import { memberRoles, districtMember, TERMS_SOURCE } from "../dist/db/queries.js
 import { handleLocalTool, LOCAL_TOOL_DEFS } from "../dist/tools/local.js";
 import { CREATE_TABLES } from "../dist/db/schema.js";
 import { withMemberTerms } from "../dist/tools/member-terms.js";
+import { carryDistricts } from "../scripts/carry-districts.mjs";
 
 const row = (name, id, start, end, district, office) => ({
   name,
@@ -254,4 +256,52 @@ test("an index with no council terms is an error, not an empty seat", () => {
   const db = new Database(":memory:");
   db.exec(CREATE_TABLES);
   assert.throws(() => districtMember(db, 3, "2026-06-01"), /Re-run the indexer/);
+});
+
+// The City's 2026-12-29 update: Carl Wilson added, 54 rows repeated, the Public Advocate added with
+// district "NA", and nearly every 2022-2023 district changed to "NA".
+const SHIPPED = JSON.parse(readFileSync(new URL("../data/council-member-terms.json", import.meta.url)));
+
+test("shipped file: District 3 is Carl Wilson from 2026-05-13, and all 51 seats are filled", async () => {
+  const d = await built(SHIPPED);
+  const r = districtMember(d, 3, "2026-12-30");
+  assert.equal(r.status, "filled");
+  assert.equal(r.member.full_name, "Carl Wilson");
+  assert.equal(r.member.term_start, "2026-05-13");
+  assert.equal(r.overlapping_terms, undefined, "a row the City repeats is one term");
+  // Between Bottcher and Wilson nobody held it. The Public Advocate has no seat to be a candidate for.
+  assert.equal(districtMember(d, 3, "2026-03-01").status, "vacant");
+  for (let n = 1; n <= 51; n++) assert.equal(districtMember(d, n, "2026-12-30").status, "filled", `District ${n}`);
+  d.close();
+});
+
+test("shipped file: a district the City dropped is kept from its earlier file, and the answer says so", async () => {
+  const row4471 = SHIPPED.rows.find((r) => r.office_id === "4471");
+  assert.equal(row4471.district, "NA", "the City's row is stored as published");
+  const d = await built(SHIPPED);
+  const r = districtMember(d, 3, "2022-06-01");
+  assert.equal(r.member.full_name, "Erik D. Bottcher");
+  assert.match(r.member.district_note, /City's current file gives no district.*BetaNYC kept.*2026-04-10/);
+  assert.equal(districtMember(d, 3, "2026-12-30").member.district_note, undefined);
+  const brewer = memberRoles(d, "Gale Brewer", { as_of: "2022-06-01" })[0];
+  assert.equal(brewer.district, 6);
+  assert.deepEqual(brewer.terms.filter((t) => t.district_note).map((t) => t.office_id), [4481]);
+  d.close();
+});
+
+test("a Public Advocate the City lists only by name is known from Legistar's record", async () => {
+  const d = await built({ ...SNAPSHOT, rows: [...SNAPSHOT.rows, row("Jumaane Williams", 7780, "2026-01-01", "2029-12-31", "NA", 5851)] });
+  assert.equal(districtMember(d, 3, "2026-03-01").status, "vacant");
+  assert.equal(memberRoles(d, "Jumaane Williams", { as_of: "2026-03-01" })[0].terms.length, 1, "the term is still shown");
+  d.close();
+});
+
+test("a kept district survives the next refresh and goes when the City gives one again", () => {
+  const was = { rows_updated_at: "2026-04-10T18:00:29Z", rows: [row("A", 1, "2022-01-01", "2023-12-31", 6, 10)] };
+  const na = [row("A", 1, "2022-01-01", "2023-12-31", "NA", 10)];
+  const first = carryDistricts(was, [...na, ...na]);
+  assert.deepEqual(first.rows, [{ office_id: "10", council_member_id: "1", district: "6", rows_updated_at: "2026-04-10T18:00:29Z" }]);
+  const next = { rows_updated_at: "2026-12-29T16:54:12Z", betanyc_kept_districts: first, rows: na };
+  assert.deepEqual(carryDistricts(next, na), first);
+  assert.deepEqual(carryDistricts(next, was.rows).rows, []);
 });
