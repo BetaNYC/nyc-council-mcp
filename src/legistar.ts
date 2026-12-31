@@ -283,7 +283,7 @@ export type LegistarBody = {
 };
 
 export type LegistarHistory = {
-  /** Also the EventItemId of the agenda item, which getVotes takes (#103). In the index built 2026-12-30
+  /** Also the EventItemId of the agenda item, which getVotes takes (#103), when the action was at a meeting. In the index built 2026-12-30
    * from the archive's copy of these rows, 76,770 of the 76,820 with a meeting match an agenda item of that
    * meeting and matter by this id (the other 50 are meetings the archive lacks), and none disagree. */
   MatterHistoryId: number;
@@ -846,7 +846,7 @@ export async function getUpcomingHearingsReport(
 
 /** Minutes after midnight for a Legistar EventTime such as "1:30 PM"; null when it is not a time. */
 export function minutesOfDay(time: string | null | undefined): number | null {
-  const m = /^\s*(\d{1,2}):(\d{2})\s*([AP])\.?M\.?\s*$/i.exec(time ?? "");
+  const m = /^\s*(0?[1-9]|1[0-2]):([0-5]\d)\s*([AP])\.?M\.?\s*$/i.exec(time ?? "");
   if (!m) return null;
   const h = Number(m[1]) % 12 + (m[3].toUpperCase() === "P" ? 12 : 0);
   return h * 60 + Number(m[2]);

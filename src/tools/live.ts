@@ -51,7 +51,7 @@ function withMatterNotes(res: LiveResult): LiveResult {
   const body = res.content[0].text;
   const notes: string[] = [];
   if (/"MatterPassedDate":\s*"/.test(body)) notes.push(PASSED_DATE_WARNING);
-  if (/"MatterNotes":\s*"\s*\{\\\\rtf/.test(body)) notes.push(RTF_NOTE);
+  if (/"MatterNotes":\s*"(?:\s|\\[rnt])*\{\\\\rtf/i.test(body)) notes.push(RTF_NOTE);
   return { ...res, content: [...res.content, ...notes.map((text) => ({ type: "text", text }))] };
 }
 
@@ -73,7 +73,7 @@ const LIVE_TOOL_DEFS = annotateTools([
   {
     name: "get_bill_history",
     description:
-      "Get the full legislative history of a bill — hearings, referrals, votes, and status changes. Live API data, authoritative. To see how members voted on an action, give its MatterHistoryId to get_votes: it is also the agenda item id.",
+      "Get the full legislative history of a bill — hearings, referrals, votes, and status changes. Live API data, authoritative. To see how members voted on an action, give its MatterHistoryId to get_votes: for an action at a meeting (MatterHistoryEventId not null) it is also the agenda item id.",
     inputSchema: {
       type: "object",
       additionalProperties: false,

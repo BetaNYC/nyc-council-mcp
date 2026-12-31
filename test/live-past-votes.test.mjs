@@ -38,7 +38,7 @@ test("the descriptions name that id, and warn off the meeting id", () => {
 
 test("RTF in MatterNotes is sent unchanged, with a note; plain notes get none (#104)", async () => {
   const rtf = "{\\rtf1\\ansi By Council Member A}";
-  for (const [notes, noted] of [[rtf, true], ["Plain words", false], [null, false]]) {
+  for (const [notes, noted] of [[rtf, true], ["\r\n" + rtf, true], ["Plain words", false], [null, false]]) {
     globalThis.fetch = async () => json([{ MatterId: 1, MatterFile: "Int 0001-2026", MatterNotes: notes }]);
     const res = await handleLiveTool("get_bill", { file_number: "Int 0001-2026" }, "tok");
     assert.equal(JSON.parse(res.content[0].text).MatterNotes, notes);
