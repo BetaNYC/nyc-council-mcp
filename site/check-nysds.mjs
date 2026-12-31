@@ -20,6 +20,8 @@ export function pageProblems(rel, html) {
     .filter((ref) => WANT.includes(ref));
   if (refs.join() !== WANT.join()) out.push(`${rel}: must load ${WANT.join(", then ")}; it loads ${refs.join(", ") || "none of them"}`);
   if (/<nys-(unav|global)(header|footer)/.test(html)) out.push(`${rel}: uses a State header or footer`);
+  if (/<(html|body)[^>]*(data-theme=|nys-theme-)/.test(html)) out.push(`${rel}: uses a State agency theme`);
+  if (/<(link|script)[^>]*"(https?:)?\/\/[^"]*nysds/.test(html)) out.push(`${rel}: loads NYSDS from another site`);
   return out;
 }
 

@@ -22,7 +22,7 @@ test("the hosted NYSDS files match their recorded sha256, and every one is recor
   }
 });
 
-test("every page loads NYSDS, then BetaNYC's styles, then the NYSDS script, and no State header or footer", () => {
+test("every page loads NYSDS, then BetaNYC's styles, then the NYSDS script, and no State header, footer or theme", () => {
   const { pages, problems } = checkSite(out);
   assert.equal(pages, htmlFiles(out).length);
   assert.deepEqual(problems, []);
@@ -36,4 +36,6 @@ test("a page without NYSDS, in the wrong order, or with a State header is a prob
   assert.equal(pageProblems("about/index.html", good.replace(nysds, "")).length, 1);
   assert.equal(pageProblems("about/index.html", good.replace(nysds, "@").replace(site, nysds).replace("@", site)).length, 1);
   assert.equal(pageProblems("about/index.html", good.replace("<body>", "<body><nys-unavheader>")).length, 1);
+  assert.equal(pageProblems("about/index.html", good.replace("<body>", '<body data-theme="health">')).length, 1);
+  assert.equal(pageProblems("about/index.html", good.replace("</head>", '<script src="https://cdn.jsdelivr.net/npm/@nysds/components"></script></head>')).length, 1);
 });
