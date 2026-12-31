@@ -167,7 +167,7 @@ test("an unknown name is said to be not found, not answered with a bare empty li
 });
 
 test("committee_roster finds a committee list_committees lists, even with no \"committee\" in its name (#105)", async () => {
-  const d = new Database((await db()).serialize()); // a copy in memory, so rows can be added
+  const d = new Database((await db()).name); // opened again, so rows can be added
   const { person_id } = d.prepare("SELECT person_id FROM people LIMIT 1").get();
   const add = d.prepare("INSERT INTO office_records (person_id, body_name, body_kind, role, start, end) VALUES (?, ?, 'other', 'member', '1990-01-01', '2001-12-31')");
   add.run(person_id, "Parks and Intergroup Relations");
