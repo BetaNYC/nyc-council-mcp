@@ -61,7 +61,7 @@ test("agendas in an outage: 50 meetings all answering 503 send at most 5 request
 test("agendas: a non-429 failure is listed with its reason, and no request starts after it", async () => {
   // Meeting 3 fails with a 500; 1-5 were already in flight; 6-12 are never requested.
   const calls = stubHearings(12, async (id) => {
-    await new Promise((r) => setTimeout(r, id === 3 ? 1 : 10));
+    await new Promise((r) => setTimeout(r, id === 3 ? 1 : 100)); // 100: 10 was too close on a busy machine
     return id === 3 ? new Response("oops", { status: 500 }) : new Response(JSON.stringify([{ EventItemId: id }]), { status: 200 });
   });
   const { events, missingAgendas } = await getUpcomingHearingsReport("tok", 14, true);

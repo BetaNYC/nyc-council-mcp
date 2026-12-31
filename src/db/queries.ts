@@ -1258,10 +1258,14 @@ export function committeeRoster(db: Database.Database, committee: string, opts: 
   assertRolesIndexed(db);
   const want = normalizeName(committee);
   const bodies = (db
-    .prepare("SELECT DISTINCT body_name FROM office_records WHERE body_kind = 'committee' ORDER BY body_name")
+    // "other" bodies count when bills went to them, as in list_committees: one old committee has no "committee" in its name.
+    .prepare(
+      `SELECT DISTINCT body_name FROM office_records WHERE body_kind = 'committee'
+         OR (body_kind = 'other' AND body_name IN (SELECT TRIM(body_name) FROM bills)) ORDER BY body_name`
+    )
     .all() as { body_name: string }[])
     .map((b) => b.body_name)
-    .filter((name) => want && normalizeName(name).includes(want));
+    .filter((name) => want && isListedCommittee(name) && normalizeName(name).includes(want));
   const active = activeClause(opts);
   const stmt = db.prepare(
     `SELECT o.person_id, TRIM(p.full_name) AS full_name, o.role, o.title, o.start, o.end

@@ -513,13 +513,25 @@ export function handleLocalTool(
             .object({ member_name: z.string(), as_of: date.optional(), include_past: z.boolean().optional() })
             .strict()
             .parse(args);
-          return withCurated(json(memberRoles(db, member_name, { as_of, include_past })));
+          const people = memberRoles(db, member_name, { as_of, include_past });
+          if (people.length === 0) return withNote(json(people), `No one in the local index matches "${member_name}". Check the spelling, or give only the last name.`);
+          return withCurated(json(people));
         }
         const { committee, as_of, include_past } = z
           .object({ committee: z.string(), as_of: date.optional(), include_past: z.boolean().optional() })
           .strict()
           .parse(args);
-        return json(committeeRoster(db, committee, { as_of, include_past }));
+        const rosters = committeeRoster(db, committee, { as_of, include_past });
+        if (rosters.length > 0) return json(rosters);
+        // Nobody on it that day is not the same as no such committee (#105).
+        const known = include_past ? [] : committeeRoster(db, committee, { include_past: true }).map((r) => r.body_name);
+        return withNote(
+          json(rosters),
+          known.length === 0
+            ? `No committee with membership records in the local index has "${committee}" in its name. list_committees gives the names.`
+            : `The local index has no members on ${as_of ?? nyDateString()} for ${known.length} matching committee${known.length === 1 ? "" : "s"}: ` +
+                `${known.slice(0, 5).join("; ")}${known.length > 5 ? "; and more" : ""}. Use include_past, or another as_of date.`
+        );
       }
 
       case "district_member": {

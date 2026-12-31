@@ -291,7 +291,8 @@ async function runLiveTool(
       case "get_bill_history": {
         const { matter_id } = z.object({ matter_id: z.number() }).strict().parse(args);
         const results = await getBillHistory(token, matter_id);
-        return json(results);
+        if (results.length > 0) return json(results);
+        return { content: [...json(results).content, { type: "text", text: `Legistar lists no actions for matter ${matter_id}. That may mean it has no such matter: check the id with get_bill (MatterId).` }] };
       }
 
       case "get_bill_attachments": {
@@ -381,7 +382,9 @@ async function runLiveTool(
       case "get_committee": {
         const { name: committeeName } = z.object({ name: z.string() }).strict().parse(args);
         const results = await getCommittee(token, committeeName, 11, f);
-        return capped(results, 10, 10, 10, "use more of the committee's name");
+        const res = capped(results, 10, 10, 10, "use more of the committee's name");
+        if (results.length > 0) return res;
+        return { content: [...res.content, { type: "text", text: `No active committee in Legistar has "${committeeName}" in its name. Check the spelling, or use one word of the name.` }] };
       }
 
       case "get_votes": {

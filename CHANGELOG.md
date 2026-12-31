@@ -29,6 +29,11 @@ see [WHATS-CHANGED.md](WHATS-CHANGED.md).
   In `get_matter`, `search_legislation`, `search_bills` and `recent_bills` it is now the day of the latest
   `Approved by Council` or `Approved, by Council` action that was not later recalled, worked out by BetaNYC from the
   action history. It is null when there is none. No index rebuild is needed.
+- `get_member_roles`, `committee_roster` and the live `get_committee` gave a bare empty list for a name they do not
+  know. They now say the name was not found. `committee_roster` also says when the committee exists but had no
+  members on that date, and names it, and it now finds "Parks, Recreation, Cultural Affairs, and International
+  Intergroup Relations" (1990 to 2001), which it skipped because the name lacks the word "committee". The live
+  `get_bill_history` says when Legistar lists no actions for a matter id (#105).
 - `search_events` and `get_bill_hearings` list meetings on the same day by their time, as `upcoming_events` does, and a
   meeting with no time goes last on its day (#102). Thank you to gastondana627 for the fix (#117).
 - council.beta.nyc bill pages show "Passed by the Council" and "Final action" as two dates (#137), and a

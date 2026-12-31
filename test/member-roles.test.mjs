@@ -143,3 +143,37 @@ test("tools: get_member_roles and committee_roster", async () => {
   assert.ok(handleLocalTool("get_member_roles", { member_name: "x", as_of: "11/12/2026" }, d).isError);
   d.close();
 });
+
+test("an unknown name is said to be not found, not answered with a bare empty list (#105)", async () => {
+  const d = await db();
+  const ask = (tool, args) => handleLocalTool(tool, args, d);
+  const cases = [
+    ["get_member_roles", { member_name: "Zzyzx" }, /^No one in the local index matches "Zzyzx"/],
+    ["committee_roster", { committee: "Zzyzx" }, /^No committee with membership records in the local index has "Zzyzx" in its name/],
+    ["committee_roster", { committee: "Zzyzx", include_past: true }, /^No committee with membership records in the local index has "Zzyzx"/],
+    // It exists, but nobody sat on it that day.
+    ["committee_roster", { committee: "technology", as_of: "2020-01-01" },
+      /^The local index has no members on 2020-01-01 for 1 matching committee: Committee on Technology\. Use include_past/],
+  ];
+  for (const [tool, args, note] of cases) {
+    const res = ask(tool, args);
+    assert.ok(!res.isError);
+    assert.deepEqual(JSON.parse(res.content[0].text), [], "the JSON stays a list");
+    assert.match(res.content[1].text, note);
+  }
+  assert.equal(ask("get_member_roles", { member_name: "De La Rosa", as_of: ON }).content.length, 1, "a found name has no note");
+  assert.equal(ask("committee_roster", { committee: "Technology", as_of: ON }).content.length, 1);
+  d.close();
+});
+
+test("committee_roster finds a committee list_committees lists, even with no \"committee\" in its name (#105)", async () => {
+  const d = new Database((await db()).name); // opened again, so rows can be added
+  const { person_id } = d.prepare("SELECT person_id FROM people LIMIT 1").get();
+  const add = d.prepare("INSERT INTO office_records (person_id, body_name, body_kind, role, start, end) VALUES (?, ?, 'other', 'member', '1990-01-01', '2001-12-31')");
+  add.run(person_id, "Parks and Intergroup Relations");
+  add.run(person_id, "Press Conference"); // no bill ever went to it, so it is not a committee
+  d.prepare("INSERT INTO bills (matter_id, file_number, title, body_name, source_json) VALUES (990001, 'Int 0001-1998', 't', 'Parks and Intergroup Relations ', '{}')").run();
+  assert.equal(committeeRoster(d, "Intergroup", { include_past: true })[0].members.length, 1);
+  assert.deepEqual(committeeRoster(d, "Press", { include_past: true }), []);
+  d.close();
+});

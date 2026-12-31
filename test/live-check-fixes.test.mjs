@@ -83,6 +83,19 @@ test("get_votes with no votes says what that can mean, before the source line (l
   assert.equal(res.content.length, 3);
 });
 
+test("the live get_committee and get_bill_history say when they find nothing (#105)", async () => {
+  globalThis.fetch = async () => new Response("[]", { status: 200 });
+  const res = await handleLiveTool("get_committee", { name: "Zzyzx" }, "tok");
+  assert.ok(!res.isError);
+  assert.deepEqual(JSON.parse(res.content[0].text), []);
+  assert.match(res.content[1].text, /^No active committee in Legistar has "Zzyzx" in its name/);
+  assert.match(res.content.at(-1).text, /^Source: /);
+
+  const history = await handleLiveTool("get_bill_history", { matter_id: 999999999 }, "tok");
+  assert.deepEqual(JSON.parse(history.content[0].text), []);
+  assert.match(history.content[1].text, /^Legistar lists no actions for matter 999999999\. That may mean it has no such matter/);
+});
+
 test("get_votes with votes is unchanged: the JSON, then the source line", async () => {
   const votes = [{ VoteId: 1, VotePersonName: "A Member", VoteValueName: "Affirmative" }];
   globalThis.fetch = async () => new Response(JSON.stringify(votes), { status: 200 });
