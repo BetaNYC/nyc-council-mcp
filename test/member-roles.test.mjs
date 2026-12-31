@@ -143,3 +143,25 @@ test("tools: get_member_roles and committee_roster", async () => {
   assert.ok(handleLocalTool("get_member_roles", { member_name: "x", as_of: "11/12/2026" }, d).isError);
   d.close();
 });
+
+test("an unknown name is said to be not found, not answered with a bare empty list (#105)", async () => {
+  const d = await db();
+  const ask = (tool, args) => handleLocalTool(tool, args, d);
+  const cases = [
+    ["get_member_roles", { member_name: "Zzyzx" }, /^No one in the local index matches "Zzyzx"/],
+    ["committee_roster", { committee: "Zzyzx" }, /^No committee in the local index has "Zzyzx" in its name/],
+    ["committee_roster", { committee: "Zzyzx", include_past: true }, /^No committee in the local index has "Zzyzx"/],
+    // It exists, but nobody sat on it that day.
+    ["committee_roster", { committee: "technology", as_of: "2020-01-01" },
+      /^The local index has no members on 2020-01-01 for 1 matching committee: Committee on Technology\. Use include_past/],
+  ];
+  for (const [tool, args, note] of cases) {
+    const res = ask(tool, args);
+    assert.ok(!res.isError);
+    assert.deepEqual(JSON.parse(res.content[0].text), [], "the JSON stays a list");
+    assert.match(res.content[1].text, note);
+  }
+  assert.equal(ask("get_member_roles", { member_name: "De La Rosa", as_of: ON }).content.length, 1, "a found name has no note");
+  assert.equal(ask("committee_roster", { committee: "Technology", as_of: ON }).content.length, 1);
+  d.close();
+});

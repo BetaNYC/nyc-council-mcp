@@ -29,6 +29,9 @@ see [WHATS-CHANGED.md](WHATS-CHANGED.md).
   In `get_matter`, `search_legislation`, `search_bills` and `recent_bills` it is now the day of the latest
   `Approved by Council` or `Approved, by Council` action that was not later recalled, worked out by BetaNYC from the
   action history. It is null when there is none. No index rebuild is needed.
+- `get_member_roles`, `committee_roster` and the live `get_committee` gave a bare empty list for a name they do not
+  know. They now say the name was not found. `committee_roster` also says when the committee exists but had no
+  members on that date, and names it. The live `get_bill_history` says when Legistar lists no actions for a matter id (#105).
 - council.beta.nyc bill pages show "Passed by the Council" and "Final action" as two dates (#137), and a
   "Disapproved" item no longer has the green badge (#138).
 
