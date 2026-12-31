@@ -6,8 +6,8 @@
    else in this file names a color. */
 
 :root {
-  --accent: #2359a8; --accent-hover: #1a4380; --accent-soft: #B8D6FF; --tint: #EEF4FF; --page: #F9FAFF; --card: #fff;
-  --ink: #414141; --muted: #4d4d4d; --border: #949494; --hdr-bg: #fff; --hdr-ink: #2359a8; --hdr-rule: #2359a8;
+  --accent: #2359a8; --accent-hover: #1a4380; --accent-soft: #B8D6FF; --tint: #EEF4FF; --page: #fff; --card: #fff;
+  --ink: #414141; --muted: #4d4d4d; --border: #949494; --hdr-bg: #2359a8; --hdr-ink: #fff; --hdr-rule: rgba(255,255,255,.55);
   --on-accent: #fff;
   --display: Poppins, 'Helvetica Neue', Arial, sans-serif; --headf: Roboto, 'Helvetica Neue', Arial, sans-serif;
   --bodyf: Poppins, 'Helvetica Neue', Arial, sans-serif; --fs: 17px; --lh: 1.65;
@@ -36,27 +36,30 @@ main:focus { outline: none; }
 /* NYSDS hides its tags until nysds.js runs. Keep the content inside tables and accordions readable without it. */
 nys-table:not(:defined), nys-accordion:not(:defined), nys-alert:not(:defined) { visibility: visible; display: block; }
 
-/* the header: BetaNYC's, never the State's Universal Navigation or global header */
-header.site { background: var(--hdr-bg); border-bottom: 4px solid var(--hdr-rule); padding: 10px 16px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
-header.site .brand { display: flex; align-items: center; line-height: 0; }
-header.site .logo { height: 30px; width: auto; display: block; }
-header.site .sep { width: 1px; height: 24px; background: var(--border); }
-header.site .crumb { font: 600 15px var(--headf); color: var(--hdr-ink); text-transform: uppercase; letter-spacing: .03em; text-decoration: none; }
+/* the header: BetaNYC's blue bar, as on mcp.beta.nyc, SLAM and BoardStat; never the State's Universal Navigation or global header */
+header.site { background: var(--hdr-bg); color: var(--hdr-ink); padding: 6px 18px; min-height: 56px; display: flex; gap: 0 14px; align-items: center; flex-wrap: wrap; }
+header.site :focus-visible { outline-color: var(--hdr-ink); }
+header.site .brand { display: flex; align-items: center; min-height: 44px; line-height: 0; }
+header.site .logo { height: 26px; width: auto; display: block; }
+header.site .sep { width: 1px; height: 28px; background: var(--hdr-rule); }
+header.site .crumb { display: inline-flex; align-items: center; min-height: 44px; font: 700 22px/1.25 var(--headf); color: var(--hdr-ink); text-decoration: none; }
 header.site .crumb:hover { text-decoration: underline; }
 .sitenav { margin-left: auto; font-size: 16px; }
 .sitenav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px 18px; flex-wrap: wrap; }
-.sitenav a { color: var(--accent); font-weight: 600; }
-.sitenav a[aria-current=page] { color: var(--ink); font-weight: 700; text-decoration: none; }
-@media (max-width: 600px) { header.site .logo { height: 22px; } .sitenav { margin-left: 0; width: 100%; } }
+.sitenav a { display: inline-flex; align-items: center; min-height: 32px; color: var(--hdr-ink); font-weight: 600; text-decoration: none; }
+.sitenav a:hover, .sitenav a[aria-current=page] { color: var(--hdr-ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+@media (max-width: 600px) { header.site { padding: 6px 16px; column-gap: 10px; } header.site .crumb { font-size: 18px; } .sitenav { margin-left: 0; width: 100%; } }
+/* Windows high contrast takes the bar's color away; the white wordmark keeps its own. */
+@media (forced-colors: active) { header.site .logo { forced-color-adjust: none; background: var(--accent); padding: 3px 6px; box-sizing: content-box; } }
 
 .stale { max-width: 1230px; margin: 16px auto 0; padding: 0 16px; }
 
 .wrap { max-width: 750px; margin: 0 auto; padding: 24px 16px 54px; }
 .wrap.wide { max-width: 1230px; }
-h1 { font: 700 clamp(28px, 5vw, 40px)/1.25 var(--display); color: var(--ink); margin: 8px 0 16px; overflow-wrap: anywhere; }
-h1 .fileno { display: block; color: var(--accent); font-size: .7em; }
-h2 { font: 700 26px/1.35 var(--headf); color: var(--ink); margin: 36px 0 11px; }
-h3 { font: 700 20px/1.4 var(--headf); }
+h1 { font: 700 clamp(28px, 5vw, 40px)/1.25 var(--display); color: var(--accent); margin: 8px 0 16px; overflow-wrap: anywhere; }
+h1 .fileno { display: block; color: var(--ink); font-size: .7em; }
+h2 { font: 700 26px/1.35 var(--headf); color: var(--accent); margin: 36px 0 11px; }
+h3 { font: 700 22px/1.4 var(--headf); color: var(--accent); }
 p, li, dd { overflow-wrap: anywhere; }
 .lede { font-size: 19px; }
 .kicker { margin: 0; display: flex; gap: 11px; align-items: center; flex-wrap: wrap; font-weight: 600; color: var(--muted); }
@@ -89,8 +92,8 @@ ul.soon { padding-left: 1.2em; }
 .results mark { background: var(--accent-soft); color: inherit; }
 .search-status:empty { display: none; }
 
-footer.site { border-top: 4px solid var(--hdr-rule); background: var(--card); padding: 24px 16px 36px; }
-.source { max-width: 750px; margin: 0 auto; padding: 16px; background: var(--tint); border: 1px solid var(--border); font-size: 15px; }
+footer.site { border-top: 1px solid var(--accent-soft); background: var(--tint); padding: 24px 16px 36px; }
+.source { max-width: 750px; margin: 0 auto; padding: 16px; background: var(--card); border: 1px solid var(--border); font-size: 15px; }
 .source-h { font-size: 18px; margin: 0 0 8px; }
 .source p { margin: 0 0 8px; }
 .source .source-tz { font-size: 14px; color: var(--muted); }

@@ -20,12 +20,12 @@
 // Use: load this file, and it counts the page once. For a single-page app, set
 // window.betanycCountManual = true before loading it and call window.betanycCount() on each
 // route change, optionally with { path, title }. Counts only on live hosts (beta.nyc and
-// its subdomains, betanyc.github.io), never on localhost, in a frame, or while prerendering.
+// its subdomains, betanyc.github.io, crashmapper.nyc), never on localhost, in a frame, or while prerendering.
 (function (root) {
   'use strict';
 
   var ENDPOINT = 'https://betanyc.goatcounter.com/count';
-  var LIVE = /(^|\.)beta\.nyc$|^betanyc\.github\.io$/;
+  var LIVE = /(^|\.)beta\.nyc$|^betanyc\.github\.io$|^crashmapper\.nyc$/;
 
   /** host + path of a URL, with the ?query and #hash dropped. */
   function cleanPath(href) {

@@ -204,7 +204,7 @@ ${scripts}<script src="${r}assets/betanyc-count.js" defer></script>
 <body>
 <nys-skipnav href="#main"></nys-skipnav>
 <header class="site">
-<a class="brand" href="https://beta.nyc"><img class="logo" src="${r}assets/betanyc-wordmark-blue.svg" alt="BetaNYC" width="89" height="30"></a><span class="sep" aria-hidden="true"></span><a class="crumb" href="${r || "./"}">${esc(SITE_NAME)}</a>
+<a class="brand" href="https://beta.nyc"><img class="logo" src="${r}assets/betanyc-wordmark-white.svg" alt="BetaNYC" width="77" height="26"></a><span class="sep" aria-hidden="true"></span><a class="crumb" href="${r || "./"}">${esc(SITE_NAME)}</a>
 <nav class="sitenav" aria-label="Site"><ul>${nav}</ul></nav>
 </header>
 ${staleNotice(opts.facts)}
