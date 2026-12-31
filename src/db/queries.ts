@@ -212,8 +212,8 @@ const dateOrNull = (col: string) => `NULLIF(${col}, '0001-01-01')`;
 
 /**
  * SQL for the day the Council approved a matter (#137): its latest Council approval in the action
- * history that the Council did not later recall (later as get_bill_history orders it), or null. Legistar's PassedDate is not that day:
- * for most Introductions it is the day the bill was filed or became law. `matterId` must name its
+ * history that the Council did not later recall, or null. "Later" is the order get_bill_history and
+ * the site list actions in: action_date, then rowid. Legistar's PassedDate is not that day: for most Introductions it is the day the bill was filed or became law. `matterId` must name its
  * table ("bills.matter_id"): a bare column would mean the history row's own. The site uses it too.
  */
 export const passedDate = (matterId: string) => `(
@@ -221,7 +221,7 @@ export const passedDate = (matterId: string) => `(
   WHERE ok.matter_id = ${matterId} AND ok.action_name IN ('Approved by Council', 'Approved, by Council')
     AND NOT EXISTS (SELECT 1 FROM matter_history undone WHERE undone.matter_id = ok.matter_id
       AND undone.action_name = 'Recalled by Council'
-      AND (undone.action_date, undone.event_item_id) > (ok.action_date, ok.event_item_id)))`;
+      AND (undone.action_date, undone.rowid) > (ok.action_date, ok.rowid)))`;
 
 export function searchBills(
   db: Database.Database,

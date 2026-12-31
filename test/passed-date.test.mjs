@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import Database from "better-sqlite3";
 
 import { CREATE_TABLES } from "../dist/db/schema.js";
-import { getMatter, recentBills, searchBills } from "../dist/db/queries.js";
+import { getBillHistoryLocal, getMatter, recentBills, searchBills } from "../dist/db/queries.js";
 import { handleLiveSearch, handleLiveTool, PASSED_DATE_WARNING } from "../dist/tools/live.js";
 import { LOCAL_TOOL_DEFS } from "../dist/tools/local.js";
 import { nyDateString } from "../dist/dates.js";
@@ -45,10 +45,10 @@ function corpus() {
   db.exec(CREATE_TABLES);
   const bill = db.prepare("INSERT INTO bills (matter_id, file_number, title, status_name, intro_date, passed_date, enact_date, source_json) VALUES (?, ?, 'zebra', ?, ?, ?, ?, '{}')");
   const act = db.prepare("INSERT INTO matter_history (matter_id, event_item_id, action_name, action_date) VALUES (?, ?, ?, ?)");
-  let item = 0;
+  let item = 1000; // IDs run backwards: the order of the rows decides a tie, not the ID
   for (const [id, file, status, passed, enacted, actions] of MATTERS) {
     bill.run(id, file, status, nyDateString(), passed, enacted);
-    for (const [name, date] of actions) act.run(id, ++item, name, date);
+    for (const [name, date] of actions) act.run(id, --item, name, date);
   }
   return db;
 }
@@ -56,10 +56,11 @@ function corpus() {
 test("passed_date is the latest Council approval not recalled; final_action_date is Legistar's own", () => {
   const db = corpus();
   const lists = [searchBills(db, "zebra"), recentBills(db, { days: 5 })];
-  for (const [id, file, , legistar, enacted, , passed] of MATTERS) {
+  for (const [id, file, , legistar, enacted, actions, passed] of MATTERS) {
     const final = legistar === "0001-01-01" ? null : legistar;
     const m = getMatter(db, { file_number: file });
     assert.equal(m.enact_date, enacted, file);
+    assert.deepEqual(getBillHistoryLocal(db, file).history.map((h) => h.action_name), actions.map(([name]) => name), file);
     for (const row of [m, ...lists.map((l) => l.find((r) => r.matter_id === id))]) {
       assert.equal(row.passed_date, passed, file);
       assert.equal(row.final_action_date, final, file);

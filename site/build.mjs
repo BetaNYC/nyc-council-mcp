@@ -91,7 +91,7 @@ export function build({ db: dbPath, out, now = new Date(), log = console.log, le
 
     // ---- bulk lookups
     const history = new Map();
-    for (const h of db.prepare("SELECT matter_id, event_item_id, action_name, action_date, body_name, event_id, passed_flag FROM matter_history ORDER BY matter_id, action_date, event_item_id").iterate()) {
+    for (const h of db.prepare("SELECT matter_id, event_item_id, action_name, action_date, body_name, event_id, passed_flag FROM matter_history ORDER BY matter_id, action_date, rowid").iterate()) {
       if (!history.has(h.matter_id)) history.set(h.matter_id, []);
       history.get(h.matter_id).push(h);
     }
