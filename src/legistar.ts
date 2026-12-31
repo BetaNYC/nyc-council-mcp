@@ -843,7 +843,7 @@ export async function getUpcomingHearingsReport(
 
 /** Minutes after midnight for a Legistar EventTime such as "1:30 PM"; null when it is not a time. */
 export function minutesOfDay(time: string | null | undefined): number | null {
-  const m = /^\s*(\d{1,2}):(\d{2})\s*([AP])\.?M\.?\s*$/i.exec(time ?? "");
+  const m = /^\s*(0?[1-9]|1[0-2]):([0-5]\d)\s*([AP])\.?M\.?\s*$/i.exec(time ?? "");
   if (!m) return null;
   const h = Number(m[1]) % 12 + (m[3].toUpperCase() === "P" ? 12 : 0);
   return h * 60 + Number(m[2]);
