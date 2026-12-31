@@ -741,7 +741,7 @@ export async function sharedEventStatuses(token: string, from: string, to: strin
     entry.check.then(() => { entry.until = Date.now() + STATUS_SHARE_MS; }, () => { entry.until = Date.now() + STATUS_RETRY_MS; });
   }
   const { events, at } = await sharedStatuses.check;
-  return { events: events.filter((e) => e.EventDate.slice(0, 10) <= to), at };
+  return { events: events.filter((e) => e.EventDate?.slice(0, 10) <= to), at };
 }
 
 /** The most meetings get_upcoming_hearings asks Legistar for ($top). */

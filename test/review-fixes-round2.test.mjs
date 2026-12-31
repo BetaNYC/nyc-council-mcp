@@ -209,7 +209,7 @@ test("hybrid upcoming_events: the source line names the index and the live API, 
   assert.match(lines[0], /^BetaNYC modified this data: /);
   assert.match(
     lines[1],
-    /^agenda_status is the live Legistar value, not the index's \(the index's value is kept in agenda_status_index where they differ\)\. Source: NYC Council Legistar Web API \(Granicus\)\. Fetched from the source for this answer at \d{4}-\d{2}-\d{2} \d{2}:\d{2} E[SD]T \(New York time\)\. Link: https:\/\/legistar\.council\.nyc\.gov\/Calendar\.aspx$/
+    /^agenda_status is the live Legistar value where status_checked_live is true \(the index's value is kept in agenda_status_index where they differ\)\. Any other meeting was not checked and keeps the index's value\. Source: NYC Council Legistar Web API \(Granicus\)\. Fetched from the source for this answer at \d{4}-\d{2}-\d{2} \d{2}:\d{2} E[SD]T \(New York time\)\. Link: https:\/\/legistar\.council\.nyc\.gov\/Calendar\.aspx$/
   );
 });
 
