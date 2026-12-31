@@ -51,8 +51,8 @@ async function open(url, viewport = { width: 1280, height: 900 }) {
 }
 
 for (const url of SAMPLE) {
-  test(`axe finds nothing on ${url}`, async () => {
-    const { ctx, page } = await open(url);
+  for (const width of [1280, 360]) test(`axe finds nothing on ${url} at ${width}px`, async () => {
+    const { ctx, page } = await open(url, { width, height: 900 });
     try {
       const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
       const msg = r.violations.map((v) => `${v.id}: ${v.help} (${v.nodes.map((n) => n.target.join(" ")).slice(0, 3).join("; ")})`).join("\n");
@@ -73,8 +73,8 @@ for (const url of SAMPLE) {
   });
 }
 
-test("a bill page with its roll calls open passes axe", async () => {
-  const { ctx, page } = await open("/bills/int-0001-2024/");
+for (const width of [1280, 360]) test(`a bill page with its roll calls open passes axe at ${width}px`, async () => {
+  const { ctx, page } = await open("/bills/int-0001-2024/", { width, height: 900 });
   try {
     await page.evaluate(() => document.querySelectorAll("nys-accordionitem").forEach((i) => i.setAttribute("expanded", "")));
     await page.waitForTimeout(300);
