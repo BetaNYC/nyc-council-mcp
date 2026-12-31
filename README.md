@@ -160,6 +160,8 @@ Add both environment variables to your MCP config. See [Configuration](#configur
 
 If you only want the live Legistar API tools and don't need local search, just set `LEGISTAR_TOKEN` and skip the archive clone.
 
+To see how members voted in the past: `get_bill` gives the `MatterId`, `get_bill_history` lists the actions, and `get_votes` takes an action's `MatterHistoryId`.
+
 ---
 
 ### Local-only mode (no API key)
@@ -336,12 +338,12 @@ These require `LEGISTAR_TOKEN`.
 | Tool | Description |
 |---|---|
 | `get_bill` | Current status and record for a bill. A bare `NNNN-YYYY` number is ambiguous (it can be both an `Int` and a `Res`); an ambiguous match is rejected with an error naming every candidate, so re-call with the exact type-prefixed number |
-| `get_bill_history` | *Local by default* (served from the index, no token; takes a file number). In **live-only** mode this live variant answers instead — authoritative action trail by numeric matter id |
+| `get_bill_history` | *Local by default* (served from the index, no token; takes a file number). In **live-only** mode this live variant answers instead — authoritative action trail by numeric matter id. Each action's `MatterHistoryId` is the id `get_votes` takes |
 | `get_bill_attachments` | Files attached to a matter (committee reports, resolution text, charts, transcripts), each with a direct download link. Takes the numeric matter id |
 | `get_upcoming_hearings` | Real-time upcoming committee hearings and Stated meetings, in date and time order, each with its agenda items (bills/matters) in `EventItems`. Short shape by default (`detail: "summary"`: no null fields, titles cut at 300 characters, `legistar_url` per item); `detail: "full"` returns every Legistar field. Agendas are fetched one request per meeting, at most 5 at a time, within 20 seconds in all. An agenda request is never retried; after the first one fails (429, 5xx or any other error), no more are sent, and when the 20 seconds run out the rest are "out of time". The answer keeps the agendas already fetched, gives `EventItems: null` (unknown, not empty) for the others, and says which meetings' agendas are missing and why |
 | `get_council_member` | Current contact info and active status for a council member, plus a `curated` block (Wikidata/Wikipedia, party as every ballot line won on, office social accounts; BetaNYC's, not official) and, with a local index, district and terms. The name matches word by word, ignoring case, accents and middle initials ("Amanda Farias" finds "Amanda C. Farías"); `get_voting_record` and `co_sponsors` match names the same way. `PersonWWW2` (the Legistar profile page) is checked: a known-bad upstream link is corrected from a small dated override list (`PERSON_WWW2_OVERRIDES` in `src/legistar.ts`, with the original kept in `PersonWWW2_upstream`), and a link shared by two people in one result gets a `PersonWWW2_warning`. Returns up to 10 members; when more match, it says "Showing 10 of M" |
 | `get_committee` | Current membership count and details for a committee |
-| `get_votes` | Per-item vote breakdown by event item ID. An empty answer says that the item may not have been voted on yet or was not a roll call |
+| `get_votes` | How each member voted on one agenda item, by its id: `MatterHistoryId` in the live `get_bill_history`, or `event_item_id` in the local one. An empty answer says that the item may not have been voted on yet or was not a roll call |
 | `list_recent_legislation` | Most recently introduced legislation, through today (catches bills since last index). Legistar dates some items in the future, such as oversight topics carrying their hearing date; those are left out |
 | `search_legislation_live` | Live Legistar search (slower than local, always current). Multi-word queries match all words in any order; quote a `"phrase"` for adjacency. No relevance ranking upstream — results are ordered by intro date (`order='date_asc'` for oldest-first). |
 
@@ -601,6 +603,7 @@ Why this shape, so nobody re-attempts the obvious-looking fix:
 - **Districts come from a snapshot.** `district_member` and the `district` field read the City's `uvw5-9znb` file as shipped, with its fetch date in every answer. The City updates that file late: on 2026-11-12 it had no term for Carl Wilson, a Council Member since 2026-05-13, so District 3 showed vacant. A vacant answer names such people under `unlisted_council_members`; check council.nyc.gov before saying a seat is empty. District lines are redrawn, so a past member's district number may not match today's map.
 - **`search_bills` is an alias of `search_legislation`.** Both return every matter type, not only bills.
 - **`passed_date` is worked out by BetaNYC.** It is the day of the latest Council approval in the matter's history that was not recalled, or `null`. A few adopted or enacted matters have no Council vote in the archive, so `null` does not prove that a bill failed: check `status_name`. `final_action_date` is Legistar's `PassedDate`, often the day a bill was filed or became law. The live tools send that same date as `MatterPassedDate`, with a note.
+- **`MatterNotes` can hold RTF.** Legistar stores some notes with rich-text codes. The live tools send them unchanged, with a note that says so.
 - **Every answer ends with a source line**: local answers say when the index was built and from which archive commit, live answers when they were fetched, and both give a link to check. An empty local answer means "not in this index", not "does not exist".
 - **Lists stop at a limit and say so.** Each list tool has a default and a maximum, given in its `limit` description. This holds for every list, live (`list_recent_legislation`, `search_legislation_live`) and local (`get_event_bills` included): a whole-number `limit` above the maximum is lowered to it and the answer says so; a `limit` under 1 or not a whole number is refused with a plain message. When there are more results than the limit, a text item after the JSON says "Showing the first N results; more are available" and how to get the rest (`get_council_member`, which has every match in hand, says "Showing 10 of M"). The source line is always the last text item.
 

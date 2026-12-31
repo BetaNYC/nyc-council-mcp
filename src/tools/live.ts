@@ -43,9 +43,16 @@ export const PASSED_DATE_WARNING =
   "MatterPassedDate is Legistar's date of final action, often the day a bill was filed or became law. It does not show that the Council passed it, " +
   'or when. Check get_bill_history for "Approved by Council" or "Approved, by Council", and that it was not later recalled.';
 
-function withPassedDateWarning(res: LiveResult): LiveResult {
-  if (!/"MatterPassedDate":\s*"/.test(res.content[0].text)) return res;
-  return { ...res, content: [...res.content, { type: "text", text: PASSED_DATE_WARNING }] };
+/** Legistar stores some MatterNotes as RTF. They are passed on as they are, and named (#104). */
+export const RTF_NOTE = "MatterNotes here holds RTF (rich-text codes), exactly as Legistar stores it. If you quote it without the codes, say so.";
+
+/** A matter answer, with a note for each Legistar field in it that is easy to misread. */
+function withMatterNotes(res: LiveResult): LiveResult {
+  const body = res.content[0].text;
+  const notes: string[] = [];
+  if (/"MatterPassedDate":\s*"/.test(body)) notes.push(PASSED_DATE_WARNING);
+  if (/"MatterNotes":\s*"\s*\{\\\\rtf/.test(body)) notes.push(RTF_NOTE);
+  return { ...res, content: [...res.content, ...notes.map((text) => ({ type: "text", text }))] };
 }
 
 // Every live tool only reads, from the live Legistar API (openWorldHint true, #82).
@@ -66,14 +73,14 @@ const LIVE_TOOL_DEFS = annotateTools([
   {
     name: "get_bill_history",
     description:
-      "Get the full legislative history of a bill — hearings, referrals, votes, and status changes. Live API data, authoritative.",
+      "Get the full legislative history of a bill — hearings, referrals, votes, and status changes. Live API data, authoritative. To see how members voted on an action, give its MatterHistoryId to get_votes: it is also the agenda item id.",
     inputSchema: {
       type: "object",
       additionalProperties: false,
       properties: {
         matter_id: {
           type: "number",
-          description: "Legistar matter ID (returned by search_bills or get_bill)",
+          description: "Legistar matter ID (MatterId from get_bill or search_legislation_live)",
         },
       },
       required: ["matter_id"],
@@ -152,7 +159,7 @@ const LIVE_TOOL_DEFS = annotateTools([
   {
     name: "get_votes",
     description:
-      "Get the vote record for a specific agenda item by its EventItemId. Shows how each member voted. Live API data — use for freshness. For a bill's roll call from the local corpus, prefer vote_breakdown (grouped roll calls with a positions-only tally) or the local get_bill_history, which returns each action's event_item_id directly. EventItemIds also come from an event's agenda items (GET /events/{EventId}/eventitems) — e.g. the EventItemId field inside each event returned by get_upcoming_hearings. Note: the live get_bill_history's MatterHistoryEventId is an EVENT id, not an event ITEM id, whereas each local history action's event_item_id IS the id this tool takes.",
+      "How each member voted on one agenda item, by its EventItemId. Live API data — use for freshness. Where the id comes from: MatterHistoryId in the live get_bill_history (the same number), event_item_id in the local get_bill_history, or EventItemId in get_upcoming_hearings. Never a meeting id (EventId, MatterHistoryEventId). For a bill's roll call from the local corpus, prefer vote_breakdown (grouped roll calls with a positions-only tally).",
     inputSchema: {
       type: "object",
       additionalProperties: false,
@@ -160,7 +167,7 @@ const LIVE_TOOL_DEFS = annotateTools([
         event_item_id: {
           type: "number",
           description:
-            "EventItemId of the agenda item (from /events/{EventId}/eventitems, e.g. the EventItems array in get_upcoming_hearings results)",
+            "Agenda item id, e.g. an action's MatterHistoryId",
         },
       },
       required: ["event_item_id"],
@@ -285,7 +292,7 @@ async function runLiveTool(
             }],
           };
         }
-        return withPassedDateWarning(json(withLegistarUrl(results[0])));
+        return withMatterNotes(json(withLegistarUrl(results[0])));
       }
 
       case "get_bill_history": {
@@ -413,7 +420,7 @@ async function runLiveTool(
         // The request already asks for nothing after today; this keeps a future date out if one comes back anyway.
         const today = nyDateString();
         const introduced = results.filter((m) => !m.MatterIntroDate || String(m.MatterIntroDate).slice(0, 10) <= today);
-        return withPassedDateWarning(
+        return withMatterNotes(
           capped(introduced.map(withLegistarUrl), limit, 25, LIVE_LIST_MAX, "use search_legislation_live or recent_bills")
         );
       }
@@ -476,7 +483,7 @@ async function runLiveSearch(args: Record<string, unknown>, token: string, opts:
       })
       .strict().parse(args);
     const results = await searchLegislation(token, query, Math.min(limit ?? 20, LIVE_LIST_MAX) + 1, order ?? "date_desc", opts.fetch);
-    return withPassedDateWarning(
+    return withMatterNotes(
       capped(results.map(withLegistarUrl), limit, 20, LIVE_LIST_MAX, "add words to the query, or set order='date_asc' for the oldest")
     );
   } catch (err) {
