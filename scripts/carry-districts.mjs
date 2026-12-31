@@ -17,10 +17,11 @@ export function carryDistricts(prev, rows) {
     const { office_id, council_member_id, district } = r;
     known.set(office_id, { office_id, council_member_id, district, rows_updated_at: prev.rows_updated_at });
   }
+  const given = new Set(rows.filter((r) => isDistrict(r.district)).map((r) => r.office_id));
   const kept = new Map();
   for (const r of rows) {
     const k = known.get(r.office_id);
-    if (k && k.council_member_id === r.council_member_id && !isDistrict(r.district)) kept.set(r.office_id, k);
+    if (k && k.council_member_id === r.council_member_id && !given.has(r.office_id)) kept.set(r.office_id, k);
   }
   return { note: NOTE, rows: [...kept.values()] };
 }

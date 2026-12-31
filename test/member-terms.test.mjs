@@ -268,9 +268,17 @@ test("shipped file: District 3 is Carl Wilson from 2026-05-13, and all 51 seats 
   assert.equal(r.status, "filled");
   assert.equal(r.member.full_name, "Carl Wilson");
   assert.equal(r.member.term_start, "2026-05-13");
+  assert.equal(districtMember(d, 3, "2026-05-13").status, "filled");
+  assert.equal(districtMember(d, 3, "2026-05-12").status, "vacant");
   assert.equal(r.overlapping_terms, undefined, "a row the City repeats is one term");
   // Between Bottcher and Wilson nobody held it. The Public Advocate has no seat to be a candidate for.
   assert.equal(districtMember(d, 3, "2026-03-01").status, "vacant");
+  // Mark Green's and Betsy Gotbaum's rows do not say Public Advocate, and this index has no Legistar record of them.
+  for (const date of ["2000-06-01", "2005-01-15"]) for (let n = 1; n <= 51; n++) {
+    const names = (districtMember(d, n, date).terms_without_district ?? []).map((t) => t.full_name);
+    assert.ok(!names.some((x) => /Green|Gotbaum/.test(x)), `District ${n}, ${date}: ${names}`);
+  }
+  assert.equal(districtMember(d, 17, "2005-01-15").status, "vacant");
   for (let n = 1; n <= 51; n++) assert.equal(districtMember(d, n, "2026-12-30").status, "filled", `District ${n}`);
   d.close();
 });
@@ -285,6 +293,8 @@ test("shipped file: a district the City dropped is kept from its earlier file, a
   assert.equal(districtMember(d, 3, "2026-12-30").member.district_note, undefined);
   const brewer = memberRoles(d, "Gale Brewer", { as_of: "2022-06-01" })[0];
   assert.equal(brewer.district, 6);
+  assert.match(brewer.district_note, /BetaNYC kept/);
+  assert.equal(memberRoles(d, "Gale Brewer", { as_of: "2026-06-01" })[0].district_note, undefined);
   assert.deepEqual(brewer.terms.filter((t) => t.district_note).map((t) => t.office_id), [4481]);
   d.close();
 });
@@ -304,4 +314,21 @@ test("a kept district survives the next refresh and goes when the City gives one
   const next = { rows_updated_at: "2026-12-29T16:54:12Z", betanyc_kept_districts: first, rows: na };
   assert.deepEqual(carryDistricts(next, na), first);
   assert.deepEqual(carryDistricts(next, was.rows).rows, []);
+  assert.deepEqual(carryDistricts(was, [...was.rows, ...na]).rows, [], "one repeated copy still gives it");
+  assert.deepEqual(carryDistricts(was, [row("B", 2, "2022-01-01", "2023-12-31", "NA", 10)]).rows, [], "another person");
+});
+
+test("a kept district is marked even with no date, and a repeat with no district erases nothing", async () => {
+  const a = row("Gale A. Brewer", 5259, "2022-01-01", "2023-12-31", "NA", 10);
+  const b = row("Helen K. Rosenthal", 5300, "2022-01-01", "2023-12-31", 7, 11);
+  const d = await built({
+    ...SNAPSHOT,
+    betanyc_kept_districts: { rows: [{ office_id: "10", council_member_id: "5259", district: "6", rows_updated_at: null }] },
+    rows: [a, b, { ...b, district: "NA" }],
+  });
+  assert.match(districtMember(d, 6, "2022-06-01").member.district_note, /BetaNYC kept.*unknown/);
+  const seven = districtMember(d, 7, "2022-06-01");
+  assert.equal(seven.member.person_id, 5300);
+  assert.equal(seven.member.district_note, undefined);
+  d.close();
 });

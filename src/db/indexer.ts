@@ -677,7 +677,7 @@ interface TermsSnapshot {
   fetched_at?: string;
   rows_updated_at?: string | null;
   /** Districts the City used to publish and now does not (scripts/carry-districts.mjs). */
-  betanyc_kept_districts?: { rows?: Array<{ office_id: string; district: string; rows_updated_at: string }> };
+  betanyc_kept_districts?: { rows?: Array<{ office_id: string; district: string; rows_updated_at: string | null }> };
   rows?: Array<{
     council_member_id?: string;
     name?: string;
@@ -710,12 +710,14 @@ function indexMemberTerms(db: Sqlite.Database, path: string | URL, verbose?: boo
   const day = (v?: string) => (v ? v.slice(0, 10) : null);
   const int = (v?: string) => (v != null && /^\d+$/.test(v.trim()) ? Number(v) : null);
   const insert = db.prepare(
-    `INSERT OR REPLACE INTO member_terms (office_id, person_id, name, district, term_start, term_end)
-     VALUES (?, ?, ?, ?, ?, ?)`
+    // The table is emptied first, so a conflict is a row the City repeats: a copy with no district never erases one.
+    `INSERT INTO member_terms (office_id, person_id, name, district, term_start, term_end)
+     VALUES (?, ?, ?, ?, ?, ?)
+     ON CONFLICT (office_id) DO UPDATE SET district = COALESCE(excluded.district, district)`
   );
   const put = db.prepare("INSERT OR REPLACE INTO index_state (key, value) VALUES (?, ?)");
   const kept = new Map((snap.betanyc_kept_districts?.rows ?? []).map((k) => [k.office_id, k]));
-  const used: Record<string, string> = {};
+  const used: Record<string, string | null> = {};
   db.transaction(() => {
     db.exec("DELETE FROM member_terms");
     for (const r of rows) {
