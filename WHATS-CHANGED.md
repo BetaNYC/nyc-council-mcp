@@ -7,6 +7,13 @@ This page lists the changes to nyc-council-mcp that a reader would notice: new t
 
 To report a bug in this server or ask for a new feature, [open an issue on GitHub](https://github.com/BetaNYC/nyc-council-mcp/issues).
 
+## Unreleased: Upcoming meetings: one check of the Council's calendar for everyone
+
+- **Tags:** MCP
+- **What changed:** When you ask about upcoming Council meetings, the tool checks the Council's own calendar for changes, such as a meeting that was put off. It used to check once for every question. Now people who ask within five minutes share one check. This is easier on the Council's site. The answer says what time the check was made. A meeting more than 400 days away is not checked.
+- **Who it affects:** Anyone who asks about upcoming Council meetings.
+- **MCP version:** [nyc-council-mcp 2.13.1](CHANGELOG.md#2131---unreleased)
+
 ## 2026-12-29: The server can show short notes from BetaNYC
 
 - **Tags:** MCP
