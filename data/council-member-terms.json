@@ -2,16 +2,338 @@
  "dataset": "uvw5-9znb",
  "name": "City Council Members (1999 to Present)",
  "url": "https://data.cityofnewyork.us/d/uvw5-9znb",
- "fetched_at": "2026-11-13T02:13:52Z",
- "rows_updated_at": "2026-04-10T18:00:29Z",
+ "fetched_at": "2026-12-31T04:39:15Z",
+ "rows_updated_at": "2026-12-29T16:54:12Z",
+ "betanyc_kept_districts": {
+  "note": "Added by BetaNYC, not in the City's current file. The City gave these terms a district in an earlier version of this file and gives none now. Each district is the City's own earlier number; rows_updated_at is that version's date.",
+  "rows": [
+   {
+    "office_id": "1143",
+    "council_member_id": "386",
+    "district": "29",
+    "rows_updated_at": "2026-04-10T18:00:29Z"
+   },
+   {
+    "office_id": "2489",
+    "council_member_id": "7490",
+    "district": "30",
+    "rows_updated_at": "2026-04-10T18:00:29Z"
+   },
+   {
+    "office_id": "2706",
+    "council_member_id": "5229",
+    "district": "4",
+    "rows_updated_at": "2026-04-10T18:00:29Z"
+   },
+   {
+    "office_id": "4469",
+    "council_member_id": "7801",
+    "district": "1",
+    "rows_updated_at": "2026-04-10T18:00:29Z"
+   },
+   {
+    "office_id": "4470",
+    "council_member_id": "7740",
+    "district": "2",
+    "rows_updated_at": "2026-04-10T18:00:29Z"
+   },
+   {
+    "office_id": "4471",
+    "council_member_id": "7802",
+    "district": "3",
+    "rows_updated_at": "2026-04-10T18:00:29Z"
+   },
+   {
+    "office_id": "4473",
+    "council_member_id": "7804",
+    "district": "7",
+    "rows_updated_at": "2026-04-10T18:00:29Z"
+   },
+   {
+    "office_id": "4474",
+    "council_member_id": "7739",
+    "district": "28",
+    "rows_updated_at": "2026-04-10T18:00:29Z"
+   },
+   {
+    "office_id": "4475",
+    "council_member_id": "7819",
+    "district": "32",
+    "rows_updated_at": "2026-04-10T18:00:29Z"
+   },
+   {
+    "office_id": "4476",
+    "council_member_id": "7825",
+    "district": "38",
+    "rows_updated_at": "2026-04-10T18:00:29Z"
+   },
+   {
+    "office_id": "4477",
+    "council_member_id": "7742",
+    "district": "8",
+    "rows_updated_at": "2026-04-10T18:00:29Z"
+   },
+   {
+    "office_id": "4478",
+    "council_member_id": "5288",
+    "district": "42",
+    "rows_updated_at": "2026-04-10T18:00:29Z"
+   },
+   {
+    "office_id": "4479",
+    "council_member_id": "7264",
+    "district": "51",
+    "rows_updated_at": "2026-04-10T18:00:29Z"
+   },
+   {
+    "office_id": "4481",
+    "council_member_id": "5259",
+    "district": "6",
+    "rows_updated_at": "2026-04-10T18:00:29Z"
+   },
+   {
+    "office_id": "4482",
+    "council_member_id": "7796",
+    "district": "31",
+    "rows_updated_at": "2026-04-10T18:00:29Z"
+   },
+   {
+    "office_id": "4483",
+    "council_member_id": "7813",
+    "district": "22",
+    "rows_updated_at": "2026-04-10T18:00:29Z"
+   },
+   {
+    "office_id": "4484",
+    "council_member_id": "7833",
+    "district": "50",
+    "rows_updated_at": "2026-04-10T18:00:29Z"
+   },
+   {
+    "office_id": "4485",
+    "council_member_id": "7806",
+    "district": "10",
+    "rows_updated_at": "2026-04-10T18:00:29Z"
+   },
+   {
+    "office_id": "4486",
+    "council_member_id": "7799",
+    "district": "11",
+    "rows_updated_at": "2026-04-10T18:00:29Z"
+   },
+   {
+    "office_id": "4487",
+    "council_member_id": "7810",
+    "district": "18",
+    "rows_updated_at": "2026-04-10T18:00:29Z"
+   },
+   {
+    "office_id": "4488",
+    "council_member_id": "7798",
+    "district": "15",
+    "rows_updated_at": "2026-04-10T18:00:29Z"
+   },
+   {
+    "office_id": "4490",
+    "council_member_id": "5273",
+    "district": "24",
+    "rows_updated_at": "2026-04-10T18:00:29Z"
+   },
+   {
+    "office_id": "4491",
+    "council_member_id": "7821",
+    "district": "34",
+    "rows_updated_at": "2026-04-10T18:00:29Z"
+   },
+   {
+    "office_id": "4492",
+    "council_member_id": "7826",
+    "district": "39",
+    "rows_updated_at": "2026-04-10T18:00:29Z"
+   },
+   {
+    "office_id": "4493",
+    "council_member_id": "7832",
+    "district": "49",
+    "rows_updated_at": "2026-04-10T18:00:29Z"
+   },
+   {
+    "office_id": "4494",
+    "council_member_id": "7746",
+    "district": "30",
+    "rows_updated_at": "2026-04-10T18:00:29Z"
+   },
+   {
+    "office_id": "4495",
+    "council_member_id": "7822",
+    "district": "35",
+    "rows_updated_at": "2026-04-10T18:00:29Z"
+   },
+   {
+    "office_id": "4497",
+    "council_member_id": "7827",
+    "district": "40",
+    "rows_updated_at": "2026-04-10T18:00:29Z"
+   },
+   {
+    "office_id": "4499",
+    "council_member_id": "7815",
+    "district": "25",
+    "rows_updated_at": "2026-04-10T18:00:29Z"
+   },
+   {
+    "office_id": "4500",
+    "council_member_id": "7814",
+    "district": "23",
+    "rows_updated_at": "2026-04-10T18:00:29Z"
+   },
+   {
+    "office_id": "4501",
+    "council_member_id": "7785",
+    "district": "45",
+    "rows_updated_at": "2026-04-10T18:00:29Z"
+   },
+   {
+    "office_id": "4502",
+    "council_member_id": "6272",
+    "district": "41",
+    "rows_updated_at": "2026-04-10T18:00:29Z"
+   },
+   {
+    "office_id": "4503",
+    "council_member_id": "7803",
+    "district": "5",
+    "rows_updated_at": "2026-04-10T18:00:29Z"
+   },
+   {
+    "office_id": "4504",
+    "council_member_id": "7745",
+    "district": "21",
+    "rows_updated_at": "2026-04-10T18:00:29Z"
+   },
+   {
+    "office_id": "4505",
+    "council_member_id": "7829",
+    "district": "46",
+    "rows_updated_at": "2026-04-10T18:00:29Z"
+   },
+   {
+    "office_id": "4506",
+    "council_member_id": "7824",
+    "district": "37",
+    "rows_updated_at": "2026-04-10T18:00:29Z"
+   },
+   {
+    "office_id": "4507",
+    "council_member_id": "7823",
+    "district": "36",
+    "rows_updated_at": "2026-04-10T18:00:29Z"
+   },
+   {
+    "office_id": "4508",
+    "council_member_id": "7811",
+    "district": "19",
+    "rows_updated_at": "2026-04-10T18:00:29Z"
+   },
+   {
+    "office_id": "4509",
+    "council_member_id": "7741",
+    "district": "4",
+    "rows_updated_at": "2026-04-10T18:00:29Z"
+   },
+   {
+    "office_id": "4510",
+    "council_member_id": "7820",
+    "district": "33",
+    "rows_updated_at": "2026-04-10T18:00:29Z"
+   },
+   {
+    "office_id": "4511",
+    "council_member_id": "7794",
+    "district": "12",
+    "rows_updated_at": "2026-04-10T18:00:29Z"
+   },
+   {
+    "office_id": "4512",
+    "council_member_id": "7714",
+    "district": "17",
+    "rows_updated_at": "2026-04-10T18:00:29Z"
+   },
+   {
+    "office_id": "4513",
+    "council_member_id": "7808",
+    "district": "14",
+    "rows_updated_at": "2026-04-10T18:00:29Z"
+   },
+   {
+    "office_id": "4514",
+    "council_member_id": "7818",
+    "district": "29",
+    "rows_updated_at": "2026-04-10T18:00:29Z"
+   },
+   {
+    "office_id": "4515",
+    "council_member_id": "7809",
+    "district": "16",
+    "rows_updated_at": "2026-04-10T18:00:29Z"
+   },
+   {
+    "office_id": "4516",
+    "council_member_id": "7812",
+    "district": "20",
+    "rows_updated_at": "2026-04-10T18:00:29Z"
+   },
+   {
+    "office_id": "4518",
+    "council_member_id": "7831",
+    "district": "48",
+    "rows_updated_at": "2026-04-10T18:00:29Z"
+   },
+   {
+    "office_id": "4519",
+    "council_member_id": "7817",
+    "district": "27",
+    "rows_updated_at": "2026-04-10T18:00:29Z"
+   },
+   {
+    "office_id": "4520",
+    "council_member_id": "7816",
+    "district": "26",
+    "rows_updated_at": "2026-04-10T18:00:29Z"
+   },
+   {
+    "office_id": "4521",
+    "council_member_id": "7749",
+    "district": "44",
+    "rows_updated_at": "2026-04-10T18:00:29Z"
+   },
+   {
+    "office_id": "4523",
+    "council_member_id": "7833",
+    "district": "50",
+    "rows_updated_at": "2026-04-10T18:00:29Z"
+   },
+   {
+    "office_id": "4524",
+    "council_member_id": "7813",
+    "district": "22",
+    "rows_updated_at": "2026-04-10T18:00:29Z"
+   },
+   {
+    "office_id": "4525",
+    "council_member_id": "7831",
+    "district": "48",
+    "rows_updated_at": "2026-04-10T18:00:29Z"
+   },
+   {
+    "office_id": "4526",
+    "council_member_id": "7833",
+    "district": "50",
+    "rows_updated_at": "2026-04-10T18:00:29Z"
+   }
+  ]
+ },
  "rows": [
-  {
-   "name": "Herbert E. Berman",
-   "council_member_id": "5026",
-   "term_start": "1975-03-01T00:00:00.000",
-   "term_end": "1997-12-31T00:00:00.000",
-   "office_id": "1125"
-  },
   {
    "name": "Tracy L. Boyland",
    "council_member_id": "424",
@@ -25,6 +347,7 @@
    "council_member_id": "425",
    "term_start": "1998-01-01T00:00:00.000",
    "term_end": "2001-12-31T00:00:00.000",
+   "district": "NA",
    "office_id": "1127"
   },
   {
@@ -40,6 +363,7 @@
    "council_member_id": "399",
    "term_start": "1992-01-01T00:00:00.000",
    "term_end": "1997-12-31T00:00:00.000",
+   "district": "NA",
    "office_id": "1129"
   },
   {
@@ -47,6 +371,7 @@
    "council_member_id": "39",
    "term_start": "1992-11-01T00:00:00.000",
    "term_end": "1997-12-31T00:00:00.000",
+   "district": "NA",
    "office_id": "1130"
   },
   {
@@ -54,6 +379,7 @@
    "council_member_id": "37",
    "term_start": "1998-01-01T00:00:00.000",
    "term_end": "2001-12-31T00:00:00.000",
+   "district": "NA",
    "office_id": "1131"
   },
   {
@@ -61,6 +387,7 @@
    "council_member_id": "16",
    "term_start": "1998-01-01T00:00:00.000",
    "term_end": "2001-12-31T00:00:00.000",
+   "district": "NA",
    "office_id": "1132"
   },
   {
@@ -68,6 +395,7 @@
    "council_member_id": "57",
    "term_start": "1998-01-01T00:00:00.000",
    "term_end": "2001-12-31T00:00:00.000",
+   "district": "NA",
    "office_id": "1133"
   },
   {
@@ -75,6 +403,7 @@
    "council_member_id": "426",
    "term_start": "1998-01-01T00:00:00.000",
    "term_end": "2001-12-31T00:00:00.000",
+   "district": "NA",
    "office_id": "1135"
   },
   {
@@ -82,6 +411,7 @@
    "council_member_id": "385",
    "term_start": "1998-01-01T00:00:00.000",
    "term_end": "2001-12-31T00:00:00.000",
+   "district": "NA",
    "office_id": "1137"
   },
   {
@@ -89,6 +419,7 @@
    "council_member_id": "15",
    "term_start": "1998-01-01T00:00:00.000",
    "term_end": "2001-12-31T00:00:00.000",
+   "district": "NA",
    "office_id": "1138"
   },
   {
@@ -96,6 +427,7 @@
    "council_member_id": "391",
    "term_start": "1998-01-01T00:00:00.000",
    "term_end": "2001-12-31T00:00:00.000",
+   "district": "NA",
    "office_id": "1139"
   },
   {
@@ -103,6 +435,7 @@
    "council_member_id": "428",
    "term_start": "1998-01-01T00:00:00.000",
    "term_end": "2001-12-31T00:00:00.000",
+   "district": "NA",
    "office_id": "1140"
   },
   {
@@ -110,6 +443,7 @@
    "council_member_id": "25",
    "term_start": "1998-01-01T00:00:00.000",
    "term_end": "2001-12-31T00:00:00.000",
+   "district": "NA",
    "office_id": "1141"
   },
   {
@@ -117,6 +451,7 @@
    "council_member_id": "417",
    "term_start": "1998-01-01T00:00:00.000",
    "term_end": "2001-12-31T00:00:00.000",
+   "district": "NA",
    "office_id": "1142"
   },
   {
@@ -124,7 +459,7 @@
    "council_member_id": "386",
    "term_start": "1998-01-01T00:00:00.000",
    "term_end": "2001-12-31T00:00:00.000",
-   "district": "29",
+   "district": "NA",
    "office_id": "1143"
   },
   {
@@ -132,6 +467,7 @@
    "council_member_id": "418",
    "term_start": "1998-01-01T00:00:00.000",
    "term_end": "2001-12-31T00:00:00.000",
+   "district": "NA",
    "office_id": "1144"
   },
   {
@@ -139,6 +475,7 @@
    "council_member_id": "22",
    "term_start": "1998-01-01T00:00:00.000",
    "term_end": "2001-12-31T00:00:00.000",
+   "district": "NA",
    "office_id": "1145"
   },
   {
@@ -146,6 +483,7 @@
    "council_member_id": "395",
    "term_start": "1998-01-01T00:00:00.000",
    "term_end": "2001-12-31T00:00:00.000",
+   "district": "NA",
    "office_id": "1146"
   },
   {
@@ -161,6 +499,7 @@
    "council_member_id": "401",
    "term_start": "1998-01-01T00:00:00.000",
    "term_end": "2001-12-31T00:00:00.000",
+   "district": "NA",
    "office_id": "1148"
   },
   {
@@ -168,6 +507,7 @@
    "council_member_id": "415",
    "term_start": "1998-01-01T00:00:00.000",
    "term_end": "2001-12-31T00:00:00.000",
+   "district": "NA",
    "office_id": "1149"
   },
   {
@@ -175,6 +515,7 @@
    "council_member_id": "27",
    "term_start": "1998-01-01T00:00:00.000",
    "term_end": "2001-12-31T00:00:00.000",
+   "district": "NA",
    "office_id": "1150"
   },
   {
@@ -182,6 +523,7 @@
    "council_member_id": "12",
    "term_start": "1998-01-01T00:00:00.000",
    "term_end": "2001-12-31T00:00:00.000",
+   "district": "NA",
    "office_id": "1151"
   },
   {
@@ -197,6 +539,7 @@
    "council_member_id": "7",
    "term_start": "1998-01-01T00:00:00.000",
    "term_end": "2001-12-31T00:00:00.000",
+   "district": "NA",
    "office_id": "1153"
   },
   {
@@ -212,6 +555,7 @@
    "council_member_id": "35",
    "term_start": "1998-01-01T00:00:00.000",
    "term_end": "2001-12-31T00:00:00.000",
+   "district": "NA",
    "office_id": "1155"
   },
   {
@@ -219,6 +563,7 @@
    "council_member_id": "24",
    "term_start": "1998-01-01T00:00:00.000",
    "term_end": "2001-12-31T00:00:00.000",
+   "district": "NA",
    "office_id": "1156"
   },
   {
@@ -242,6 +587,7 @@
    "council_member_id": "407",
    "term_start": "1998-01-01T00:00:00.000",
    "term_end": "2001-12-31T00:00:00.000",
+   "district": "NA",
    "office_id": "1160"
   },
   {
@@ -249,6 +595,7 @@
    "council_member_id": "34",
    "term_start": "1998-01-01T00:00:00.000",
    "term_end": "2001-10-13T00:00:00.000",
+   "district": "NA",
    "office_id": "1161"
   },
   {
@@ -256,6 +603,7 @@
    "council_member_id": "433",
    "term_start": "1998-01-01T00:00:00.000",
    "term_end": "2001-12-31T00:00:00.000",
+   "district": "NA",
    "office_id": "1162"
   },
   {
@@ -263,6 +611,7 @@
    "council_member_id": "402",
    "term_start": "1998-01-01T00:00:00.000",
    "term_end": "2001-12-31T00:00:00.000",
+   "district": "NA",
    "office_id": "1163"
   },
   {
@@ -270,6 +619,7 @@
    "council_member_id": "23",
    "term_start": "1998-01-01T00:00:00.000",
    "term_end": "2001-12-31T00:00:00.000",
+   "district": "NA",
    "office_id": "1164"
   },
   {
@@ -277,6 +627,7 @@
    "council_member_id": "420",
    "term_start": "1998-01-01T00:00:00.000",
    "term_end": "2001-12-31T00:00:00.000",
+   "district": "NA",
    "office_id": "1165"
   },
   {
@@ -284,6 +635,7 @@
    "council_member_id": "397",
    "term_start": "1998-01-01T00:00:00.000",
    "term_end": "2001-12-31T00:00:00.000",
+   "district": "NA",
    "office_id": "1166"
   },
   {
@@ -291,6 +643,7 @@
    "council_member_id": "406",
    "term_start": "1998-01-01T00:00:00.000",
    "term_end": "2001-12-31T00:00:00.000",
+   "district": "NA",
    "office_id": "1167"
   },
   {
@@ -306,6 +659,7 @@
    "council_member_id": "31",
    "term_start": "1998-01-01T00:00:00.000",
    "term_end": "2001-12-31T00:00:00.000",
+   "district": "NA",
    "office_id": "1169"
   },
   {
@@ -313,6 +667,7 @@
    "council_member_id": "405",
    "term_start": "1998-01-01T00:00:00.000",
    "term_end": "2001-12-31T00:00:00.000",
+   "district": "NA",
    "office_id": "1170"
   },
   {
@@ -324,10 +679,19 @@
    "office_id": "1171"
   },
   {
+   "name": "Mark Green",
+   "council_member_id": "78",
+   "term_start": "1998-01-01T00:00:00.000",
+   "term_end": "2001-12-31T00:00:00.000",
+   "district": "NA",
+   "office_id": "1172"
+  },
+  {
    "name": "Michael J. Abel",
    "council_member_id": "5227",
    "term_start": "1998-01-01T00:00:00.000",
    "term_end": "2001-12-31T00:00:00.000",
+   "district": "NA",
    "office_id": "1174"
   },
   {
@@ -463,6 +827,7 @@
    "council_member_id": "5267",
    "term_start": "2002-01-01T00:00:00.000",
    "term_end": "2002-12-31T00:00:00.000",
+   "district": "NA",
    "office_id": "1354"
   },
   {
@@ -590,6 +955,7 @@
    "council_member_id": "5283",
    "term_start": "2002-01-01T00:00:00.000",
    "term_end": "2003-07-23T00:00:00.000",
+   "district": "NA",
    "office_id": "1370"
   },
   {
@@ -673,6 +1039,14 @@
    "office_id": "1380"
   },
   {
+   "name": "Betsy Gotbaum",
+   "council_member_id": "5294",
+   "term_start": "2002-01-01T00:00:00.000",
+   "term_end": "2003-12-31T00:00:00.000",
+   "district": "NA",
+   "office_id": "1394"
+  },
+  {
    "name": "Gifford Miller",
    "council_member_id": "422",
    "term_start": "1998-01-01T00:00:00.000",
@@ -693,6 +1067,7 @@
    "council_member_id": "5389",
    "term_start": "2003-03-11T00:00:00.000",
    "term_end": "2003-12-31T00:00:00.000",
+   "district": "NA",
    "office_id": "1700"
   },
   {
@@ -1120,6 +1495,14 @@
    "office_id": "1771"
   },
   {
+   "name": "Betsy Gotbaum",
+   "council_member_id": "5294",
+   "term_start": "2004-01-01T00:00:00.000",
+   "term_end": "2005-12-31T00:00:00.000",
+   "district": "NA",
+   "office_id": "1785"
+  },
+  {
    "name": "Maria Del Carmen Arroyo",
    "council_member_id": "5911",
    "term_start": "2005-02-16T00:00:00.000",
@@ -1220,7 +1603,7 @@
    "council_member_id": "7490",
    "term_start": "2008-06-16T00:00:00.000",
    "term_end": "2008-12-31T00:00:00.000",
-   "district": "30",
+   "district": "NA",
    "office_id": "2489"
   },
   {
@@ -1288,6 +1671,14 @@
    "office_id": "2693"
   },
   {
+   "name": "Betsy Gotbaum",
+   "council_member_id": "5294",
+   "term_start": "2006-01-01T00:00:00.000",
+   "term_end": "2009-12-31T00:00:00.000",
+   "district": "NA",
+   "office_id": "2694"
+  },
+  {
    "name": "Bill De Blasio",
    "council_member_id": "5286",
    "term_start": "2006-01-01T00:00:00.000",
@@ -1324,6 +1715,7 @@
    "council_member_id": "433",
    "term_start": "2002-01-01T00:00:00.000",
    "term_end": "2002-08-28T00:00:00.000",
+   "district": "NA",
    "office_id": "2699"
   },
   {
@@ -1379,7 +1771,7 @@
    "council_member_id": "5229",
    "term_start": "2002-01-01T00:00:00.000",
    "term_end": "2003-12-31T00:00:00.000",
-   "district": "4",
+   "district": "NA",
    "office_id": "2706"
   },
   {
@@ -1419,6 +1811,7 @@
    "council_member_id": "5026",
    "term_start": "1998-01-01T00:00:00.000",
    "term_end": "2001-12-31T00:00:00.000",
+   "district": "NA",
    "office_id": "2711"
   },
   {
@@ -1538,6 +1931,7 @@
    "council_member_id": "399",
    "term_start": "1998-01-01T00:00:00.000",
    "term_end": "2001-12-31T00:00:00.000",
+   "district": "NA",
    "office_id": "2726"
   },
   {
@@ -1577,6 +1971,7 @@
    "council_member_id": "428",
    "term_start": "2002-01-01T00:00:00.000",
    "term_end": "2002-12-31T00:00:00.000",
+   "district": "NA",
    "office_id": "2731"
   },
   {
@@ -1624,6 +2019,7 @@
    "council_member_id": "39",
    "term_start": "1998-01-01T00:00:00.000",
    "term_end": "2001-12-31T00:00:00.000",
+   "district": "NA",
    "office_id": "2737"
   },
   {
@@ -2155,6 +2551,14 @@
    "office_id": "3162"
   },
   {
+   "name": "The Public Advocate (Mr. de Blasio)",
+   "council_member_id": "7556",
+   "term_start": "2010-01-01T00:00:00.000",
+   "term_end": "2013-12-31T00:00:00.000",
+   "district": "NA",
+   "office_id": "3171"
+  },
+  {
    "name": "Ruben Wills",
    "council_member_id": "7586",
    "term_start": "2010-11-30T00:00:00.000",
@@ -2611,6 +3015,14 @@
    "office_id": "3733"
   },
   {
+   "name": "The Public Advocate (Ms. James)",
+   "council_member_id": "7643",
+   "term_start": "2016-01-01T00:00:00.000",
+   "term_end": "2017-12-31T00:00:00.000",
+   "district": "NA",
+   "office_id": "3749"
+  },
+  {
    "name": "Rafael Salamanca, Jr.",
    "council_member_id": "7714",
    "term_start": "2016-03-09T00:00:00.000",
@@ -2679,6 +3091,7 @@
    "council_member_id": "7748",
    "term_start": "2018-01-01T00:00:00.000",
    "term_end": "2021-12-31T00:00:00.000",
+   "district": "43",
    "office_id": "3789"
   },
   {
@@ -3042,6 +3455,22 @@
    "office_id": "3834"
   },
   {
+   "name": "The Public Advocate (Ms. James)",
+   "council_member_id": "7643",
+   "term_start": "2018-01-01T00:00:00.000",
+   "term_end": "2018-12-31T00:00:00.000",
+   "district": "NA",
+   "office_id": "3835"
+  },
+  {
+   "name": "Public Advocate Jumaane Williams",
+   "council_member_id": "7780",
+   "term_start": "2019-03-20T00:00:00.000",
+   "term_end": "2021-12-31T00:00:00.000",
+   "district": "NA",
+   "office_id": "4259"
+  },
+  {
    "name": "Farah N. Louis",
    "council_member_id": "7785",
    "term_start": "2019-06-04T00:00:00.000",
@@ -3102,6 +3531,7 @@
    "council_member_id": "393",
    "term_start": "1998-01-01T00:00:00.000",
    "term_end": "1998-12-31T00:00:00.000",
+   "district": "NA",
    "office_id": "4466"
   },
   {
@@ -3109,6 +3539,7 @@
    "council_member_id": "412",
    "term_start": "1998-01-01T00:00:00.000",
    "term_end": "1998-12-21T00:00:00.000",
+   "district": "NA",
    "office_id": "4467"
   },
   {
@@ -3116,6 +3547,7 @@
    "council_member_id": "411",
    "term_start": "1998-01-01T00:00:00.000",
    "term_end": "1999-01-02T00:00:00.000",
+   "district": "NA",
    "office_id": "4468"
   },
   {
@@ -3123,7 +3555,7 @@
    "council_member_id": "7801",
    "term_start": "2022-01-01T00:00:00.000",
    "term_end": "2023-12-31T00:00:00.000",
-   "district": "1",
+   "district": "NA",
    "office_id": "4469"
   },
   {
@@ -3131,7 +3563,7 @@
    "council_member_id": "7740",
    "term_start": "2022-01-01T00:00:00.000",
    "term_end": "2023-12-31T00:00:00.000",
-   "district": "2",
+   "district": "NA",
    "office_id": "4470"
   },
   {
@@ -3139,7 +3571,7 @@
    "council_member_id": "7802",
    "term_start": "2022-01-01T00:00:00.000",
    "term_end": "2023-12-31T00:00:00.000",
-   "district": "3",
+   "district": "NA",
    "office_id": "4471"
   },
   {
@@ -3147,7 +3579,7 @@
    "council_member_id": "7804",
    "term_start": "2022-01-01T00:00:00.000",
    "term_end": "2023-12-31T00:00:00.000",
-   "district": "7",
+   "district": "NA",
    "office_id": "4473"
   },
   {
@@ -3155,7 +3587,7 @@
    "council_member_id": "7739",
    "term_start": "2022-01-01T00:00:00.000",
    "term_end": "2023-12-31T00:00:00.000",
-   "district": "28",
+   "district": "NA",
    "office_id": "4474"
   },
   {
@@ -3163,7 +3595,7 @@
    "council_member_id": "7819",
    "term_start": "2022-01-01T00:00:00.000",
    "term_end": "2023-12-31T00:00:00.000",
-   "district": "32",
+   "district": "NA",
    "office_id": "4475"
   },
   {
@@ -3171,7 +3603,7 @@
    "council_member_id": "7825",
    "term_start": "2022-01-01T00:00:00.000",
    "term_end": "2023-12-31T00:00:00.000",
-   "district": "38",
+   "district": "NA",
    "office_id": "4476"
   },
   {
@@ -3179,7 +3611,7 @@
    "council_member_id": "7742",
    "term_start": "2022-01-01T00:00:00.000",
    "term_end": "2023-12-31T00:00:00.000",
-   "district": "8",
+   "district": "NA",
    "office_id": "4477"
   },
   {
@@ -3187,7 +3619,7 @@
    "council_member_id": "5288",
    "term_start": "2022-01-01T00:00:00.000",
    "term_end": "2023-12-31T00:00:00.000",
-   "district": "42",
+   "district": "NA",
    "office_id": "4478"
   },
   {
@@ -3195,7 +3627,7 @@
    "council_member_id": "7264",
    "term_start": "2022-01-01T00:00:00.000",
    "term_end": "2023-12-31T00:00:00.000",
-   "district": "51",
+   "district": "NA",
    "office_id": "4479"
   },
   {
@@ -3203,6 +3635,7 @@
    "council_member_id": "7748",
    "term_start": "2022-01-01T00:00:00.000",
    "term_end": "2023-12-31T00:00:00.000",
+   "district": "NA",
    "office_id": "4480"
   },
   {
@@ -3210,7 +3643,7 @@
    "council_member_id": "5259",
    "term_start": "2022-01-01T00:00:00.000",
    "term_end": "2023-12-31T00:00:00.000",
-   "district": "6",
+   "district": "NA",
    "office_id": "4481"
   },
   {
@@ -3218,7 +3651,7 @@
    "council_member_id": "7796",
    "term_start": "2022-01-01T00:00:00.000",
    "term_end": "2023-12-31T00:00:00.000",
-   "district": "31",
+   "district": "NA",
    "office_id": "4482"
   },
   {
@@ -3226,7 +3659,7 @@
    "council_member_id": "7813",
    "term_start": "2022-01-01T00:00:00.000",
    "term_end": "2023-12-31T00:00:00.000",
-   "district": "22",
+   "district": "NA",
    "office_id": "4483"
   },
   {
@@ -3234,7 +3667,7 @@
    "council_member_id": "7833",
    "term_start": "2022-01-01T00:00:00.000",
    "term_end": "2023-12-31T00:00:00.000",
-   "district": "50",
+   "district": "NA",
    "office_id": "4484"
   },
   {
@@ -3242,7 +3675,7 @@
    "council_member_id": "7806",
    "term_start": "2022-01-01T00:00:00.000",
    "term_end": "2023-12-31T00:00:00.000",
-   "district": "10",
+   "district": "NA",
    "office_id": "4485"
   },
   {
@@ -3250,7 +3683,7 @@
    "council_member_id": "7799",
    "term_start": "2022-01-01T00:00:00.000",
    "term_end": "2023-12-31T00:00:00.000",
-   "district": "11",
+   "district": "NA",
    "office_id": "4486"
   },
   {
@@ -3258,7 +3691,7 @@
    "council_member_id": "7810",
    "term_start": "2022-01-01T00:00:00.000",
    "term_end": "2023-12-31T00:00:00.000",
-   "district": "18",
+   "district": "NA",
    "office_id": "4487"
   },
   {
@@ -3266,7 +3699,7 @@
    "council_member_id": "7798",
    "term_start": "2022-01-01T00:00:00.000",
    "term_end": "2023-12-31T00:00:00.000",
-   "district": "15",
+   "district": "NA",
    "office_id": "4488"
   },
   {
@@ -3274,7 +3707,7 @@
    "council_member_id": "5273",
    "term_start": "2022-01-01T00:00:00.000",
    "term_end": "2023-12-31T00:00:00.000",
-   "district": "24",
+   "district": "NA",
    "office_id": "4490"
   },
   {
@@ -3282,7 +3715,7 @@
    "council_member_id": "7821",
    "term_start": "2022-01-01T00:00:00.000",
    "term_end": "2023-12-31T00:00:00.000",
-   "district": "34",
+   "district": "NA",
    "office_id": "4491"
   },
   {
@@ -3290,7 +3723,7 @@
    "council_member_id": "7826",
    "term_start": "2022-01-01T00:00:00.000",
    "term_end": "2023-12-31T00:00:00.000",
-   "district": "39",
+   "district": "NA",
    "office_id": "4492"
   },
   {
@@ -3298,7 +3731,7 @@
    "council_member_id": "7832",
    "term_start": "2022-01-01T00:00:00.000",
    "term_end": "2023-12-31T00:00:00.000",
-   "district": "49",
+   "district": "NA",
    "office_id": "4493"
   },
   {
@@ -3306,7 +3739,7 @@
    "council_member_id": "7746",
    "term_start": "2022-01-01T00:00:00.000",
    "term_end": "2023-12-31T00:00:00.000",
-   "district": "30",
+   "district": "NA",
    "office_id": "4494"
   },
   {
@@ -3314,7 +3747,7 @@
    "council_member_id": "7822",
    "term_start": "2022-01-01T00:00:00.000",
    "term_end": "2023-12-31T00:00:00.000",
-   "district": "35",
+   "district": "NA",
    "office_id": "4495"
   },
   {
@@ -3322,6 +3755,7 @@
    "council_member_id": "7805",
    "term_start": "2022-01-01T00:00:00.000",
    "term_end": "2023-12-31T00:00:00.000",
+   "district": "NA",
    "office_id": "4496"
   },
   {
@@ -3329,7 +3763,7 @@
    "council_member_id": "7827",
    "term_start": "2022-01-01T00:00:00.000",
    "term_end": "2023-12-31T00:00:00.000",
-   "district": "40",
+   "district": "NA",
    "office_id": "4497"
   },
   {
@@ -3337,6 +3771,7 @@
    "council_member_id": "7830",
    "term_start": "2022-01-01T00:00:00.000",
    "term_end": "2023-12-31T00:00:00.000",
+   "district": "NA",
    "office_id": "4498"
   },
   {
@@ -3344,7 +3779,7 @@
    "council_member_id": "7815",
    "term_start": "2022-01-01T00:00:00.000",
    "term_end": "2023-12-31T00:00:00.000",
-   "district": "25",
+   "district": "NA",
    "office_id": "4499"
   },
   {
@@ -3352,7 +3787,7 @@
    "council_member_id": "7814",
    "term_start": "2022-01-01T00:00:00.000",
    "term_end": "2023-12-31T00:00:00.000",
-   "district": "23",
+   "district": "NA",
    "office_id": "4500"
   },
   {
@@ -3360,7 +3795,7 @@
    "council_member_id": "7785",
    "term_start": "2022-01-01T00:00:00.000",
    "term_end": "2023-12-31T00:00:00.000",
-   "district": "45",
+   "district": "NA",
    "office_id": "4501"
   },
   {
@@ -3368,7 +3803,7 @@
    "council_member_id": "6272",
    "term_start": "2022-01-01T00:00:00.000",
    "term_end": "2023-12-31T00:00:00.000",
-   "district": "41",
+   "district": "NA",
    "office_id": "4502"
   },
   {
@@ -3376,7 +3811,7 @@
    "council_member_id": "7803",
    "term_start": "2022-01-01T00:00:00.000",
    "term_end": "2023-12-31T00:00:00.000",
-   "district": "5",
+   "district": "NA",
    "office_id": "4503"
   },
   {
@@ -3384,7 +3819,7 @@
    "council_member_id": "7745",
    "term_start": "2022-01-01T00:00:00.000",
    "term_end": "2023-12-31T00:00:00.000",
-   "district": "21",
+   "district": "NA",
    "office_id": "4504"
   },
   {
@@ -3392,7 +3827,7 @@
    "council_member_id": "7829",
    "term_start": "2022-01-01T00:00:00.000",
    "term_end": "2023-12-31T00:00:00.000",
-   "district": "46",
+   "district": "NA",
    "office_id": "4505"
   },
   {
@@ -3400,7 +3835,7 @@
    "council_member_id": "7824",
    "term_start": "2022-01-01T00:00:00.000",
    "term_end": "2023-12-31T00:00:00.000",
-   "district": "37",
+   "district": "NA",
    "office_id": "4506"
   },
   {
@@ -3408,7 +3843,7 @@
    "council_member_id": "7823",
    "term_start": "2022-01-01T00:00:00.000",
    "term_end": "2023-12-31T00:00:00.000",
-   "district": "36",
+   "district": "NA",
    "office_id": "4507"
   },
   {
@@ -3416,7 +3851,7 @@
    "council_member_id": "7811",
    "term_start": "2022-01-01T00:00:00.000",
    "term_end": "2023-12-31T00:00:00.000",
-   "district": "19",
+   "district": "NA",
    "office_id": "4508"
   },
   {
@@ -3424,7 +3859,7 @@
    "council_member_id": "7741",
    "term_start": "2022-01-01T00:00:00.000",
    "term_end": "2023-12-31T00:00:00.000",
-   "district": "4",
+   "district": "NA",
    "office_id": "4509"
   },
   {
@@ -3432,7 +3867,7 @@
    "council_member_id": "7820",
    "term_start": "2022-01-01T00:00:00.000",
    "term_end": "2023-12-31T00:00:00.000",
-   "district": "33",
+   "district": "NA",
    "office_id": "4510"
   },
   {
@@ -3440,7 +3875,7 @@
    "council_member_id": "7794",
    "term_start": "2022-01-01T00:00:00.000",
    "term_end": "2023-12-31T00:00:00.000",
-   "district": "12",
+   "district": "NA",
    "office_id": "4511"
   },
   {
@@ -3448,7 +3883,7 @@
    "council_member_id": "7714",
    "term_start": "2022-01-01T00:00:00.000",
    "term_end": "2023-12-31T00:00:00.000",
-   "district": "17",
+   "district": "NA",
    "office_id": "4512"
   },
   {
@@ -3456,7 +3891,7 @@
    "council_member_id": "7808",
    "term_start": "2022-01-01T00:00:00.000",
    "term_end": "2023-12-31T00:00:00.000",
-   "district": "14",
+   "district": "NA",
    "office_id": "4513"
   },
   {
@@ -3464,7 +3899,7 @@
    "council_member_id": "7818",
    "term_start": "2022-01-01T00:00:00.000",
    "term_end": "2023-12-31T00:00:00.000",
-   "district": "29",
+   "district": "NA",
    "office_id": "4514"
   },
   {
@@ -3472,7 +3907,7 @@
    "council_member_id": "7809",
    "term_start": "2022-01-01T00:00:00.000",
    "term_end": "2023-12-31T00:00:00.000",
-   "district": "16",
+   "district": "NA",
    "office_id": "4515"
   },
   {
@@ -3480,7 +3915,7 @@
    "council_member_id": "7812",
    "term_start": "2022-01-01T00:00:00.000",
    "term_end": "2023-12-31T00:00:00.000",
-   "district": "20",
+   "district": "NA",
    "office_id": "4516"
   },
   {
@@ -3488,6 +3923,7 @@
    "council_member_id": "7807",
    "term_start": "2022-01-01T00:00:00.000",
    "term_end": "2023-12-31T00:00:00.000",
+   "district": "NA",
    "office_id": "4517"
   },
   {
@@ -3495,7 +3931,7 @@
    "council_member_id": "7831",
    "term_start": "2022-01-01T00:00:00.000",
    "term_end": "2023-12-31T00:00:00.000",
-   "district": "48",
+   "district": "NA",
    "office_id": "4518"
   },
   {
@@ -3503,7 +3939,7 @@
    "council_member_id": "7817",
    "term_start": "2022-01-01T00:00:00.000",
    "term_end": "2023-12-31T00:00:00.000",
-   "district": "27",
+   "district": "NA",
    "office_id": "4519"
   },
   {
@@ -3511,7 +3947,7 @@
    "council_member_id": "7816",
    "term_start": "2022-01-01T00:00:00.000",
    "term_end": "2023-12-31T00:00:00.000",
-   "district": "26",
+   "district": "NA",
    "office_id": "4520"
   },
   {
@@ -3519,15 +3955,23 @@
    "council_member_id": "7749",
    "term_start": "2022-01-01T00:00:00.000",
    "term_end": "2023-12-31T00:00:00.000",
-   "district": "44",
+   "district": "NA",
    "office_id": "4521"
+  },
+  {
+   "name": "Public Advocate Jumaane Williams",
+   "council_member_id": "7780",
+   "term_start": "2022-01-01T00:00:00.000",
+   "term_end": "2023-12-31T00:00:00.000",
+   "district": "NA",
+   "office_id": "4522"
   },
   {
    "name": "David M. Carr",
    "council_member_id": "7833",
    "term_start": "2021-12-09T00:00:00.000",
    "term_end": "2021-12-31T00:00:00.000",
-   "district": "50",
+   "district": "NA",
    "office_id": "4523"
   },
   {
@@ -3535,7 +3979,7 @@
    "council_member_id": "7813",
    "term_start": "2021-12-01T00:00:00.000",
    "term_end": "2021-12-31T00:00:00.000",
-   "district": "22",
+   "district": "NA",
    "office_id": "4524"
   },
   {
@@ -3543,7 +3987,7 @@
    "council_member_id": "7831",
    "term_start": "2021-12-01T00:00:00.000",
    "term_end": "2021-12-31T00:00:00.000",
-   "district": "48",
+   "district": "NA",
    "office_id": "4525"
   },
   {
@@ -3551,7 +3995,7 @@
    "council_member_id": "7833",
    "term_start": "2021-11-30T00:00:00.000",
    "term_end": "2021-12-31T00:00:00.000",
-   "district": "50",
+   "district": "NA",
    "office_id": "4526"
   },
   {
@@ -3623,6 +4067,7 @@
    "council_member_id": "7748",
    "term_start": "2024-01-01T00:00:00.000",
    "term_end": "2025-12-31T00:00:00.000",
+   "district": "47",
    "office_id": "5218"
   },
   {
@@ -3962,6 +4407,14 @@
    "office_id": "5260"
   },
   {
+   "name": "Public Advocate Jumaane Williams",
+   "council_member_id": "7780",
+   "term_start": "2024-01-01T00:00:00.000",
+   "term_end": "2025-12-31T00:00:00.000",
+   "district": "NA",
+   "office_id": "5261"
+  },
+  {
    "name": "Joann Ariola",
    "council_member_id": "7819",
    "term_start": "2025-02-13T00:00:00.000",
@@ -4010,12 +4463,36 @@
    "office_id": "5799"
   },
   {
+   "name": "Shaun Abreu",
+   "council_member_id": "7804",
+   "term_start": "2026-01-01T00:00:00.000",
+   "term_end": "2029-12-31T00:00:00.000",
+   "district": "7",
+   "office_id": "5799"
+  },
+  {
    "name": "Shirley Aldebol",
    "council_member_id": "7896",
    "term_start": "2026-01-01T00:00:00.000",
    "term_end": "2029-12-31T00:00:00.000",
    "district": "13",
    "office_id": "5800"
+  },
+  {
+   "name": "Shirley Aldebol",
+   "council_member_id": "7896",
+   "term_start": "2026-01-01T00:00:00.000",
+   "term_end": "2029-12-31T00:00:00.000",
+   "district": "13",
+   "office_id": "5800"
+  },
+  {
+   "name": "Joann Ariola",
+   "council_member_id": "7819",
+   "term_start": "2026-01-01T00:00:00.000",
+   "term_end": "2029-12-31T00:00:00.000",
+   "district": "32",
+   "office_id": "5801"
   },
   {
    "name": "Joann Ariola",
@@ -4034,12 +4511,36 @@
    "office_id": "5802"
   },
   {
+   "name": "Alexa Avilés",
+   "council_member_id": "7825",
+   "term_start": "2026-01-01T00:00:00.000",
+   "term_end": "2029-12-31T00:00:00.000",
+   "district": "38",
+   "office_id": "5802"
+  },
+  {
    "name": "Chris Banks",
    "council_member_id": "7864",
    "term_start": "2026-01-01T00:00:00.000",
    "term_end": "2029-12-31T00:00:00.000",
    "district": "42",
    "office_id": "5803"
+  },
+  {
+   "name": "Chris Banks",
+   "council_member_id": "7864",
+   "term_start": "2026-01-01T00:00:00.000",
+   "term_end": "2029-12-31T00:00:00.000",
+   "district": "42",
+   "office_id": "5803"
+  },
+  {
+   "name": "Erik D. Bottcher",
+   "council_member_id": "7802",
+   "term_start": "2026-01-01T00:00:00.000",
+   "term_end": "2026-02-03T00:00:00.000",
+   "district": "3",
+   "office_id": "5804"
   },
   {
    "name": "Erik D. Bottcher",
@@ -4058,12 +4559,36 @@
    "office_id": "5805"
   },
   {
+   "name": "Gale A. Brewer",
+   "council_member_id": "5259",
+   "term_start": "2026-01-01T00:00:00.000",
+   "term_end": "2029-12-31T00:00:00.000",
+   "district": "6",
+   "office_id": "5805"
+  },
+  {
    "name": "Selvena N. Brooks-Powers",
    "council_member_id": "7796",
    "term_start": "2026-01-01T00:00:00.000",
    "term_end": "2029-12-31T00:00:00.000",
    "district": "31",
    "office_id": "5806"
+  },
+  {
+   "name": "Selvena N. Brooks-Powers",
+   "council_member_id": "7796",
+   "term_start": "2026-01-01T00:00:00.000",
+   "term_end": "2029-12-31T00:00:00.000",
+   "district": "31",
+   "office_id": "5806"
+  },
+  {
+   "name": "Tiffany L. Cabán",
+   "council_member_id": "7813",
+   "term_start": "2026-01-01T00:00:00.000",
+   "term_end": "2029-12-31T00:00:00.000",
+   "district": "22",
+   "office_id": "5807"
   },
   {
    "name": "Tiffany L. Cabán",
@@ -4082,12 +4607,36 @@
    "office_id": "5808"
   },
   {
+   "name": "David M. Carr",
+   "council_member_id": "7833",
+   "term_start": "2026-01-01T00:00:00.000",
+   "term_end": "2029-12-31T00:00:00.000",
+   "district": "50",
+   "office_id": "5808"
+  },
+  {
    "name": "Carmen N. De La Rosa",
    "council_member_id": "7806",
    "term_start": "2026-01-01T00:00:00.000",
    "term_end": "2029-12-31T00:00:00.000",
    "district": "10",
    "office_id": "5809"
+  },
+  {
+   "name": "Carmen N. De La Rosa",
+   "council_member_id": "7806",
+   "term_start": "2026-01-01T00:00:00.000",
+   "term_end": "2029-12-31T00:00:00.000",
+   "district": "10",
+   "office_id": "5809"
+  },
+  {
+   "name": "Eric Dinowitz",
+   "council_member_id": "7799",
+   "term_start": "2026-01-01T00:00:00.000",
+   "term_end": "2029-12-31T00:00:00.000",
+   "district": "11",
+   "office_id": "5810"
   },
   {
    "name": "Eric Dinowitz",
@@ -4106,12 +4655,36 @@
    "office_id": "5811"
   },
   {
+   "name": "Elsie Encarnación",
+   "council_member_id": "7895",
+   "term_start": "2026-01-01T00:00:00.000",
+   "term_end": "2029-12-31T00:00:00.000",
+   "district": "8",
+   "office_id": "5811"
+  },
+  {
    "name": "Harvey D. Epstein",
    "council_member_id": "7893",
    "term_start": "2026-01-01T00:00:00.000",
    "term_end": "2029-12-31T00:00:00.000",
    "district": "2",
    "office_id": "5812"
+  },
+  {
+   "name": "Harvey D. Epstein",
+   "council_member_id": "7893",
+   "term_start": "2026-01-01T00:00:00.000",
+   "term_end": "2029-12-31T00:00:00.000",
+   "district": "2",
+   "office_id": "5812"
+  },
+  {
+   "name": "Amanda C. Farías",
+   "council_member_id": "7810",
+   "term_start": "2026-01-01T00:00:00.000",
+   "term_end": "2029-12-31T00:00:00.000",
+   "district": "18",
+   "office_id": "5813"
   },
   {
    "name": "Amanda C. Farías",
@@ -4130,12 +4703,36 @@
    "office_id": "5814"
   },
   {
+   "name": "Simcha Felder",
+   "council_member_id": "5289",
+   "term_start": "2026-01-01T00:00:00.000",
+   "term_end": "2029-12-31T00:00:00.000",
+   "district": "44",
+   "office_id": "5814"
+  },
+  {
    "name": "Oswald J. Feliz",
    "council_member_id": "7798",
    "term_start": "2026-01-01T00:00:00.000",
    "term_end": "2029-12-31T00:00:00.000",
    "district": "15",
    "office_id": "5815"
+  },
+  {
+   "name": "Oswald J. Feliz",
+   "council_member_id": "7798",
+   "term_start": "2026-01-01T00:00:00.000",
+   "term_end": "2029-12-31T00:00:00.000",
+   "district": "15",
+   "office_id": "5815"
+  },
+  {
+   "name": "James F. Gennaro",
+   "council_member_id": "5273",
+   "term_start": "2026-01-01T00:00:00.000",
+   "term_end": "2029-12-31T00:00:00.000",
+   "district": "24",
+   "office_id": "5816"
   },
   {
    "name": "James F. Gennaro",
@@ -4154,12 +4751,36 @@
    "office_id": "5817"
   },
   {
+   "name": "Jennifer Gutiérrez",
+   "council_member_id": "7821",
+   "term_start": "2026-01-01T00:00:00.000",
+   "term_end": "2029-12-31T00:00:00.000",
+   "district": "34",
+   "office_id": "5817"
+  },
+  {
    "name": "Shahana K. Hanif",
    "council_member_id": "7826",
    "term_start": "2026-01-01T00:00:00.000",
    "term_end": "2029-12-31T00:00:00.000",
    "district": "39",
    "office_id": "5818"
+  },
+  {
+   "name": "Shahana K. Hanif",
+   "council_member_id": "7826",
+   "term_start": "2026-01-01T00:00:00.000",
+   "term_end": "2029-12-31T00:00:00.000",
+   "district": "39",
+   "office_id": "5818"
+  },
+  {
+   "name": "Ty Hankerson",
+   "council_member_id": "7899",
+   "term_start": "2026-01-01T00:00:00.000",
+   "term_end": "2029-12-31T00:00:00.000",
+   "district": "28",
+   "office_id": "5819"
   },
   {
    "name": "Ty Hankerson",
@@ -4178,12 +4799,36 @@
    "office_id": "5820"
   },
   {
+   "name": "Kamillah Hanks",
+   "council_member_id": "7832",
+   "term_start": "2026-01-01T00:00:00.000",
+   "term_end": "2029-12-31T00:00:00.000",
+   "district": "49",
+   "office_id": "5820"
+  },
+  {
    "name": "Crystal Hudson",
    "council_member_id": "7822",
    "term_start": "2026-01-01T00:00:00.000",
    "term_end": "2029-12-31T00:00:00.000",
    "district": "35",
    "office_id": "5821"
+  },
+  {
+   "name": "Crystal Hudson",
+   "council_member_id": "7822",
+   "term_start": "2026-01-01T00:00:00.000",
+   "term_end": "2029-12-31T00:00:00.000",
+   "district": "35",
+   "office_id": "5821"
+  },
+  {
+   "name": "Rita C. Joseph",
+   "council_member_id": "7827",
+   "term_start": "2026-01-01T00:00:00.000",
+   "term_end": "2029-12-31T00:00:00.000",
+   "district": "40",
+   "office_id": "5822"
   },
   {
    "name": "Rita C. Joseph",
@@ -4202,12 +4847,36 @@
    "office_id": "5823"
   },
   {
+   "name": "Shekar Krishnan",
+   "council_member_id": "7815",
+   "term_start": "2026-01-01T00:00:00.000",
+   "term_end": "2029-12-31T00:00:00.000",
+   "district": "25",
+   "office_id": "5823"
+  },
+  {
    "name": "Linda Lee",
    "council_member_id": "7814",
    "term_start": "2026-01-01T00:00:00.000",
    "term_end": "2029-12-31T00:00:00.000",
    "district": "23",
    "office_id": "5824"
+  },
+  {
+   "name": "Linda Lee",
+   "council_member_id": "7814",
+   "term_start": "2026-01-01T00:00:00.000",
+   "term_end": "2029-12-31T00:00:00.000",
+   "district": "23",
+   "office_id": "5824"
+  },
+  {
+   "name": "Farah N. Louis",
+   "council_member_id": "7785",
+   "term_start": "2026-01-01T00:00:00.000",
+   "term_end": "2029-12-31T00:00:00.000",
+   "district": "45",
+   "office_id": "5825"
   },
   {
    "name": "Farah N. Louis",
@@ -4226,12 +4895,36 @@
    "office_id": "5826"
   },
   {
+   "name": "Virginia Maloney",
+   "council_member_id": "7894",
+   "term_start": "2026-01-01T00:00:00.000",
+   "term_end": "2029-12-31T00:00:00.000",
+   "district": "4",
+   "office_id": "5826"
+  },
+  {
    "name": "Christopher Marte",
    "council_member_id": "7801",
    "term_start": "2026-01-01T00:00:00.000",
    "term_end": "2029-12-31T00:00:00.000",
    "district": "1",
    "office_id": "5827"
+  },
+  {
+   "name": "Christopher Marte",
+   "council_member_id": "7801",
+   "term_start": "2026-01-01T00:00:00.000",
+   "term_end": "2029-12-31T00:00:00.000",
+   "district": "1",
+   "office_id": "5827"
+  },
+  {
+   "name": "Darlene Mealy",
+   "council_member_id": "6272",
+   "term_start": "2026-01-01T00:00:00.000",
+   "term_end": "2029-12-31T00:00:00.000",
+   "district": "41",
+   "office_id": "5828"
   },
   {
    "name": "Darlene Mealy",
@@ -4250,12 +4943,36 @@
    "office_id": "5829"
   },
   {
+   "name": "Julie Menin",
+   "council_member_id": "7803",
+   "term_start": "2026-01-01T00:00:00.000",
+   "term_end": "2029-12-31T00:00:00.000",
+   "district": "5",
+   "office_id": "5829"
+  },
+  {
    "name": "Frank Morano",
    "council_member_id": "7887",
    "term_start": "2026-01-01T00:00:00.000",
    "term_end": "2029-12-31T00:00:00.000",
    "district": "51",
    "office_id": "5830"
+  },
+  {
+   "name": "Frank Morano",
+   "council_member_id": "7887",
+   "term_start": "2026-01-01T00:00:00.000",
+   "term_end": "2029-12-31T00:00:00.000",
+   "district": "51",
+   "office_id": "5830"
+  },
+  {
+   "name": "Mercedes Narcisse",
+   "council_member_id": "7829",
+   "term_start": "2026-01-01T00:00:00.000",
+   "term_end": "2029-12-31T00:00:00.000",
+   "district": "46",
+   "office_id": "5831"
   },
   {
    "name": "Mercedes Narcisse",
@@ -4274,12 +4991,36 @@
    "office_id": "5832"
   },
   {
+   "name": "Sandy Nurse",
+   "council_member_id": "7824",
+   "term_start": "2026-01-01T00:00:00.000",
+   "term_end": "2029-12-31T00:00:00.000",
+   "district": "37",
+   "office_id": "5832"
+  },
+  {
    "name": "Chi A. Ossé",
    "council_member_id": "7823",
    "term_start": "2026-01-01T00:00:00.000",
    "term_end": "2029-12-31T00:00:00.000",
    "district": "36",
    "office_id": "5833"
+  },
+  {
+   "name": "Chi A. Ossé",
+   "council_member_id": "7823",
+   "term_start": "2026-01-01T00:00:00.000",
+   "term_end": "2029-12-31T00:00:00.000",
+   "district": "36",
+   "office_id": "5833"
+  },
+  {
+   "name": "Vickie Paladino",
+   "council_member_id": "7811",
+   "term_start": "2026-01-01T00:00:00.000",
+   "term_end": "2029-12-31T00:00:00.000",
+   "district": "19",
+   "office_id": "5834"
   },
   {
    "name": "Vickie Paladino",
@@ -4298,12 +5039,36 @@
    "office_id": "5835"
   },
   {
+   "name": "Lincoln Restler",
+   "council_member_id": "7820",
+   "term_start": "2026-01-01T00:00:00.000",
+   "term_end": "2029-12-31T00:00:00.000",
+   "district": "33",
+   "office_id": "5835"
+  },
+  {
    "name": "Kevin C. Riley",
    "council_member_id": "7794",
    "term_start": "2026-01-01T00:00:00.000",
    "term_end": "2029-12-31T00:00:00.000",
    "district": "12",
    "office_id": "5836"
+  },
+  {
+   "name": "Kevin C. Riley",
+   "council_member_id": "7794",
+   "term_start": "2026-01-01T00:00:00.000",
+   "term_end": "2029-12-31T00:00:00.000",
+   "district": "12",
+   "office_id": "5836"
+  },
+  {
+   "name": "Yusef Salaam",
+   "council_member_id": "7866",
+   "term_start": "2026-01-01T00:00:00.000",
+   "term_end": "2029-12-31T00:00:00.000",
+   "district": "9",
+   "office_id": "5837"
   },
   {
    "name": "Yusef Salaam",
@@ -4322,12 +5087,36 @@
    "office_id": "5838"
   },
   {
+   "name": "Pierina Ana Sanchez",
+   "council_member_id": "7808",
+   "term_start": "2026-01-01T00:00:00.000",
+   "term_end": "2029-12-31T00:00:00.000",
+   "district": "14",
+   "office_id": "5838"
+  },
+  {
    "name": "Justin E. Sanchez",
    "council_member_id": "7897",
    "term_start": "2026-01-01T00:00:00.000",
    "term_end": "2029-12-31T00:00:00.000",
    "district": "17",
    "office_id": "5839"
+  },
+  {
+   "name": "Justin E. Sanchez",
+   "council_member_id": "7897",
+   "term_start": "2026-01-01T00:00:00.000",
+   "term_end": "2029-12-31T00:00:00.000",
+   "district": "17",
+   "office_id": "5839"
+  },
+  {
+   "name": "Kayla Santosuosso",
+   "council_member_id": "7901",
+   "term_start": "2026-01-01T00:00:00.000",
+   "term_end": "2029-12-31T00:00:00.000",
+   "district": "47",
+   "office_id": "5840"
   },
   {
    "name": "Kayla Santosuosso",
@@ -4346,12 +5135,36 @@
    "office_id": "5841"
   },
   {
+   "name": "Lynn C. Schulman",
+   "council_member_id": "7818",
+   "term_start": "2026-01-01T00:00:00.000",
+   "term_end": "2029-12-31T00:00:00.000",
+   "district": "29",
+   "office_id": "5841"
+  },
+  {
    "name": "Althea V.  Stevens",
    "council_member_id": "7809",
    "term_start": "2026-01-01T00:00:00.000",
    "term_end": "2029-12-31T00:00:00.000",
    "district": "16",
    "office_id": "5842"
+  },
+  {
+   "name": "Althea V.  Stevens",
+   "council_member_id": "7809",
+   "term_start": "2026-01-01T00:00:00.000",
+   "term_end": "2029-12-31T00:00:00.000",
+   "district": "16",
+   "office_id": "5842"
+  },
+  {
+   "name": "Shanel Thomas-Henry",
+   "council_member_id": "7898",
+   "term_start": "2026-01-01T00:00:00.000",
+   "term_end": "2029-12-31T00:00:00.000",
+   "district": "21",
+   "office_id": "5843"
   },
   {
    "name": "Shanel Thomas-Henry",
@@ -4370,12 +5183,36 @@
    "office_id": "5844"
   },
   {
+   "name": "Sandra Ung",
+   "council_member_id": "7812",
+   "term_start": "2026-01-01T00:00:00.000",
+   "term_end": "2029-12-31T00:00:00.000",
+   "district": "20",
+   "office_id": "5844"
+  },
+  {
    "name": "Inna Vernikov",
    "council_member_id": "7831",
    "term_start": "2026-01-01T00:00:00.000",
    "term_end": "2029-12-31T00:00:00.000",
    "district": "48",
    "office_id": "5845"
+  },
+  {
+   "name": "Inna Vernikov",
+   "council_member_id": "7831",
+   "term_start": "2026-01-01T00:00:00.000",
+   "term_end": "2029-12-31T00:00:00.000",
+   "district": "48",
+   "office_id": "5845"
+  },
+  {
+   "name": "Nantasha M. Williams",
+   "council_member_id": "7817",
+   "term_start": "2026-01-01T00:00:00.000",
+   "term_end": "2029-12-31T00:00:00.000",
+   "district": "27",
+   "office_id": "5846"
   },
   {
    "name": "Nantasha M. Williams",
@@ -4394,6 +5231,22 @@
    "office_id": "5847"
   },
   {
+   "name": "Julie Won",
+   "council_member_id": "7816",
+   "term_start": "2026-01-01T00:00:00.000",
+   "term_end": "2029-12-31T00:00:00.000",
+   "district": "26",
+   "office_id": "5847"
+  },
+  {
+   "name": "Phil Wong",
+   "council_member_id": "7900",
+   "term_start": "2026-01-01T00:00:00.000",
+   "term_end": "2029-12-31T00:00:00.000",
+   "district": "30",
+   "office_id": "5848"
+  },
+  {
    "name": "Phil Wong",
    "council_member_id": "7900",
    "term_start": "2026-01-01T00:00:00.000",
@@ -4410,12 +5263,60 @@
    "office_id": "5849"
   },
   {
+   "name": "Susan Zhuang",
+   "council_member_id": "7867",
+   "term_start": "2026-01-01T00:00:00.000",
+   "term_end": "2029-12-31T00:00:00.000",
+   "district": "43",
+   "office_id": "5849"
+  },
+  {
    "name": "Harvey D. Epstein",
    "council_member_id": "7893",
    "term_start": "2025-12-04T00:00:00.000",
    "term_end": "2025-12-31T00:00:00.000",
    "district": "2",
    "office_id": "5850"
+  },
+  {
+   "name": "Harvey D. Epstein",
+   "council_member_id": "7893",
+   "term_start": "2025-12-04T00:00:00.000",
+   "term_end": "2025-12-31T00:00:00.000",
+   "district": "2",
+   "office_id": "5850"
+  },
+  {
+   "name": "Public Advocate Jumaane Williams",
+   "council_member_id": "7780",
+   "term_start": "2026-01-01T00:00:00.000",
+   "term_end": "2029-12-31T00:00:00.000",
+   "district": "NA",
+   "office_id": "5851"
+  },
+  {
+   "name": "Public Advocate Jumaane Williams",
+   "council_member_id": "7780",
+   "term_start": "2026-01-01T00:00:00.000",
+   "term_end": "2029-12-31T00:00:00.000",
+   "district": "NA",
+   "office_id": "5851"
+  },
+  {
+   "name": "Carl Wilson",
+   "council_member_id": "7874",
+   "term_start": "2026-05-13T00:00:00.000",
+   "term_end": "2029-12-31T00:00:00.000",
+   "district": "3",
+   "office_id": "6218"
+  },
+  {
+   "name": "Carl Wilson",
+   "council_member_id": "7874",
+   "term_start": "2026-05-13T00:00:00.000",
+   "term_end": "2029-12-31T00:00:00.000",
+   "district": "3",
+   "office_id": "6218"
   }
  ]
 }

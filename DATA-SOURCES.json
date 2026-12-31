@@ -328,7 +328,7 @@
           "reshaped",
           "merged"
         ],
-        "detail": "The rows are loaded into the index (src/db/indexer.ts) with these changes: names are trimmed, a district that is not a number is left blank (null), term start and end dates are cut to the day, and a row with no office or person ID is left out. They are joined to Legistar people on person ID, never on names. district_member works out who held a district on a date from them."
+        "detail": "The rows are loaded into the index (src/db/indexer.ts) with these changes: names are trimmed, a district that is not a number is left blank (null) unless the City gave that term a district in an earlier version of this file, a row the City repeats is loaded once, term start and end dates are cut to the day, and a row with no office or person ID is left out. They are joined to Legistar people on person ID, never on names. district_member works out who held a district on a date from them. For 54 terms, nearly all from 2022 to 2023, the City's file updated on 2026-12-29 no longer gives a district. BetaNYC kept the number from the City's file of 2026-04-10, and each answer that uses one says so (district_note). The City's file also lists the Public Advocate, who has no district; district_member does not count the Public Advocate as a possible holder of a seat. BetaNYC tells who that is from the name in the file, from Legistar's membership records, and, for Mark Green and Betsy Gotbaum, from their person IDs."
       },
       "verify_at": "https://data.cityofnewyork.us/d/uvw5-9znb",
       "freshness": {

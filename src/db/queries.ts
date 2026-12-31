@@ -994,6 +994,8 @@ export interface MemberRoles {
   terms: TermRow[];
   terms_source: string;
   terms_fetched_at: string | null;
+  /** Set when `district` is one BetaNYC kept from an earlier version of the City's file. */
+  district_note?: string;
   /** Set when the City's terms file has no row for this person, so an empty list is explained. */
   terms_note?: string;
 }
@@ -1077,6 +1079,8 @@ export interface TermRow {
   district: number | null;
   term_start: string | null;
   term_end: string | null;
+  /** Set when the City's current file gives no district and BetaNYC kept its earlier one. */
+  district_note?: string;
 }
 
 function hasTable(db: Database.Database, name: string): boolean {
@@ -1088,6 +1092,21 @@ function stateValue(db: Database.Database, key: string): string | null {
   return row?.value ?? null;
 }
 
+/** Adds a note to each term whose district BetaNYC kept from an earlier version of the City's file. */
+function withDistrictNotes<T extends { office_id: number }>(db: Database.Database, terms: T[]): (T & { district_note?: string })[] {
+  const kept = JSON.parse(stateValue(db, "member_terms_kept_districts") ?? "{}") as Record<string, string | null>;
+  return terms.map((t) =>
+    t.office_id in kept
+      ? {
+          ...t,
+          district_note:
+            "The City's current file gives no district for this term. BetaNYC kept the district from the City's " +
+            `earlier version of the file (rows last updated ${kept[t.office_id]?.slice(0, 10) ?? "unknown"}).`,
+        }
+      : t
+  );
+}
+
 /** A term is current on a date when term_start <= date <= term_end. */
 const onDate = (t: { term_start: string | null; term_end: string | null }, date: string) =>
   (t.term_start == null || t.term_start <= date) && (t.term_end == null || t.term_end >= date);
@@ -1097,9 +1116,9 @@ export function termsFor(
   db: Database.Database,
   personId: number,
   date: string | null
-): Pick<MemberRoles, "district" | "terms" | "terms_source" | "terms_fetched_at" | "terms_note"> {
+): Pick<MemberRoles, "district" | "terms" | "terms_source" | "terms_fetched_at" | "terms_note" | "district_note"> {
   const terms = hasTable(db, "member_terms")
-    ? (db
+    ? withDistrictNotes(db, db
         .prepare(
           `SELECT office_id, district, term_start, term_end FROM member_terms
            WHERE person_id = ? ORDER BY term_start DESC, office_id DESC`
@@ -1107,11 +1126,12 @@ export function termsFor(
         .all(personId) as TermRow[])
     : [];
   const term = date == null ? terms[0] : terms.find((t) => onDate(t, date));
-  const out: Pick<MemberRoles, "district" | "terms" | "terms_source" | "terms_fetched_at" | "terms_note"> = {
+  const out: Pick<MemberRoles, "district" | "terms" | "terms_source" | "terms_fetched_at" | "terms_note" | "district_note"> = {
     district: term?.district ?? null,
     terms,
     terms_source: TERMS_SOURCE,
     terms_fetched_at: stateValue(db, "member_terms_fetched_at"),
+    ...(term?.district_note ? { district_note: term.district_note } : {}),
   };
   if (terms.length === 0) {
     const updated = stateValue(db, "member_terms_rows_updated_at")?.slice(0, 10) ?? "unknown";
@@ -1129,6 +1149,8 @@ export interface DistrictHolder {
   office_id: number;
   term_start: string | null;
   term_end: string | null;
+  /** Set when the City's current file gives no district and BetaNYC kept its earlier one. */
+  district_note?: string;
 }
 
 export interface DistrictMember {
@@ -1177,9 +1199,9 @@ export function districtMember(db: Database.Database, district: number, asOf?: s
   if (!hasTable(db, "member_terms") || !db.prepare("SELECT 1 FROM member_terms LIMIT 1").get()) {
     throw new Error(TERMS_NOT_INDEXED_MESSAGE);
   }
-  const rows = db
+  const rows = withDistrictNotes(db, db
     .prepare(`${HOLDER_SQL} WHERE t.district = ? ORDER BY t.term_start DESC, t.office_id DESC`)
-    .all(district) as DistrictHolder[];
+    .all(district) as DistrictHolder[]);
   const holders = rows.filter((r) => onDate(r, date));
   const member = holders[0] ?? null;
   const notes: string[] = [];
@@ -1198,9 +1220,17 @@ export function districtMember(db: Database.Database, district: number, asOf?: s
     notes.push("The City's file has more than one term for this seat on this date (an overlap). All are shown.");
   }
   if (!member) {
+    // The City's file also lists the Public Advocate (since 2026-12-29), who sits on the Council with
+    // no district and so never holds a seat. Most rows say so in the name. Two people's do not: Mark
+    // Green (78) and Betsy Gotbaum (5294), whose every term in Legistar is PRIMARY PUBLIC ADVOCATE.
+    const advocateRecord = hasTable(db, "office_records")
+      ? `AND NOT EXISTS (SELECT 1 FROM office_records o WHERE o.person_id = t.person_id
+             AND o.member_type = 'PRIMARY PUBLIC ADVOCATE' AND date(o.start) = t.term_start)`
+      : "";
     const noDistrict = db
       .prepare(
-        `${HOLDER_SQL} WHERE t.district IS NULL
+        `${HOLDER_SQL} WHERE t.district IS NULL AND t.person_id NOT IN (78, 5294)
+           AND COALESCE(t.name, '') NOT LIKE '%Public Advocate%' ${advocateRecord}
            AND (t.term_start IS NULL OR t.term_start <= ?) AND (t.term_end IS NULL OR t.term_end >= ?)
          ORDER BY t.person_id`
       )

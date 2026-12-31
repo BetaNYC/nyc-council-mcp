@@ -4,7 +4,7 @@ Four files. Each one is a single kind of fact from a single kind of source, so w
 
 | File | What | Source | Official? |
 |---|---|---|---|
-| `council-member-terms.json` | Every council term since 1999, with district | NYC Open Data [`uvw5-9znb`](https://data.cityofnewyork.us/d/uvw5-9znb), used as published | Yes, the City's data |
+| `council-member-terms.json` | Every council term since 1999, with district | NYC Open Data [`uvw5-9znb`](https://data.cityofnewyork.us/d/uvw5-9znb). `rows` is as published, repeated rows included. `betanyc_kept_districts` is BetaNYC's: districts the City gave in an earlier version and no longer gives | Yes for `rows`, the City's data |
 | `council-wikidata.json` | Wikidata item and English Wikipedia article for each sitting member | Wikidata and Wikipedia, checked one row at a time | **No**, curated by BetaNYC |
 | `council-party.json` | Party: every ballot line the member won on | NYC Board of Elections certified results | **No**, curated by BetaNYC from official results |
 | `council-social.json` | Office accounts on Bluesky, Instagram, Threads, LinkedIn | council.nyc.gov first; the Council's Bluesky starter pack (which also lists personal and campaign accounts, so those are screened out); profiles last | **No**, curated by BetaNYC |

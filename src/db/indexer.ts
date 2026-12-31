@@ -676,6 +676,8 @@ export const DEFAULT_TERMS_PATH = new URL("../../data/council-member-terms.json"
 interface TermsSnapshot {
   fetched_at?: string;
   rows_updated_at?: string | null;
+  /** Districts the City used to publish and now does not (scripts/carry-districts.mjs). */
+  betanyc_kept_districts?: { rows?: Array<{ office_id: string; district: string; rows_updated_at: string | null }> };
   rows?: Array<{
     council_member_id?: string;
     name?: string;
@@ -688,9 +690,12 @@ interface TermsSnapshot {
 
 /**
  * Load the vendored council terms into member_terms (#28, tier 2). Replaces
- * every row each run: 558 rows, so there is nothing to gain from incremental.
+ * every row each run: about 600 rows, so there is nothing to gain from incremental.
  * Reads a local file only. A missing or unreadable file leaves the table empty
  * and the build continues: districts are an addition, not a requirement.
+ * A row the City repeats is stored once (office_id is the key). A district the
+ * City dropped is filled from its earlier file, and the term is listed in
+ * index_state so every answer that uses it says so.
  */
 function indexMemberTerms(db: Sqlite.Database, path: string | URL, verbose?: boolean): number {
   let snap: TermsSnapshot;
@@ -705,24 +710,30 @@ function indexMemberTerms(db: Sqlite.Database, path: string | URL, verbose?: boo
   const day = (v?: string) => (v ? v.slice(0, 10) : null);
   const int = (v?: string) => (v != null && /^\d+$/.test(v.trim()) ? Number(v) : null);
   const insert = db.prepare(
-    `INSERT OR REPLACE INTO member_terms (office_id, person_id, name, district, term_start, term_end)
-     VALUES (?, ?, ?, ?, ?, ?)`
+    // The table is emptied first, so a conflict is a row the City repeats: a copy with no district never erases one.
+    `INSERT INTO member_terms (office_id, person_id, name, district, term_start, term_end)
+     VALUES (?, ?, ?, ?, ?, ?)
+     ON CONFLICT (office_id) DO UPDATE SET district = COALESCE(excluded.district, district)`
   );
   const put = db.prepare("INSERT OR REPLACE INTO index_state (key, value) VALUES (?, ?)");
-  let n = 0;
+  const kept = new Map((snap.betanyc_kept_districts?.rows ?? []).map((k) => [k.office_id, k]));
+  const used: Record<string, string | null> = {};
   db.transaction(() => {
     db.exec("DELETE FROM member_terms");
     for (const r of rows) {
       const office = int(r.office_id);
       const person = int(r.council_member_id);
       if (office == null || person == null) continue;
-      insert.run(office, person, r.name?.trim() ?? null, int(r.district), day(r.term_start), day(r.term_end));
-      n++;
+      const k = int(r.district) == null ? kept.get(String(r.office_id)) : undefined;
+      if (k) used[office] = k.rows_updated_at;
+      insert.run(office, person, r.name?.trim() ?? null, int(r.district) ?? int(k?.district), day(r.term_start), day(r.term_end));
     }
+    put.run("member_terms_kept_districts", JSON.stringify(used));
     if (snap.fetched_at) put.run("member_terms_fetched_at", snap.fetched_at);
     if (snap.rows_updated_at) put.run("member_terms_rows_updated_at", snap.rows_updated_at);
   })();
-  if (verbose) console.error(`Council terms: ${n} rows (snapshot fetched ${snap.fetched_at ?? "unknown"})`);
+  const { n } = db.prepare("SELECT COUNT(*) AS n FROM member_terms").get() as { n: number };
+  if (verbose) console.error(`Council terms: ${n} terms (snapshot fetched ${snap.fetched_at ?? "unknown"})`);
   return n;
 }
 
