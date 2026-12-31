@@ -129,6 +129,8 @@ const SEARCH_LEGISLATION_DEF = {
     "Full-text search across NYC Council legislation in the local index: Introductions, Resolutions, " +
     "Land Use items and every other matter type. Sub-second response. " +
     "Returns file number, title, type, status, committee, intro date, sponsors and legistar_url. " +
+    "passed_date is when the Council approved it (BetaNYC's reading of its history; null if no approval is found); " +
+    "final_action_date is Legistar's closing date, not proof it passed. " +
     "Optionally filter by agency (uses role-context snippets), status, or committee.",
   inputSchema: {
     type: "object",
@@ -163,7 +165,9 @@ const DEFS = [
       "One matter from the local index, by file number (e.g. 'Int 1122-2024') or Local Law number (e.g. '2025/153'). " +
       "Returns its summary, version ('*' = original text, 'A', 'B'… = amended), Local Law number (null unless enacted), " +
       "attachments (committee reports, fiscal impact statements, transcripts; each with a download link; [] when none), " +
-      "legistar_url, and the full text only when include_text is true.",
+      "legistar_url, and the full text only when include_text is true. " +
+      "passed_date is the day the Council approved it, worked out by BetaNYC from the action history (null: no approval found). " +
+      "final_action_date is Legistar's PassedDate, often the day a bill was filed or became law: never read it as a vote.",
     inputSchema: {
       type: "object",
       additionalProperties: false,
@@ -250,7 +254,7 @@ const DEFS = [
   {
     name: "recent_bills",
     description:
-      "Bills introduced in the last N days, sorted newest first.",
+      "Bills introduced in the last N days, sorted newest first. passed_date and final_action_date mean what they do in get_matter.",
     inputSchema: {
       type: "object",
       additionalProperties: false,

@@ -225,10 +225,10 @@ test("a zero date still in an older index is answered as null", () => {
     "INSERT INTO bills (matter_id, file_number, title, intro_date, passed_date, enact_date, source_json) VALUES (1, 'Int 0233-2026', 'housing', ?, '0001-01-01', '0001-01-01', '{}')"
   ).run(today);
   db.exec("INSERT INTO bills_fts (rowid, file_number, title) SELECT rowid, file_number, title FROM bills WHERE NOT EXISTS (SELECT 1 FROM bills_fts WHERE bills_fts MATCH 'housing')");
-  assert.equal(recentBills(db, { days: 5 })[0].passed_date, null);
-  assert.equal(searchBills(db, "housing")[0].passed_date, null);
+  assert.equal(recentBills(db, { days: 5 })[0].final_action_date, null);
+  assert.equal(searchBills(db, "housing")[0].final_action_date, null);
   const m = getMatter(db, { file_number: "Int 0233-2026" });
-  assert.equal(m.passed_date, null);
+  assert.equal(m.final_action_date, null);
   assert.equal(m.enact_date, null);
   assert.equal(m.intro_date, today);
 });

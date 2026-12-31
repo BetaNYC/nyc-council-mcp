@@ -75,8 +75,9 @@ export function jumpKey(s) {
 
 export function statusIntent(status) {
   const s = String(status ?? "").toLowerCase();
-  if (/enacted|adopted|approved|passed/.test(s)) return "success";
+  // Bad outcomes first: "disapproved" contains "approved" (#138).
   if (/fail|veto|disapproved|withdrawn/.test(s)) return "danger";
+  if (/enacted|adopted|approved|passed/.test(s)) return "success";
   return "neutral";
 }
 
@@ -259,7 +260,8 @@ export function billPage({ b, history, rollCalls, attachments, root, facts, offi
     factRow("Type", esc(b.type_name)),
     factRow("Committee", esc(b.body_name)),
     factRow("Introduced", esc(fmtDay(b.intro_date))),
-    factRow("Passed", esc(fmtDay(b.passed_date))),
+    factRow("Passed by the Council", esc(fmtDay(b.passed_date))),
+    factRow("Final action", esc(fmtDay(b.final_action_date))),
     factRow("Enacted", esc(fmtDay(b.enact_date))),
     factRow("Local Law", esc(b.local_law)),
     factRow("Version", esc(b.version)),
@@ -468,7 +470,7 @@ export function aboutPage({ root, facts, counts }) {
 <h2 id="where">Where the data comes from</h2>
 <p>The pages are built from <a href="https://github.com/jehiah/nyc_legislation">jehiah/nyc_legislation</a>, an unofficial mirror of the Council's Legistar records kept by Jehiah Czebotar. BetaNYC builds a database from it with the <a href="https://github.com/BetaNYC/nyc-council-mcp">nyc-council-mcp</a> indexer, then builds these pages. The site is rebuilt every morning.</p>
 <h2 id="changed">What BetaNYC changed</h2>
-<p>${esc(WHAT_BETANYC_CHANGED)} The pages show the data in a new layout and leave out the bills' RTF files. Attachments link to Legistar's own servers.</p>
+<p>${esc(WHAT_BETANYC_CHANGED)} "Passed by the Council" is a date BetaNYC worked out from each bill's history: the latest Council approval that was not recalled. "Final action" is Legistar's own date, often the day a bill was filed or became law. The pages show the data in a new layout and leave out the bills' RTF files. Attachments link to Legistar's own servers.</p>
 <p>This copy holds ${counts.bills.toLocaleString("en-US")} bills, ${counts.events.toLocaleString("en-US")} meetings, ${counts.history.toLocaleString("en-US")} history entries and ${counts.votes.toLocaleString("en-US")} votes.</p>
 <h2 id="counted">What we count</h2>
 <p>We count visits with GoatCounter, which uses no cookies. We send only the page's address without anything after a <code>?</code> or <code>#</code>, its title, the site you came from, and your screen width. Your searches are never sent.</p>

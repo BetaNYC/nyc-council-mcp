@@ -19,7 +19,9 @@ import { betanycTools, toolList, SERVER_INSTRUCTIONS } from "../dist/server.js";
 import { toolListSize } from "../dist/betanyc-tools.js";
 
 // Shared module 1.7.0 says how to get the short and the full answers (about 250 characters).
-const BUDGET_CHARS = 31_400;
+// 2026-12-30: measured 31,748. get_matter, search_legislation and recent_bills say what passed_date and
+// final_action_date mean (#137): an assistant read a filing date as a Council vote. Budget raised by 500.
+const BUDGET_CHARS = 31_900;
 
 test("tool definitions plus server instructions stay within the size budget", () => {
   const shared = betanycTools({ db: null, hasLive: true, version: "0.0.0" }).tools;
