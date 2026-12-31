@@ -29,6 +29,8 @@ see [WHATS-CHANGED.md](WHATS-CHANGED.md).
   In `get_matter`, `search_legislation`, `search_bills` and `recent_bills` it is now the day of the latest
   `Approved by Council` or `Approved, by Council` action that was not later recalled, worked out by BetaNYC from the
   action history. It is null when there is none. No index rebuild is needed.
+- `search_events` and `get_bill_hearings` list meetings on the same day by their time, as `upcoming_events` does, and a
+  meeting with no time goes last on its day (#102). Thank you to gastondana627 for the fix (#117).
 - council.beta.nyc bill pages show "Passed by the Council" and "Final action" as two dates (#137), and a
   "Disapproved" item no longer has the green badge (#138).
 

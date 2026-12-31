@@ -340,9 +340,13 @@ export function searchEvents(
 
   sql += " ORDER BY e.date DESC, e.event_id ASC";
 
-  const rows = db.prepare(sql).all(...params) as EventRow[];
-  // Cut to the limit only after ordering by the clock, so a day split by the
-  // limit keeps its earliest meetings, not its lowest event IDs.
+  // Read whole days until the limit is reached, and cut to it only after ordering by the clock, so
+  // a day split by the limit keeps its earliest meetings, not its lowest event IDs.
+  const rows: EventRow[] = [];
+  for (const row of db.prepare(sql).iterate(...params) as IterableIterator<EventRow>) {
+    if (rows.length >= limit && row.date !== rows.at(-1)?.date) break;
+    rows.push(row);
+  }
   return withShownTime(orderEventsByClock(rows, "desc").slice(0, limit));
 }
 

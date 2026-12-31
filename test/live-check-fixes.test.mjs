@@ -30,6 +30,8 @@ test("minutesOfDay reads Legistar's EventTime, and gives null for anything else"
   assert.equal(minutesOfDay(""), null);
   assert.equal(minutesOfDay(null), null);
   assert.equal(minutesOfDay("Recess"), null);
+  assert.equal(minutesOfDay("13:00 AM"), null);
+  assert.equal(minutesOfDay("11:99 PM"), null);
 });
 
 test("sortByDateAndTime: by day, then time; no readable time goes last on its day; ties keep Legistar's order", () => {
