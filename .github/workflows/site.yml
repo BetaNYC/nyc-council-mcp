@@ -127,6 +127,10 @@ jobs:
         if: steps.gate.outputs.run == 'true'
         run: node site/build.mjs --db "$RUNNER_TEMP/legistar.db" --out site/dist
 
+      - name: Every page loads the NYS Design System
+        if: steps.gate.outputs.run == 'true'
+        run: node site/check-nysds.mjs site/dist
+
       - name: Search index (Pagefind)
         if: steps.gate.outputs.run == 'true'
         working-directory: site

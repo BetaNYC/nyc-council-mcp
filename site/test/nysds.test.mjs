@@ -6,6 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildFixtureSite, htmlFiles } from "./fixture.mjs";
+import { checkSite, pageProblems } from "../check-nysds.mjs";
 import { NYSDS_VERSION } from "../lib/render.mjs";
 
 const DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), "../assets/nysds", NYSDS_VERSION);
@@ -21,17 +22,18 @@ test("the hosted NYSDS files match their recorded sha256, and every one is recor
   }
 });
 
-test("every page loads NYSDS, then BetaNYC's styles, then the NYSDS script, and no State header, footer or theme", () => {
-  const want = [`assets/nysds/${NYSDS_VERSION}/nysds-full.min.css`, "assets/site.css", `assets/nysds/${NYSDS_VERSION}/nysds.js`];
-  for (const page of htmlFiles(out)) {
-    const html = fs.readFileSync(path.join(out, page), "utf8");
-    const refs = [...html.matchAll(/<(?:link rel="stylesheet" href|script src)="([^"]+)"/g)]
-      .map((m) => m[1])
-      .filter((ref) => !/^https?:/.test(ref))
-      // 404.html is served at any depth, so its links start at the site's root.
-      .map((ref) => (ref.startsWith("/") ? ref.slice(1) : path.posix.join(path.posix.dirname(page), ref)));
-    assert.deepEqual(refs.filter((ref) => want.includes(ref)), want, page);
-    for (const ref of want) assert.ok(fs.existsSync(path.join(out, ref)), ref);
-    assert.doesNotMatch(html, /<nys-(unav|global)(header|footer)/, page);
-  }
+test("every page loads NYSDS, then BetaNYC's styles, then the NYSDS script, and no State header or footer", () => {
+  const { pages, problems } = checkSite(out);
+  assert.equal(pages, htmlFiles(out).length);
+  assert.deepEqual(problems, []);
+});
+
+test("a page without NYSDS, in the wrong order, or with a State header is a problem", () => {
+  const good = fs.readFileSync(path.join(out, "about/index.html"), "utf8");
+  const line = (name) => good.split("\n").find((l) => l.includes(name));
+  const [nysds, site] = [line("nysds-full.min.css"), line("site.css")];
+  assert.equal(pageProblems("about/index.html", good).length, 0);
+  assert.equal(pageProblems("about/index.html", good.replace(nysds, "")).length, 1);
+  assert.equal(pageProblems("about/index.html", good.replace(nysds, "@").replace(site, nysds).replace("@", site)).length, 1);
+  assert.equal(pageProblems("about/index.html", good.replace("<body>", "<body><nys-unavheader>")).length, 1);
 });
