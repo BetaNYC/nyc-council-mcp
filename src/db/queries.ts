@@ -52,7 +52,10 @@ export interface BillRow {
   status_name: string | null;
   body_name: string | null;
   intro_date: string | null;
+  /** The day the Council approved it (see passedDate); null when the history shows no standing approval. */
   passed_date: string | null;
+  /** Legistar's own PassedDate: its final action, often the day it was filed or became law, not a vote. */
+  final_action_date: string | null;
   sponsor_names: string | null;
   // Human-openable Legistar link (any matter type; null with no matter id) — see legistarUrl.
   legistar_url: string | null;
@@ -207,6 +210,19 @@ function titleFromJson(sourceJson: string): string {
  * 8 still holds "0001-01-01" until it is rebuilt (bench loop 2, 2026-12-23). */
 const dateOrNull = (col: string) => `NULLIF(${col}, '0001-01-01')`;
 
+/**
+ * SQL for the day the Council approved a matter (#137): its latest Council approval in the action
+ * history that the Council did not later recall, or null. "Later" is the order get_bill_history and
+ * the site list actions in: action_date, then rowid. Legistar's PassedDate is not that day: for most Introductions it is the day the bill was filed or became law. `matterId` must name its
+ * table ("bills.matter_id"): a bare column would mean the history row's own. The site uses it too.
+ */
+export const passedDate = (matterId: string) => `(
+  SELECT MAX(substr(ok.action_date, 1, 10)) FROM matter_history ok
+  WHERE ok.matter_id = ${matterId} AND ok.action_name IN ('Approved by Council', 'Approved, by Council')
+    AND NOT EXISTS (SELECT 1 FROM matter_history undone WHERE undone.matter_id = ok.matter_id
+      AND undone.action_name = 'Recalled by Council'
+      AND (undone.action_date, undone.rowid) > (ok.action_date, ok.rowid)))`;
+
 export function searchBills(
   db: Database.Database,
   query: string,
@@ -221,7 +237,8 @@ export function searchBills(
   const v6 = hasMatterAttributes(db);
   let sql = `
     SELECT b.matter_id, b.file_number, b.title, b.type_name, b.status_name,
-           b.body_name, b.intro_date, ${dateOrNull("b.passed_date")} AS passed_date, b.sponsor_names,
+           b.body_name, b.intro_date, ${passedDate("b.matter_id")} AS passed_date,
+           ${dateOrNull("b.passed_date")} AS final_action_date, b.sponsor_names,
            ${v6 ? "b.version, b.local_law," : "NULL AS version, NULL AS local_law,"}
            b.source_json
     FROM bills_fts
@@ -379,7 +396,8 @@ export function recentBills(
     .prepare(
       `
       SELECT matter_id, file_number, title, type_name, status_name, body_name,
-             intro_date, ${dateOrNull("passed_date")} AS passed_date, sponsor_names
+             intro_date, ${passedDate("bills.matter_id")} AS passed_date,
+             ${dateOrNull("passed_date")} AS final_action_date, sponsor_names
       FROM bills
       WHERE intro_date >= ? AND intro_date <= ?
       ORDER BY intro_date DESC
@@ -858,7 +876,10 @@ export interface MatterRecord {
   status_name: string | null;
   body_name: string | null;
   intro_date: string | null;
+  /** The day the Council approved it (see passedDate); null when the history shows no standing approval. */
   passed_date: string | null;
+  /** Legistar's own PassedDate: its final action, often the day it was filed or became law, not a vote. */
+  final_action_date: string | null;
   enact_date: string | null;
   sponsor_names: string | null;
   version: string | null;
@@ -901,7 +922,8 @@ export function getMatter(
   const m = db
     .prepare(
       `SELECT matter_id, file_number, title, type_name, status_name, body_name,
-              ${dateOrNull("intro_date")} AS intro_date, ${dateOrNull("passed_date")} AS passed_date,
+              ${dateOrNull("intro_date")} AS intro_date, ${passedDate("bills.matter_id")} AS passed_date,
+              ${dateOrNull("passed_date")} AS final_action_date,
               ${dateOrNull("enact_date")} AS enact_date, sponsor_names,
               version, local_law, summary${opts.include_text ? ", text" : ""}
        FROM bills WHERE matter_id = ?`
