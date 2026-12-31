@@ -34,6 +34,8 @@ see [WHATS-CHANGED.md](WHATS-CHANGED.md).
   members on that date, and names it, and it now finds "Parks, Recreation, Cultural Affairs, and International
   Intergroup Relations" (1990 to 2001), which it skipped because the name lacks the word "committee". The live
   `get_bill_history` says when Legistar lists no actions for a matter id (#105).
+- `search_events` and `get_bill_hearings` list meetings on the same day by their time, as `upcoming_events` does, and a
+  meeting with no time goes last on its day (#102). Thank you to gastondana627 for the fix (#117).
 - council.beta.nyc bill pages show "Passed by the Council" and "Final action" as two dates (#137), and a
   "Disapproved" item no longer has the green badge (#138).
 

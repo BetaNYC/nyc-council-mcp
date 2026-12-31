@@ -174,3 +174,70 @@ test("get_upcoming_hearings summary: the day alone, the New York time, and 'time
   assert.equal(summarizeHearing({ ...stated, EventTime: null }).EventTime, "time not listed");
   assert.equal(summarizeHearing({ ...stated, EventTime: "  " }).EventTime, "time not listed");
 });
+
+test("search_events orders same-day meetings by the clock, puts no listed time last, and cuts limit after sorting (#102)", async () => {
+  const { dbPath } = await built();
+  const db = new Database(dbPath);
+  // Both 22858 (Committee on Fire...) and 22881 (Committee on Immigration) match "committee".
+  // 22858 has the lower event_id; give it the later time on the same day.
+  db.prepare("UPDATE events SET date = '2026-11-19', time = '1:30 PM' WHERE event_id = 22858").run();
+  db.prepare("UPDATE events SET date = '2026-11-19', time = '10:00 AM' WHERE event_id = 22881").run();
+
+  assert.deepEqual(
+    searchEvents(db, "committee").map((r) => [r.event_id, r.time]),
+    [
+      [22881, "10:00 AM"],
+      [22858, "1:30 PM"],
+    ]
+  );
+
+  // A limit that splits the day keeps the earliest meeting by the clock, not the lowest event_id.
+  assert.deepEqual(
+    searchEvents(db, "committee", { limit: 1 }).map((r) => [r.event_id, r.time]),
+    [[22881, "10:00 AM"]]
+  );
+
+  // A meeting with no listed time goes last on its day.
+  db.prepare("UPDATE events SET time = NULL WHERE event_id = 22858").run();
+  assert.deepEqual(
+    searchEvents(db, "committee").map((r) => [r.event_id, r.time]),
+    [
+      [22881, "10:00 AM"],
+      [22858, TIME_NOT_LISTED],
+    ]
+  );
+
+  // Across days, newest day still comes first.
+  db.prepare("UPDATE events SET date = '2026-11-20', time = '1:30 PM' WHERE event_id = 22858").run();
+  assert.deepEqual(
+    searchEvents(db, "committee").map((r) => [r.event_id, r.date, r.time]),
+    [
+      [22858, "2026-11-20", "1:30 PM"],
+      [22881, "2026-11-19", "10:00 AM"],
+    ]
+  );
+  db.close();
+});
+
+test("get_bill_hearings orders newest day first, by the clock within a day, with no listed time last (#102)", async () => {
+  const { dbPath } = await built();
+  const db = new Database(dbPath);
+  // Link one real agenda item from each of the 4 indexed meetings to one bill.
+  db.prepare(
+    "UPDATE event_items SET file_number = 'Int 9999-2026' WHERE event_item_id IN (SELECT MIN(event_item_id) FROM event_items GROUP BY event_id)"
+  ).run();
+  // Put 22545 (1:30 PM), 22881 (10:00 AM), and 22567 (no time) on 2026-11-19; keep 22858 on 2026-11-20.
+  db.prepare("UPDATE events SET date = '2026-11-19', time = NULL WHERE event_id = 22567").run();
+
+  const rows = getBillHearings(db, "Int 9999-2026");
+  db.close();
+  assert.deepEqual(
+    rows.map((r) => [r.event_id, r.date, r.time]),
+    [
+      [22858, "2026-11-20", "9:30 AM"],
+      [22881, "2026-11-19", "10:00 AM"],
+      [22545, "2026-11-19", "1:30 PM"],
+      [22567, "2026-11-19", TIME_NOT_LISTED],
+    ]
+  );
+});
