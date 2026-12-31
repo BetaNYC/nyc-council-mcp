@@ -34,7 +34,8 @@ see [WHATS-CHANGED.md](WHATS-CHANGED.md).
   action history. It is null when there is none. No index rebuild is needed.
 - `get_member_roles`, `committee_roster` and the live `get_committee` gave a bare empty list for a name they do not
   know. They now say the name was not found. `committee_roster` also says when the committee exists but had no
-  members on that date, and names it. The live `get_bill_history` says when Legistar lists no actions for a matter id (#105).
+  members on that date, and names it, and it now finds "Parks, Recreation, Cultural Affairs, and International
+  Intergroup Relations" (1990 to 2001), which it skipped because the name lacks the word "committee". The live `get_bill_history` says when Legistar lists no actions for a matter id (#105).
 - council.beta.nyc bill pages show "Passed by the Council" and "Final action" as two dates (#137), and a
   "Disapproved" item no longer has the green badge (#138).
 
