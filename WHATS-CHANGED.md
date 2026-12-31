@@ -7,12 +7,14 @@ This page lists the changes to nyc-council-mcp that a reader would notice: new t
 
 To report a bug in this server or ask for a new feature, [open an issue on GitHub](https://github.com/BetaNYC/nyc-council-mcp/issues).
 
-## Unreleased: Upcoming meetings: one check of the Council's calendar for everyone
+## Unreleased: The date a bill passed is now the day the Council voted
 
-- **Tags:** MCP
-- **What changed:** When you ask about upcoming Council meetings, the tool checks the Council's own calendar for changes, such as a meeting that was put off. It used to check once for every question. Now people who ask within five minutes share one check. This is easier on the Council's site. The answer says what time the check was made. A meeting more than 400 days away is not checked.
-- **Who it affects:** Anyone who asks about upcoming Council meetings.
+- **Tags:** MCP, Correction
+- **What changed:** The passed date we gave for a bill was often wrong. We copied it from the Council's Legistar system, where it is the day of the last official step. For most bills that is the day the bill was filed (closed without passing) or the day it became law. So a bill that was filed could look like it had passed. Now the passed date is the day the Council approved the bill. BetaNYC works it out from the bill's list of actions. If the Council took its approval back, that approval does not count. If we find no approval, there is no passed date. Legistar's own date is still there, under a new name, final_action_date. The live tools still show Legistar's date as it is, with a note on what it means. On council.beta.nyc, bill pages now show the two dates apart. Items the Council disapproved no longer have a green label there. Also changed: when you ask about upcoming Council meetings, the tool checks the Council's own calendar for changes, such as a meeting that was put off. It used to check once for every question. Now people who ask within five minutes share one check. This is easier on the Council's site. The answer says what time the check was made. A meeting more than 400 days away is not checked.
+- **If you used the old numbers:** Do not use an old passed_date as proof that a bill passed, or as the day of the vote. In our copy from December 30, 2026, 11,936 Introductions had this date. 8,451 of them have no Council approval on record. Another 3,482 were approved on a different day. Ask again to get the right date. A few items that did pass have no Council vote in our copy, so also check the status.
+- **Who it affects:** Anyone who used the passed date of a bill, resolution or land use item, here or on council.beta.nyc. Also anyone who asks about upcoming Council meetings.
 - **MCP version:** [nyc-council-mcp 2.13.1](CHANGELOG.md#2131---unreleased)
+- **More detail:** [The issue](https://github.com/BetaNYC/nyc-council-mcp/issues/137)
 
 ## 2026-12-29: The server can show short notes from BetaNYC
 

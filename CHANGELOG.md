@@ -18,6 +18,24 @@ see [WHATS-CHANGED.md](WHATS-CHANGED.md).
   minutes, instead of one Legistar request per call (BetaNYC/mcp-server#184). The source line gives the time of
   the check. After a failed check it waits one minute before it asks Legistar again. A meeting more than 400 days
   ahead keeps the index's status.
+- The live tools `get_bill`, `list_recent_legislation` and `search_legislation_live` still send Legistar's
+  `MatterPassedDate` as it is, and now add a note when it has a date: it is the day of final action, not proof of a
+  Council vote (#137).
+
+### Fixed
+
+- **`passed_date` was often not the day a bill passed** (#137). It copied Legistar's `PassedDate`, which for most
+  Introductions is the day the bill was filed or became law, so a bill filed at the end of a session looked passed.
+  In `get_matter`, `search_legislation`, `search_bills` and `recent_bills` it is now the day of the latest
+  `Approved by Council` or `Approved, by Council` action that was not later recalled, worked out by BetaNYC from the
+  action history. It is null when there is none. No index rebuild is needed.
+- council.beta.nyc bill pages show "Passed by the Council" and "Final action" as two dates (#137), and a
+  "Disapproved" item no longer has the green badge (#138).
+
+### Added
+
+- `final_action_date` in the same four tools: Legistar's `PassedDate`, unchanged (the archive's `0001-01-01` still
+  reads as null).
 
 ## [2.13.0] - 2026-12-29
 

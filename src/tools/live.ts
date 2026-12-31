@@ -38,6 +38,16 @@ function withLegistarUrl(m: LegistarMatter): LegistarMatter & { legistar_url: st
   return { ...m, legistar_url: legistarUrl(m.MatterId) };
 }
 
+/** A note for live answers that carry Legistar's PassedDate, which is sent as Legistar has it (#137). */
+export const PASSED_DATE_WARNING =
+  "MatterPassedDate is Legistar's date of final action, often the day a bill was filed or became law. It does not show that the Council passed it, " +
+  'or when. Check get_bill_history for "Approved by Council", and that it was not later recalled.';
+
+function withPassedDateWarning(res: LiveResult): LiveResult {
+  if (!/"MatterPassedDate":\s*"/.test(res.content[0].text)) return res;
+  return { ...res, content: [...res.content, { type: "text", text: PASSED_DATE_WARNING }] };
+}
+
 // Every live tool only reads, from the live Legistar API (openWorldHint true, #82).
 const LIVE_TOOL_DEFS = annotateTools([
   {
@@ -275,7 +285,7 @@ async function runLiveTool(
             }],
           };
         }
-        return json(withLegistarUrl(results[0]));
+        return withPassedDateWarning(json(withLegistarUrl(results[0])));
       }
 
       case "get_bill_history": {
@@ -400,7 +410,9 @@ async function runLiveTool(
         // The request already asks for nothing after today; this keeps a future date out if one comes back anyway.
         const today = nyDateString();
         const introduced = results.filter((m) => !m.MatterIntroDate || String(m.MatterIntroDate).slice(0, 10) <= today);
-        return capped(introduced.map(withLegistarUrl), limit, 25, LIVE_LIST_MAX, "use search_legislation_live or recent_bills");
+        return withPassedDateWarning(
+          capped(introduced.map(withLegistarUrl), limit, 25, LIVE_LIST_MAX, "use search_legislation_live or recent_bills")
+        );
       }
 
       default:
@@ -461,7 +473,9 @@ async function runLiveSearch(args: Record<string, unknown>, token: string, opts:
       })
       .strict().parse(args);
     const results = await searchLegislation(token, query, Math.min(limit ?? 20, LIVE_LIST_MAX) + 1, order ?? "date_desc", opts.fetch);
-    return capped(results.map(withLegistarUrl), limit, 20, LIVE_LIST_MAX, "add words to the query, or set order='date_asc' for the oldest");
+    return withPassedDateWarning(
+      capped(results.map(withLegistarUrl), limit, 20, LIVE_LIST_MAX, "add words to the query, or set order='date_asc' for the oldest")
+    );
   } catch (err) {
     if (opts.onDown && isLegistarDown(err)) throw new Down(err);
     return failure(err, LIVE_SEARCH_TOOL_DEF.name, [LIVE_SEARCH_TOOL_DEF], token);

@@ -6,7 +6,8 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { buildFixtureSite, htmlFiles, STATE } from "./fixture.mjs";
+import Database from "better-sqlite3";
+import { buildFixtureSite, htmlFiles, makeDb, NOW, STATE } from "./fixture.mjs";
 import { build } from "../build.mjs";
 import { siteSize, LIMIT_MB } from "../check-size.mjs";
 import { billSlug, jumpKey, fmtDay, statusIntent, esc } from "../lib/render.mjs";
@@ -226,6 +227,21 @@ test("small helpers", () => {
   assert.equal(statusIntent("Enacted"), "success");
   assert.equal(statusIntent("Failed"), "danger");
   assert.equal(statusIntent("Committee"), "neutral");
+  assert.equal(statusIntent("Disapproved"), "danger"); // #138: it contains "approved"
+});
+
+test("a bill filed at the end of a session shows a final action, never \"Passed\" (#137, matter 73049)", () => {
+  const file = path.join(tmp, "filed.db"), dir = path.join(tmp, "filed-site");
+  makeDb(file);
+  const db = new Database(file);
+  db.prepare("INSERT INTO bills (matter_id, file_number, title, status_name, intro_date, passed_date, source_json) VALUES (73049, 'Int 0481-2024', 'Affordable internet', 'Filed (End of Session)', '2024-02-28', '2025-12-31', '{}')").run();
+  db.prepare("INSERT INTO matter_history (matter_id, event_item_id, action_name, action_date, body_name) VALUES (73049, 430057, 'Filed (End of Session)', '2025-12-31T16:33:00', 'City Council')").run();
+  db.close();
+  build({ db: file, out: dir, now: NOW, log: () => {} });
+  const page = fs.readFileSync(path.join(dir, "bills/int-0481-2024/index.html"), "utf8");
+  assert.doesNotMatch(page, /Passed/);
+  assert.match(page, /<dt>Final action<\/dt><dd>December 31, 2025<\/dd>/);
+  assert.match(read("bills/int-0001-2024/index.html"), /<dt>Passed by the Council<\/dt><dd>March 25, 2024<\/dd>/);
 });
 
 test("the site is not in the npm package, and the version guard does not watch site/", () => {

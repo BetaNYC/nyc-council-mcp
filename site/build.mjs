@@ -12,6 +12,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import Database from "better-sqlite3";
+import { passedDate } from "../dist/db/queries.js"; // run `npm run build` at the repo root first
 import { checkLegistar, notChecked } from "./lib/legistar-check.mjs";
 import {
   OFFICIAL, aboutPage, billPage, billSlug, billsIndexPage, billsYearPage, homePage, jumpKey,
@@ -116,7 +117,8 @@ export function build({ db: dbPath, out, now = new Date(), log = console.log, le
 
     // ---- bill pages
     let billPages = 0;
-    const billQ = db.prepare(`SELECT matter_id, file_number, title, type_name, status_name, body_name, intro_date, passed_date,
+    const billQ = db.prepare(`SELECT matter_id, file_number, title, type_name, status_name, body_name, intro_date,
+      ${passedDate("bills.matter_id")} AS passed_date, NULLIF(passed_date, '0001-01-01') AS final_action_date,
       enact_date, sponsor_names, text, summary, version, local_law FROM bills`);
     for (const b of billQ.iterate()) {
       const rel = billPath.get(b.matter_id);
