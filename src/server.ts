@@ -17,7 +17,7 @@ import { failure } from "./tools/errors.js";
 import { withMemberTerms, withMemberSources } from "./tools/member-terms.js";
 import { withCurated } from "./curated.js";
 import { BETANYC_INSTRUCTIONS, createBetanycTools, connectNotices } from "./betanyc-tools.js";
-import { getEventStatuses, LEGISTAR_DOWN_TIMEOUT_MS } from "./legistar.js";
+import { sharedEventStatuses, LEGISTAR_DOWN_TIMEOUT_MS } from "./legistar.js";
 import { LIVE_TOOL_DEFS, LIVE_SEARCH_TOOL_DEF, handleLiveTool, handleLiveSearch, type LiveOpts } from "./tools/live.js";
 import { answerFromIndex, hasLocalAnswer } from "./tools/legistar-down.js";
 import { LOCAL_TOOL_DEFS, handleLocalTool } from "./tools/local.js";
@@ -124,13 +124,18 @@ export async function localToolAnswer(
     let res: Answer = handleLocalTool(name, args, db);
     let liveCheckedAt: Date | null = null;
     // #42: the archive can keep a stale meeting status, so in hybrid mode the
-    // upcoming meetings' status is checked live (one request).
+    // upcoming meetings' status is checked live (one request, shared for a few minutes).
     if (name === "upcoming_events" && token && !res.isError) {
       const days = typeof args.days === "number" ? args.days : 14;
+      let fetchedAt: Date | null = null;
       const checked = await checkUpcomingLiveReport(
         res,
         days,
-        (from, to) => getEventStatuses(token, from, to),
+        async (from, to) => {
+          const live = await sharedEventStatuses(token, from, to);
+          fetchedAt = live.at;
+          return live.events;
+        },
         (ids) =>
           new Set(
             (db
@@ -140,7 +145,7 @@ export async function localToolAnswer(
         token
       );
       res = checked.res;
-      liveCheckedAt = checked.checkedAt;
+      liveCheckedAt = checked.checkedAt && fetchedAt; // when Legistar answered, not when this person asked
     }
     // #25: say when the index was built (and, with no token, that it is unchecked).
     return withSourceNote(res, db, { hasLive: Boolean(token), tool: name, liveCheckedAt });

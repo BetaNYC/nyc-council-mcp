@@ -709,6 +709,41 @@ export async function getEventStatuses(
   return legistarFetch(url);
 }
 
+type EventStatuses = Awaited<ReturnType<typeof getEventStatuses>>;
+/** How long one live check of the meetings' status is shared by everyone who asks. */
+export const STATUS_SHARE_MS = 5 * 60_000;
+/** After a failed check, how long before Legistar is asked again. */
+export const STATUS_RETRY_MS = 60_000;
+/** The days ahead one shared check covers. A meeting further out keeps the index's status. */
+const STATUS_WINDOW_DAYS = 400;
+let sharedStatuses: { key: string; until: number; check: Promise<{ events: EventStatuses; at: Date }> } | null = null;
+
+/** For tests. */
+export function forgetEventStatuses(): void {
+  sharedStatuses = null;
+}
+
+/**
+ * getEventStatuses, asked once for everyone: a hosted server answers many people, and each
+ * upcoming_events call made its own Legistar request (BetaNYC/mcp-server#184). Every caller gets the
+ * same window, cut to the days they asked for, with the time it was really fetched.
+ */
+export async function sharedEventStatuses(token: string, from: string, to: string): Promise<{ events: EventStatuses; at: Date }> {
+  const key = `${from} ${token}`;
+  if (!sharedStatuses || sharedStatuses.key !== key || Date.now() >= sharedStatuses.until) {
+    const last = nyDateString(new Date(Date.now() + STATUS_WINDOW_DAYS * 24 * 60 * 60 * 1000));
+    const entry = {
+      key,
+      until: Infinity, // until it answers, everyone waits for the same request
+      check: getEventStatuses(token, from, last).then((events) => ({ events, at: new Date() })),
+    };
+    sharedStatuses = entry;
+    entry.check.then(() => { entry.until = Date.now() + STATUS_SHARE_MS; }, () => { entry.until = Date.now() + STATUS_RETRY_MS; });
+  }
+  const { events, at } = await sharedStatuses.check;
+  return { events: events.filter((e) => e.EventDate.slice(0, 10) <= to), at };
+}
+
 /** The most meetings get_upcoming_hearings asks Legistar for ($top). */
 export const UPCOMING_HEARINGS_MAX = 50;
 /** The most agenda requests get_upcoming_hearings has in flight at once. */
