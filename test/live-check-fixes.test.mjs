@@ -30,6 +30,8 @@ test("minutesOfDay reads Legistar's EventTime, and gives null for anything else"
   assert.equal(minutesOfDay(""), null);
   assert.equal(minutesOfDay(null), null);
   assert.equal(minutesOfDay("Recess"), null);
+  assert.equal(minutesOfDay("13:00 AM"), null);
+  assert.equal(minutesOfDay("11:99 PM"), null);
 });
 
 test("sortByDateAndTime: by day, then time; no readable time goes last on its day; ties keep Legistar's order", () => {
@@ -107,9 +109,9 @@ test("DATA-SOURCES: the live entry says BetaNYC puts a day's meetings in time or
 
 test("DATA-SOURCES: the events entry says how the index's meeting lists are ordered", () => {
   const detail = entry("events").changes.detail;
-  // #107: upcoming_events now orders a day by the clock; the other two still sort by day only.
-  assert.match(detail, /search_events and get_bill_hearings newest day first, upcoming_events soonest first and by time within a day, and get_event_bills by agenda item ID/);
-  assert.match(detail, /search_events and get_bill_hearings leave meetings on the same day in no set order/);
+  // #102: all three local meeting lists now order a day by the clock.
+  assert.match(detail, /search_events and get_bill_hearings newest day first, upcoming_events soonest first, all three by time within a day \(with no listed time last on its day\), and get_event_bills by agenda item ID/);
+  assert.doesNotMatch(detail, /no set order/);
 });
 
 test("get_upcoming_hearings' source line says it reorders a day's meetings; other live lines do not", () => {
