@@ -283,6 +283,9 @@ export type LegistarBody = {
 };
 
 export type LegistarHistory = {
+  /** Also the EventItemId of the agenda item, which getVotes takes (#103), when the action was at a meeting. In the index built 2026-12-30
+   * from the archive's copy of these rows, 76,770 of the 76,820 with a meeting match an agenda item of that
+   * meeting and matter by this id (the other 50 are meetings the archive lacks), and none disagree. */
   MatterHistoryId: number;
   MatterHistoryGuid: string;
   MatterHistoryLastModifiedUtc: string;

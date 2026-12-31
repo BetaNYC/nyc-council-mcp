@@ -20,10 +20,13 @@ see [WHATS-CHANGED.md](WHATS-CHANGED.md).
   ahead keeps the index's status.
 - The live tools `get_bill`, `list_recent_legislation` and `search_legislation_live` still send Legistar's
   `MatterPassedDate` as it is, and now add a note when it has a date: it is the day of final action, not proof of a
-  Council vote (#137).
+  Council vote (#137). They also add a note when `MatterNotes` holds RTF codes, which are still sent unchanged (#104).
 
 ### Fixed
 
+- **A server with only a token can look up past votes** (#103). `get_votes` takes an agenda item id, and the live
+  `get_bill_history` always sent it, as `MatterHistoryId`, but the tool descriptions said it did not. They now say
+  which id to use. No new tool and no extra Legistar request.
 - **`passed_date` was often not the day a bill passed** (#137). It copied Legistar's `PassedDate`, which for most
   Introductions is the day the bill was filed or became law, so a bill filed at the end of a session looked passed.
   In `get_matter`, `search_legislation`, `search_bills` and `recent_bills` it is now the day of the latest
