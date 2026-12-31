@@ -19,6 +19,8 @@ import {
 } from "./lib/render.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
+const HOME_MEETINGS = 10;
+
 export const CNAME = "council.beta.nyc";
 
 function legistarBillUrl(matterId) {
@@ -164,8 +166,8 @@ export function build({ db: dbPath, out, now = new Date(), log = console.log, le
       votes: voteCount,
       history: [...history.values()].reduce((n, h) => n + h.length, 0),
     };
-    const weekEnd = nyDay(new Date(now.getTime() + 7 * 86400000));
-    const next = upcoming.filter((e) => e.date <= weekEnd).map((e) => ({ ...e, href: eventPath.get(e.event_id) }));
+    // By count, not by days: a week-long window is nearly empty after a holiday.
+    const next = upcoming.slice(0, HOME_MEETINGS).map((e) => ({ ...e, href: eventPath.get(e.event_id) }));
     writePage(out, "", homePage({ root: "", facts, counts, next }));
     writePage(out, "about", aboutPage({ root: "../", facts, counts }));
     fs.writeFileSync(path.join(out, "404.html"), notFoundPage({ facts }));

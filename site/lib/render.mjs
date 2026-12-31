@@ -450,8 +450,8 @@ export function homePage({ root, facts, counts, next }) {
 <ol class="results"></ol>
 <nys-button class="more" label="Show more results" variant="outline" hidden></nys-button>
 </form>
-<h2 id="soon">Meetings in the next week</h2>
-${next.length ? `<ul class="soon">${next.map((ev) => `<li data-day="${esc(ev.date)}"><a href="${esc(ev.href)}">${esc(ev.body_name)}</a>, ${esc(meetingTime(ev))}</li>`).join("")}</ul>` : "<p>None in this copy.</p>"}
+<h2 id="soon">Meetings coming up</h2>
+${next.length ? `<ul class="soon">${next.map((ev) => `<li data-day="${esc(ev.date)}"><a href="${esc(ev.href)}">${esc(ev.body_name)}</a>, ${esc(meetingTime(ev))}${ev.agenda_status === "Deferred" ? " <strong>(Deferred)</strong>" : ""}</li>`).join("")}</ul>` : "<p>None in this copy.</p>"}
 <p><a href="${root}meetings/">All meetings coming up</a></p>
 <h2 id="what">What is in this copy</h2>
 <p>${counts.bills.toLocaleString("en-US")} bills, ${counts.events.toLocaleString("en-US")} meetings and ${counts.votes.toLocaleString("en-US")} votes.</p>
