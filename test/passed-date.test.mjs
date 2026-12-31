@@ -1,5 +1,5 @@
 // passed_date is the Council's approval day, not Legistar's PassedDate (#137). The rows are real ones
-// from the index built 2026-12-30, except the two marked "made up".
+// from the index built 2026-12-30, except those marked "made up".
 import { test, afterEach } from "node:test";
 import assert from "node:assert/strict";
 import Database from "better-sqlite3";
@@ -28,6 +28,11 @@ const MATTERS = [
   [1, "Int 9001-2024", "Enacted", "2024-06-01", "2024-06-01", [
     ["Approved by Council", "2024-03-01T13:30:00"], ["Recalled by Council", "2024-03-20T13:30:00"],
     ["Approved by Council", "2024-05-01T13:30:00"]], "2024-05-01"],
+  // made up: recalled and approved again in the same minute, and the reverse; the order in the history decides
+  [3, "Int 9003-2024", "Enacted", "2024-06-01", "2024-06-01", [
+    ["Recalled by Council", "2024-05-01T13:30:00"], ["Approved by Council", "2024-05-01T13:30:00"]], "2024-05-01"],
+  [4, "Int 9004-2024", "Filed", "2024-06-01", null, [
+    ["Approved by Council", "2024-05-01T13:30:00"], ["Recalled by Council", "2024-05-01T13:30:00"]], null],
   [77702, "Int 0175-2026", "Vetoed", "2026-04-24", null, [
     ["Approved by Council", "2026-03-26T13:30:00"], ["Vetoed by Mayor", "2026-04-24T15:30:00"]], "2026-03-26"],
   [75210, "Res 0712-2025", "Adopted", "2025-01-23", null, [["Approved, by Council", "2025-01-23T13:30:00"]], "2025-01-23"],
@@ -85,6 +90,7 @@ test("live tools send MatterPassedDate as Legistar has it, with a warning; no da
       assert.ok(!res.isError);
       const body = JSON.parse(res.content[0].text);
       assert.equal((Array.isArray(body) ? body[0] : body).MatterPassedDate, date);
+      assert.match(PASSED_DATE_WARNING, /"Approved by Council" or "Approved, by Council"/); // resolutions use the comma
       assert.equal(res.content.some((c) => c.text === PASSED_DATE_WARNING), date !== null);
       assert.match(res.content.at(-1).text, /^Source: /);
     }

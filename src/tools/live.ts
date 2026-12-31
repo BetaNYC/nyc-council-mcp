@@ -41,7 +41,7 @@ function withLegistarUrl(m: LegistarMatter): LegistarMatter & { legistar_url: st
 /** A note for live answers that carry Legistar's PassedDate, which is sent as Legistar has it (#137). */
 export const PASSED_DATE_WARNING =
   "MatterPassedDate is Legistar's date of final action, often the day a bill was filed or became law. It does not show that the Council passed it, " +
-  'or when. Check get_bill_history for "Approved by Council", and that it was not later recalled.';
+  'or when. Check get_bill_history for "Approved by Council" or "Approved, by Council", and that it was not later recalled.';
 
 function withPassedDateWarning(res: LiveResult): LiveResult {
   if (!/"MatterPassedDate":\s*"/.test(res.content[0].text)) return res;
