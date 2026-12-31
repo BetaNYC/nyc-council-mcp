@@ -95,7 +95,7 @@ export function sourceNote(
       { sourceName: LIVE_SOURCE.sourceName, publisher: LIVE_SOURCE.publisher, sourceUrl: SOURCE_LINK.get_upcoming_hearings, kind: "live" },
       opts.liveCheckedAt
     ).text;
-    lines.push(`agenda_status is the live Legistar value, not the index's (the index's value is kept in agenda_status_index where they differ). ${live}`);
+    lines.push(`agenda_status is the live Legistar value where status_checked_live is true (the index's value is kept in agenda_status_index where they differ). Any other meeting was not checked and keeps the index's value. ${live}`);
   }
   if (!opts.hasLive) {
     let unchecked =

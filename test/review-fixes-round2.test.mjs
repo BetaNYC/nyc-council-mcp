@@ -2,7 +2,7 @@
 
 import { test, afterEach } from "node:test";
 import assert from "node:assert/strict";
-import { clearLegistarDown } from "../dist/legistar.js";
+import { clearLegistarDown, forgetEventStatuses } from "../dist/legistar.js";
 import { readFileSync } from "node:fs";
 import Database from "better-sqlite3";
 
@@ -193,6 +193,7 @@ function eventsDb() {
 }
 
 function stubStatuses(rows) {
+  forgetEventStatuses();
   globalThis.fetch = async () => new Response(JSON.stringify(rows), { status: 200 });
 }
 
@@ -208,11 +209,44 @@ test("hybrid upcoming_events: the source line names the index and the live API, 
   assert.match(lines[0], /^BetaNYC modified this data: /);
   assert.match(
     lines[1],
-    /^agenda_status is the live Legistar value, not the index's \(the index's value is kept in agenda_status_index where they differ\)\. Source: NYC Council Legistar Web API \(Granicus\)\. Fetched from the source for this answer at \d{4}-\d{2}-\d{2} \d{2}:\d{2} E[SD]T \(New York time\)\. Link: https:\/\/legistar\.council\.nyc\.gov\/Calendar\.aspx$/
+    /^agenda_status is the live Legistar value where status_checked_live is true \(the index's value is kept in agenda_status_index where they differ\)\. Any other meeting was not checked and keeps the index's value\. Source: NYC Council Legistar Web API \(Granicus\)\. Fetched from the source for this answer at \d{4}-\d{2}-\d{2} \d{2}:\d{2} E[SD]T \(New York time\)\. Link: https:\/\/legistar\.council\.nyc\.gov\/Calendar\.aspx$/
   );
 });
 
+test("upcoming_events: everyone who asks shares one live check, with its own time, and a failure is not asked again at once (BetaNYC/mcp-server#184)", async (t) => {
+  forgetEventStatuses();
+  t.after(forgetEventStatuses);
+  t.mock.timers.enable({ apis: ["Date"], now: new Date("2027-01-05T15:00:00Z") });
+  const db = indexDb();
+  const add = db.prepare("INSERT INTO events (event_id, date, body_name, agenda_status, source_json) VALUES (?, ?, 'Committee on Health', 'Final', '{}')");
+  add.run(1, "2027-01-06");
+  add.run(2, "2027-01-20");
+  const live = [1, 2, 3].map((id) => ({ EventId: id, EventDate: `2027-01-${["06", "20", "25"][id - 1]}T00:00:00`, EventAgendaStatusName: "Deferred", EventBodyName: "X" }));
+  let asked = 0;
+  let status = 200;
+  globalThis.fetch = async () => { asked++; return new Response(JSON.stringify(live), { status }); };
+  const ask = (days) => localToolAnswer("upcoming_events", { days }, db, "tok");
+  const [week, month] = await Promise.all([ask(7), ask(30)]);
+  assert.equal(asked, 1);
+  assert.deepEqual(JSON.parse(week.content[0].text).map((r) => r.agenda_status), ["Deferred"]);
+  assert.doesNotMatch(JSON.stringify(week), /not in the local index yet/, "a meeting past the days asked for is not called missing");
+  assert.match(JSON.stringify(month), /1 upcoming meeting is in Legistar but not in the local index yet: 3 /);
+  t.mock.timers.tick(4 * 60_000);
+  assert.match(last(await ask(14)), /at 2027-01-05 10:00 EST/); // when Legistar answered
+  assert.equal(asked, 1);
+  t.mock.timers.tick(61_000);
+  status = 404;
+  assert.match((await ask(14)).content.at(-2).text, /could not be checked/);
+  await ask(14);
+  assert.equal(asked, 2);
+  t.mock.timers.tick(61_000);
+  status = 200;
+  assert.match(last(await ask(14)), /at 2027-01-05 10:06 EST/);
+  assert.equal(asked, 3);
+});
+
 test("hybrid upcoming_events: when the live check fails, the source line names only the index", async () => {
+  forgetEventStatuses();
   globalThis.fetch = async () => new Response("down", { status: 404 });
   const res = await localToolAnswer("upcoming_events", {}, eventsDb(), "tok");
   assert.ok(!res.isError);
