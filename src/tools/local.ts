@@ -528,7 +528,7 @@ export function handleLocalTool(
         return withNote(
           json(rosters),
           known.length === 0
-            ? `No committee in the local index has "${committee}" in its name. list_committees gives the names.`
+            ? `No committee with membership records in the local index has "${committee}" in its name. list_committees gives the names.`
             : `The local index has no members on ${as_of ?? nyDateString()} for ${known.length} matching committee${known.length === 1 ? "" : "s"}: ` +
                 `${known.slice(0, 5).join("; ")}${known.length > 5 ? "; and more" : ""}. Use include_past, or another as_of date.`
         );
