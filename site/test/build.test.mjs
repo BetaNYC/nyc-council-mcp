@@ -158,7 +158,7 @@ test("a bill page: facts, history with meeting links, roll calls with counts, at
   assert.match(h, /data-pagefind-filter="type">Introduction</);
   const empty = read("bills/res-0005-2024/index.html");
   assert.match(empty, /No roll-call votes in this copy/);
-  assert.match(empty, /<nys-alert type="info" heading="No text in this copy">/);
+  assert.match(empty, /<strong>No text in this copy\.<\/strong>/);
 });
 
 test("meetings coming up start on the build day (New York), in time order; past ones are on the year pages", () => {

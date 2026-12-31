@@ -626,9 +626,18 @@ cd site && npm ci
 node build.mjs --db ~/legistar/legistar.db --out dist      # the pages
 npx pagefind --site dist                                    # search
 node check-size.mjs dist                                    # size, fails over 900 MB
+node check-nysds.mjs dist                                   # every page loads the design system
 npm test                                                    # offline build tests
 npx playwright install chromium && npm run test:a11y        # axe on sample pages
 ```
+
+### Design system and accessibility
+
+Every page is built on [NYSDS](https://designsystem.ny.gov/), with BetaNYC's colors set as its theme in `site/assets/site.css`.
+
+- **Used:** the skip link, search box, select, button, accordion, table, badge, back-to-top button, and the alert, which is only for the time-sensitive "may be out of date" notice.
+- **Not used:** the State's universal and global headers and footers, its logo, agency themes and fonts. BetaNYC is not a State agency, and the fonts are licensed to State agencies only.
+- **Checked in CI:** the hosted NYSDS files match the sha256 in `nysds.json` next to them, every page of the full build loads them in the right order (`check-nysds.mjs`), and axe finds no WCAG 2.1 A or AA problem on sample pages at 1280 and 360 pixels wide (`npm run test:a11y`).
 
 ## Testing and CI
 

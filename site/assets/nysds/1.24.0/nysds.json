@@ -1,0 +1,13 @@
+{
+  "version": "1.24.0",
+  "packages": {
+    "@nysds/components": "sha512-x/1YIei6FwE+kbeOUSpy5xN2VugcQ1IoXA9W59y0Lm1Ms8bNtKt1aV0r6PtN227C2FpWENylg3URMHEgmkuCPw==",
+    "@nysds/styles": "sha512-x2Q8vjgju+7vnHwj0dt+p/dR9zcgp2OzaGt7WeoRqMEH5uy9PUd2KLzDtjSP5yEsb2dTr43qd+APpKeEMSy3gA=="
+  },
+  "files": {
+    "LICENSE.md": "4a4d3c281f84368ff9a6786bb2e00571f53e1e98b678f5911d477a6e99b09fa6",
+    "nysds-full.min.css": "f22338e56ea3d04b15573aa0c47cb57884b4dcd8204abdb1071749c8fa62ab6b",
+    "nysds.js": "1f626e9fa88c55efc0cf5915f4358e1716a0f4c424cd31d28f70b2ab49d11238",
+    "nysds.min.css": "5845413cafd6e598bc33d515b18ef5c3fd7d612fffbf7461df60e2fbdd1b8c7a"
+  }
+}

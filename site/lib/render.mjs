@@ -301,7 +301,7 @@ ${rows.map((v) => `<tr><td>${esc(v.person_name)}</td><td>${esc(v.vote_value)}</t
 
   const text = b.text
     ? `<nys-accordion headingLevel="3" bordered><nys-accordionitem id="full-text" heading="Show the full text of ${esc(b.file_number)}"><div class="billtext">${paragraphs(b.text)}</div></nys-accordionitem></nys-accordion>`
-    : `<nys-alert type="info" heading="No text in this copy"><p>The archive has no text for this bill. Check <a href="${esc(official.url)}">the official record</a>.</p></nys-alert>`;
+    : `<p><strong>No text in this copy.</strong> The archive has no text for this bill. Check <a href="${esc(official.url)}">the official record</a>.</p>`;
 
   const body = `<div class="wrap">
 <p class="kicker">${esc(b.type_name || "Legislation")} ${badge(b.status_name, statusIntent(b.status_name))}</p>
@@ -379,7 +379,7 @@ ${evs.map((ev) => `<tr><td>${esc(ev.time)}</td><td><a href="${esc(ev.href)}">${e
 </section>`).join("\n");
   const body = `<div class="wrap">
 <h1>Meetings coming up</h1>
-<nys-alert type="info" heading="Meetings change"><p>Times, places and agendas change, and this copy is only as new as its archive. Check the <a href="${OFFICIAL.calendar.url}">Council's calendar on Legistar</a> before you go.</p></nys-alert>
+<p><strong>Meetings change.</strong> Times, places and agendas change, and this copy is only as new as its archive. Check the <a href="${OFFICIAL.calendar.url}">Council's calendar on Legistar</a> before you go.</p>
 ${days || "<p>No meetings coming up in this copy.</p>"}
 <p class="none-left" hidden>No meetings coming up in this copy.</p>
 <h2 id="past">Past meetings by year</h2>
