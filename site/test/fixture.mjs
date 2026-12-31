@@ -46,7 +46,7 @@ export function makeDb(file) {
     src({ InSiteURL: "https://legistar.council.nyc.gov/MeetingDetail.aspx?LEGID=9001&GID=61&G=X" }));
   ev.run(9002, "2026-12-11", "10:00 AM", "Committee on Health", "250 Broadway", "Final", src({}));
   ev.run(9003, "2026-12-09", "10:00 AM", "Committee on Finance", "250 Broadway", "Final", src({}));
-  ev.run(9004, "2027-01-20", "", "Committee on Transportation", "City Hall", "Draft", src({ InSiteURL: "https://evil.example/x" }));
+  ev.run(9004, "2027-01-20", "", "Committee on Transportation", "City Hall", "Deferred", src({ InSiteURL: "https://evil.example/x" }));
 
   const item = db.prepare("INSERT INTO event_items (event_item_id, event_id, matter_id, file_number, title, action_name) VALUES (?,?,?,?,?,?)");
   item.run(501, 9001, 101, "Int 0001-2024", "A Local Law in relation to bike lanes", "Approved by Council");

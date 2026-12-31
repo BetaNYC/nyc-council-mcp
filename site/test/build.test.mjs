@@ -169,7 +169,8 @@ test("meetings coming up start on the build day (New York), in time order; past 
   assert.match(read("meetings/2026/index.html"), /Committee on Finance/);
   const home = read("index.html");
   assert.match(home, /Committee on Health<\/a>, Friday, December 11, 2026, 10:00 AM/);
-  assert.ok(!home.includes("Committee on Transportation</a>, Wednesday, January 20"), "next week only");
+  assert.match(home, /Committee on Transportation<\/a>, Wednesday, January 20, 2027.*?<strong>\(Deferred\)<\/strong>/, "the next meetings by count, however far off, and a deferred one says so");
+  assert.equal(home.match(/\(Deferred\)/g).length, 1);
 });
 
 test("a meeting page links its agenda items to bill pages", () => {
