@@ -5,7 +5,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync } from "node:fs";
+import { mkdtempSync, readdirSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -148,6 +148,18 @@ test("the press command says when there is no index", () => {
   assert.match(run.stderr, /No index at .*none\.db/);
 });
 
+test("the press command refuses --db with no path, and flags it does not have", () => {
+  const cli = fileURLToPath(new URL("../dist/index.js", import.meta.url));
+  const cwd = mkdtempSync(join(tmpdir(), "council-press-"));
+  for (const args of [["--db", "--full"], ["--db"], ["--db", ""], ["--full", "--db"], ["--ful"]]) {
+    const run = spawnSync(process.execPath, [cli, "press", ...args], { encoding: "utf8", cwd, env: { ...process.env, LEGISTAR_DB_PATH: "" } });
+    assert.equal(run.status, 1, args.join(" "));
+    assert.match(run.stderr, /^Error: .*(--db|--ful)/, args.join(" "));
+    assert.doesNotMatch(run.stderr, /No index at/, args.join(" "));
+  }
+  assert.deepEqual(readdirSync(cwd), [], "no file is made");
+});
+
 // ------------------------------------------------------------------ plain text
 
 test("HTML becomes plain text, with links kept", () => {
@@ -161,6 +173,28 @@ test("HTML becomes plain text, with links kept", () => {
     "see [Int. 1](https://legistar.council.nyc.gov/LegislationDetail.aspx?ID=1&GUID=A%28B%29) now"
   );
   assert.equal(htmlToText('<a href="/budget/">b</a> <a href="javascript:x()">j</a> <a href="https://a.b/"></a>'), "[b](https://council.nyc.gov/budget/) j");
+});
+
+test("tags inside a link do not split its words", async () => {
+  const href = 'href="https://legistar.council.nyc.gov/x"';
+  assert.equal(htmlToText(`<a ${href}>Int. <em>518</em>-A</a>`), "[Int. 518-A](https://legistar.council.nyc.gov/x)");
+  assert.equal(htmlToText(`<a ${href}><strong>Introduction 1119</strong></a><strong>-A</strong>, by`), "[Introduction 1119](https://legistar.council.nyc.gov/x)-A, by");
+  assert.equal(htmlToText(`<a ${href}>Click<br />here</a>`), "[Click here](https://legistar.council.nyc.gov/x)");
+  const db = newDb();
+  const post = { ...clone(POSTS[1]), content: { rendered: `<p>The <a ${href}>Int. <em>518</em>-A</a> vote</p>` } };
+  await readPress(db, { ...site([post]), now: NOW });
+  assert.equal(rows(await ask(db, { query: '"518-A"' })).length, 1);
+});
+
+test("an address never shows in an excerpt, even when the link's words have a bracket", async () => {
+  const db = newDb();
+  const html = '<p>of <a href="https://www.nytimes.com/a.html"><em>reasonably feel[ing] threatened or fear[ing] for&#8230;safety</em></a> here <a href="#_ftn1"><sup>[1]</sup></a>.</p>';
+  await readPress(db, { ...site([{ ...clone(POSTS[1]), content: { rendered: html } }]), now: NOW });
+  for (const args of [{}, { query: "threatened" }]) {
+    assert.equal(rows(await ask(db, args))[0].excerpt, "of reasonably feel[ing] threatened or fear[ing] for…safety here [1].");
+  }
+  assert.deepEqual(rows(await ask(db, { query: "nytimes" })), []);
+  assert.match(rows(await ask(db, { release: "551" })).text, /\]\(https:\/\/www\.nytimes\.com\/a\.html\)/);
 });
 
 test("a tag the Council left open does not swallow the words after it", async () => {
@@ -177,6 +211,39 @@ test("by month, newest first", async () => {
   assert.equal(got[0].title, "New York City Council to Hold Oversight Hearing Examining Safety in Subway System");
   assert.equal(got[0].link, "https://council.nyc.gov/press/2026/12/21/3460/");
   assert.deepEqual(rows(await ask(db, { from: "2026-12-13", to: "2026-12-13" })).map((r) => r.id), [3435], "both days count");
+});
+
+test("releases on one day come latest first, whatever their ids", async () => {
+  const db = newDb();
+  const on = (id, date) => ({ ...clone(POSTS[1]), id, date, link: `https://council.nyc.gov/press/${id}/` });
+  await readPress(db, { ...site([on(1, "2026-12-10T09:00:00"), on(2, "2026-12-10T17:30:00"), on(3, "2026-12-10T12:00:00"), on(4, "2026-12-10T12:00:00")]), now: NOW });
+  for (const args of [{}, { query: "garages" }, { from: "2026-12-10", to: "2026-12-10" }]) {
+    assert.deepEqual(rows(await ask(db, args)).map((r) => r.id), [2, 4, 3, 1]);
+  }
+});
+
+test("a release opens by its own link, with or without the last slash on either side", async () => {
+  const db = newDb();
+  const at = (id, link) => ({ ...clone(POSTS[1]), id, link });
+  const links = { 1: "https://council.nyc.gov/press/2026/12/10/one", 2: "https://council.nyc.gov/press/2026/12/10/two/", 3: "https://council.nyc.gov/press/?p=3" };
+  await readPress(db, { ...site(Object.entries(links).map(([id, l]) => at(Number(id), l))), now: NOW });
+  for (const [id, link] of Object.entries(links)) assert.equal(rows(await ask(db, { release: link })).id, Number(id), link);
+  assert.equal(rows(await ask(db, { release: `${links[1]}/` })).id, 1);
+  assert.equal(rows(await ask(db, { release: links[2].slice(0, -1) })).id, 2);
+});
+
+test("only quotes, or a NUL character, never reach SQLite as a broken query", async () => {
+  const { db } = await loaded();
+  for (const query of ['""', '"   "', '"" ""', "\0", '"\0"']) {
+    const res = await ask(db, { query });
+    assert.ok(!res.isError, JSON.stringify(query));
+    assert.deepEqual(rows(res), []);
+    assert.match(res.content[1].text, /^No press release matches/);
+  }
+  assert.deepEqual(rows(await ask(db, { query: "Delivery\0Protection" })).map((r) => r.id), rows(await ask(db, { query: "Delivery Protection" })).map((r) => r.id));
+  for (const tool of ["search_legislation", "search_events"]) {
+    for (const query of ["a\0b", '"a\0b"', "\0"]) assert.ok(!(await localToolAnswer(tool, { query }, db, null)).isError, `${tool} ${JSON.stringify(query)}`);
+  }
 });
 
 test("by words, in the title or the text, with or without accents", async () => {

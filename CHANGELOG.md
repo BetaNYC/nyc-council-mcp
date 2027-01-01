@@ -23,6 +23,11 @@ see [WHATS-CHANGED.md](WHATS-CHANGED.md).
   nothing is written until the whole read is in. Run it after `index`. No index rebuild is needed.
 - `about_data` has a new topic, `press`.
 
+### Fixed
+
+- A search with a NUL character in it gave SQLite's own error in `search_legislation`, `search_bills` and
+  `search_events`. It now counts as a space.
+
 ## [2.13.1] - 2026-12-31
 
 ### Changed

@@ -10,6 +10,7 @@
 
 import { existsSync } from "fs";
 import { resolve } from "path";
+import { parseArgs } from "util";
 
 const [, , subcommand, ...rest] = process.argv;
 
@@ -22,9 +23,20 @@ if (cmd === "serve") {
   await startServer();
 } else if (cmd === "press") {
   // --- press subcommand (#147) ---
-  const at = rest.indexOf("--db");
-  const dbPath = resolve((at !== -1 && rest[at + 1]) || process.env.LEGISTAR_DB_PATH || "./legistar.db");
-  if (rest.includes("--help") || rest.includes("-h")) {
+  let flags: { db?: string; full?: boolean; help?: boolean };
+  try {
+    flags = parseArgs({
+      args: rest,
+      options: { db: { type: "string" }, full: { type: "boolean" }, help: { type: "boolean", short: "h" } },
+    }).values;
+    if (flags.db?.trim() === "") throw new Error("--db needs a path.");
+  } catch (err) {
+    // Such as --db with no path after it, or a flag this command does not have.
+    console.error(`Error: ${(err as Error).message}\nRun: npx @betanyc/nyc-council-mcp press --help`);
+    process.exit(1);
+  }
+  const dbPath = resolve(flags.db ?? (process.env.LEGISTAR_DB_PATH || "./legistar.db"));
+  if (flags.help) {
     console.log(`
 nyc-council-mcp press — save the City Council's press releases in the local index
 
@@ -49,7 +61,7 @@ the Council's site asks for 10 seconds between requests. After that, run it once
   const { readPress } = await import("./press.js");
   try {
     const db = openDatabase(dbPath);
-    const r = await readPress(db, { full: rest.includes("--full"), log: console.error });
+    const r = await readPress(db, { full: flags.full, log: console.error });
     db.close();
     console.log(`Press releases: read=${r.read} new=${r.added} held=${r.held} requests=${r.requests}`);
   } catch (err) {

@@ -22,12 +22,13 @@ const OVERLAP_MS = 3 * 24 * 60 * 60 * 1000;
 // either: a rebuild of the bill index must not throw the releases away.
 const CREATE_PRESS = `
 CREATE TABLE IF NOT EXISTS press_releases (
-  id       INTEGER PRIMARY KEY,
-  date     TEXT NOT NULL,
-  modified TEXT NOT NULL,
-  title    TEXT NOT NULL,
-  link     TEXT NOT NULL,
-  text     TEXT NOT NULL
+  id        INTEGER PRIMARY KEY,
+  date      TEXT NOT NULL,
+  published TEXT NOT NULL,  -- the day and time, for the order of one day's releases
+  modified  TEXT NOT NULL,
+  title     TEXT NOT NULL,
+  link      TEXT NOT NULL,
+  text      TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS press_releases_date ON press_releases (date);
 CREATE VIRTUAL TABLE IF NOT EXISTS press_fts USING fts5(title, text, tokenize = 'porter unicode61');
@@ -59,11 +60,12 @@ const UNCLOSED = new RegExp(`<(/?[a-z][a-z0-9]*)\\b${ATTRS}(?=<)`, "gi");
 const LINK = new RegExp(`<a\\b(${ATTRS})>(.*?)</a>`, "gi");
 
 /**
- * A release's HTML as plain text. Links stay as [words](address), so a link to a bill still works.
+ * A release's HTML as plain text. Links stay as [words](address), so a link to a bill still works;
+ * with addresses false they are only their words, which is what is searched and what an excerpt shows.
  * ponytail: regular expressions, not an HTML parser. WordPress writes this HTML, and its tags are
  * simple; use a parser if the Council's pages stop being so.
  */
-export function htmlToText(html: string, base = PRESS_PAGE): string {
+export function htmlToText(html: string, base = PRESS_PAGE, addresses = true): string {
   const text = html
     .replace(/<!--.*?-->/gs, "")
     .replace(/<(script|style)\b.*?<\/\1>/gis, "")
@@ -71,7 +73,8 @@ export function htmlToText(html: string, base = PRESS_PAGE): string {
     .replace(UNCLOSED, "<$1>")
     .replace(LINK, (_all, attrs: string, inner: string) => {
       const href = /\bhref\s*=\s*(?:"([^"]*)"|'([^']*)')/i.exec(attrs);
-      const words = inner.replace(TAG, " ").replace(/\s+/g, " ");
+      if (!addresses) return inner;
+      const words = inner.replace(/<br\b[^>]*>/gi, " ").replace(TAG, "").replace(/\s+/g, " ");
       const raw = decode(href?.[1] ?? href?.[2] ?? "").trim();
       if (!raw || !decode(words).trim()) return inner;
       let url: URL;
@@ -100,9 +103,6 @@ export function htmlToText(html: string, base = PRESS_PAGE): string {
     .trim();
 }
 
-/** The text with each link's address taken out: what is searched, and what a snippet shows. */
-const withoutAddresses = (text: string) => text.replace(/\[([^\]]*)\]\([^)\s]*\)/g, "$1");
-
 // ---------------------------------------------------------------------------
 // The read
 // ---------------------------------------------------------------------------
@@ -116,10 +116,16 @@ interface Release {
   text: string;
 }
 
+/** A release as it is read: with its time, and its text without addresses, for the search. */
+interface ReadRelease extends Release {
+  published: string;
+  words: string;
+}
+
 const DATE_TIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}$/;
 
 /** One post as a release. Throws when a field is missing, so a changed API writes nothing. */
-function toRelease(post: unknown): Release {
+function toRelease(post: unknown): ReadRelease {
   const p = post as {
     id?: unknown; date?: unknown; modified?: unknown; link?: unknown;
     title?: { rendered?: unknown }; content?: { rendered?: unknown };
@@ -135,8 +141,8 @@ function toRelease(post: unknown): Release {
     throw new Error(`The press site sent a release this tool cannot read (id ${String(id)}).`);
   }
   return {
-    id: id as number, date: date.slice(0, 10), modified: modified.slice(0, 10), link,
-    title: htmlToText(title), text: htmlToText(html, link),
+    id: id as number, date: date.slice(0, 10), published: date, modified: modified.slice(0, 10), link,
+    title: htmlToText(title), text: htmlToText(html, link), words: htmlToText(html, link, false),
   };
 }
 
@@ -178,8 +184,8 @@ export async function readPress(db: Sqlite.Database, opts: PressReadOptions = {}
   }
 
   /** Every page of one query. Sorted by id, so a release added during the read lands at the end. */
-  async function getAll(params: Record<string, string>): Promise<Release[]> {
-    const byId = new Map<number, Release>();
+  async function getAll(params: Record<string, string>): Promise<ReadRelease[]> {
+    const byId = new Map<number, ReadRelease>();
     let total = 0;
     for (let page = 1, pages = 1; page <= pages; page++) {
       const got = await get({
@@ -200,7 +206,7 @@ export async function readPress(db: Sqlite.Database, opts: PressReadOptions = {}
   const last = pressState(db);
   const stored = new Set(last ? (db.prepare("SELECT id FROM press_releases").pluck().all() as number[]) : []);
   let full = opts.full === true || !last;
-  let releases: Release[] = [];
+  let releases: ReadRelease[] = [];
   if (last && !full) {
     const since = new Date(new Date(last.readAt).getTime() - OVERLAP_MS).toISOString().slice(0, 19);
     releases = await getAll({ modified_after: since });
@@ -219,7 +225,7 @@ export async function readPress(db: Sqlite.Database, opts: PressReadOptions = {}
   }
 
   db.exec(CREATE_PRESS);
-  const put = db.prepare("INSERT OR REPLACE INTO press_releases (id, date, modified, title, link, text) VALUES (@id, @date, @modified, @title, @link, @text)");
+  const put = db.prepare("INSERT OR REPLACE INTO press_releases (id, date, published, modified, title, link, text) VALUES (@id, @date, @published, @modified, @title, @link, @text)");
   const drop = db.prepare("DELETE FROM press_fts WHERE rowid = ?");
   const index = db.prepare("INSERT INTO press_fts (rowid, title, text) VALUES (?, ?, ?)");
   db.transaction(() => {
@@ -227,7 +233,7 @@ export async function readPress(db: Sqlite.Database, opts: PressReadOptions = {}
     for (const r of releases) {
       put.run(r);
       drop.run(r.id);
-      index.run(r.id, r.title, withoutAddresses(r.text));
+      index.run(r.id, r.title, r.words);
     }
     db.prepare("INSERT OR REPLACE INTO index_state (key, value) VALUES ('press_read_at', ?)").run(now.toISOString());
   })();
@@ -251,16 +257,18 @@ export function pressState(db: Sqlite.Database): { readAt: string; held: number;
 export function searchPress(db: Sqlite.Database, opts: { query?: string; from?: string; to?: string; limit: number }) {
   const where = ["r.date BETWEEN ? AND ?"];
   const params: (string | number)[] = [opts.from ?? "0000", opts.to ?? "9999"];
-  if (opts.query) {
+  if (opts.query !== undefined) {
+    const ftsQuery = buildFtsQuery(opts.query);
+    if (!ftsQuery) return []; // only quotes: no word to look for
     where.push("press_fts MATCH ?");
-    params.push(buildFtsQuery(opts.query));
+    params.push(ftsQuery);
   }
   const excerpt = opts.query ? "snippet(press_fts, 1, '', '', '…', 40)" : "substr(press_fts.text, 1, 240)";
   return db
     .prepare(
       `SELECT r.id, r.date, r.title, r.link, ${excerpt} AS excerpt
        FROM press_releases r JOIN press_fts ON press_fts.rowid = r.id
-       WHERE ${where.join(" AND ")} ORDER BY r.date DESC, r.id DESC LIMIT ?`
+       WHERE ${where.join(" AND ")} ORDER BY r.published DESC, r.id DESC LIMIT ?`
     )
     .all(...params, opts.limit);
 }
@@ -268,10 +276,11 @@ export function searchPress(db: Sqlite.Database, opts: { query?: string; from?: 
 /** One release in full, by its id or its link (with or without the last slash), or null. */
 export function getPress(db: Sqlite.Database, release: string): Release | null {
   const key = release.trim();
+  const columns = "SELECT id, date, modified, title, link, text FROM press_releases WHERE";
   const row = /^\d+$/.test(key)
-    ? db.prepare("SELECT * FROM press_releases WHERE id = ?").get(Number(key))
+    ? db.prepare(`${columns} id = ?`).get(Number(key))
     : db
-        .prepare("SELECT * FROM press_releases WHERE link = ? COLLATE NOCASE")
-        .get(key.replace(/^(https?:\/\/)?(www\.)?/i, "https://").replace(/[?#].*$/, "").replace(/\/*$/, "/"));
+        .prepare(`${columns} link = ? OR rtrim(link, '/') = ? COLLATE NOCASE`)
+        .get(key, key.replace(/^(https?:\/\/)?(www\.)?/i, "https://").replace(/[?#].*$/, "").replace(/\/+$/, ""));
   return (row as Release | undefined) ?? null;
 }
