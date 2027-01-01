@@ -1,7 +1,7 @@
 // Every tool definition and the server instructions are sent to the model on every turn, so
 // their size is a cost (#89). Measured with toolListSize from the shared module, the same
 // measure as nyc-311-mcp's test/tool-size.test.mjs, over the largest list the server can send:
-// hybrid mode, all 28 tools.
+// hybrid mode, all 29 tools.
 //
 // 2026-11-18: measured 29,678 characters (with annotations, shared module 1.5.0); the budget
 // is that plus about 5%. Later the same day, review fixes (epic #95, shared module 1.5.1, a short
@@ -21,7 +21,8 @@ import { toolListSize } from "../dist/betanyc-tools.js";
 // Shared module 1.7.0 says how to get the short and the full answers (about 250 characters).
 // 2026-12-30: measured 31,748. get_matter, search_legislation and recent_bills say what passed_date and
 // final_action_date mean (#137): an assistant read a filing date as a Council vote. Budget raised by 500.
-const BUDGET_CHARS = 31_900;
+// 2027-01-01: measured 32,347. One new tool, press_releases (#147). Budget raised by 600.
+const BUDGET_CHARS = 32_500;
 
 test("tool definitions plus server instructions stay within the size budget", () => {
   const shared = betanycTools({ db: null, hasLive: true, version: "0.0.0" }).tools;

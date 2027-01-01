@@ -22,6 +22,11 @@ The local index holds every matter in the [jehiah/nyc_legislation](https://githu
 
 ---
 
+## What's new in 2.14.0
+
+- **City Council press releases.** New tool `press_releases` searches the Council's own press releases by words and dates, newest first, and gives any one in full with its links to bills. They go back to January 2008; on 2027-01-01 there were 2,475. Run `npx @betanyc/nyc-council-mcp press` to add them to your local index. See [Press releases](#press-releases).
+- **Tool count.** The server lists 29 tools with both data sources set up, 21 with a local index only, and 12 with a token only.
+
 ## What's new in 2.13.0
 
 - **Notes from BetaNYC.** Copies you run yourself can show short notes from BetaNYC: urgent ones, such as a data source that is down, and now and then news. You can turn them down or off. See [Notes from BetaNYC](#notes-from-betanyc). No other tool changed.
@@ -215,6 +220,16 @@ npx @betanyc/nyc-council-mcp index \
 >
 > **Why upcoming meeting status is checked live:** Legistar can change a meeting's status without updating its last-modified time. Event 22725 went from Final to Deferred with its timestamp still 2026-09-10, so the archive never fetched it again. On 2026-11-12, 10 of 658 meetings in 2026 differed this way, all Final → Deferred.
 
+### Press releases
+
+Add the Council's press releases to the same index, for the `press_releases` tool:
+
+```bash
+npx @betanyc/nyc-council-mcp press --db ~/legistar/legistar.db
+```
+
+The first run reads every release from the [press site's](https://council.nyc.gov/press/) public WordPress API and takes about 5 minutes, because the site's `robots.txt` asks for 10 seconds between requests. Run it once a day after that: it reads what is new or changed since the last run, with three days of overlap, then checks its count against the site's. If the two differ, it reads everything again. It stops at the first answer that is not a 200, and a failed run leaves the saved releases and their date as they were. `index`, even with `--full`, never removes them. A question never calls the site.
+
 ---
 
 ## API key
@@ -315,6 +330,7 @@ These require `LEGISTAR_DB_PATH` and a built index (see [Setup](#installation)).
 | `get_bill_history` | A matter's action trail — hearings, referrals, committee/Council actions, outcomes — in chronological order, by file number. No token required |
 | `co_sponsors` | Members who most often co-sponsor with a given member. A name that matches no member gives `[]` and a note saying so |
 | `get_bill_hearings` | Events where a bill appeared on the agenda (by type-prefixed file number), with each event's date, time (New York, or "time not listed"), body, and action. A file number not in the index, or a bare one, gives `[]` and a note saying so |
+| `press_releases` | The Council's own press releases, newest first, by words (`query`), dates (`from`, `to`) or both; `release` (a link or an id) gives one in full as plain text, with links to bills kept as `[words](address)`. They are the Council's account, not independent reporting, and every answer says so, with the date they were last read. Needs the [`press` command](#press-releases) |
 | `get_event_bills` | Items on one event's agenda, with the meeting's `date`, `time` and `body_name`, paged: `{ event_id, date, time, body_name, total, offset, limit, items }`, 50 per page by default (max 500; a larger `limit` is lowered to 500, and the answer says so). An `event_id` not in the index gives a note saying so |
 
 ### Confirm-path tools (live Legistar API)
@@ -360,7 +376,7 @@ These need no token or index, and make no network call. They come from BetaNYC's
 
 | Tool | Description |
 |---|---|
-| `about_data` | Ask the server where its data comes from. For each kind of data it gives the source and its publisher, whether it is an official record or BetaNYC's curation, how it was gathered and what BetaNYC changed, how current it is on this server (the index build time, the district snapshot's fetch time, the curated files' check dates), what it covers, terms of use and a credit line, where to check a figure, where to report an error, and which tools use it. `topic` narrows it to one kind of data (`live`, `bills`, `votes`, `events`, `committees`, `districts`, `party`, `wikidata`, `social`) or to the data behind one tool (for example `get_council_member`). It gives BetaNYC's contact for questions and error reports about the data, lab@beta.nyc. For who built the server, the answer points to `about_betanyc`. With no `LEGISTAR_TOKEN`, the live source says it is not available on this server. Needs no token or index. The server's MCP instructions tell the AI app to call it whenever someone asks about sources, freshness or accuracy, and to say when figures are not an official record. Answers come from [`DATA-SOURCES.json`](DATA-SOURCES.json), read by BetaNYC's shared module. |
+| `about_data` | Ask the server where its data comes from. For each kind of data it gives the source and its publisher, whether it is an official record or BetaNYC's curation, how it was gathered and what BetaNYC changed, how current it is on this server (the index build time, the district snapshot's fetch time, the curated files' check dates), what it covers, terms of use and a credit line, where to check a figure, where to report an error, and which tools use it. `topic` narrows it to one kind of data (`live`, `bills`, `votes`, `events`, `committees`, `press`, `districts`, `party`, `wikidata`, `social`) or to the data behind one tool (for example `get_council_member`). It gives BetaNYC's contact for questions and error reports about the data, lab@beta.nyc. For who built the server, the answer points to `about_betanyc`. With no `LEGISTAR_TOKEN`, the live source says it is not available on this server. Needs no token or index. The server's MCP instructions tell the AI app to call it whenever someone asks about sources, freshness or accuracy, and to say when figures are not an official record. Answers come from [`DATA-SOURCES.json`](DATA-SOURCES.json), read by BetaNYC's shared module. |
 
 ### Tool details
 
@@ -533,6 +549,13 @@ Options:
   --full              Force a full rebuild (default: incremental)
   --verbose           Print progress to stderr
   --help              Show help
+
+nyc-council-mcp press [options]
+
+Options:
+  --db <path>         The index to add press releases to (default: $LEGISTAR_DB_PATH or ./legistar.db)
+  --full              Read every release again (default: only what is new or changed)
+  --help              Show help
 ```
 
 **Incremental mode upgrades itself to a full rebuild when it has to.** Even without
@@ -688,6 +711,7 @@ Prerequisite: the `NPM_TOKEN` org secret (an npm automation token with publish r
 
 - **Live tools:** [NYC Council Legistar API](https://council.nyc.gov/legislation/api/), provided by [Granicus](https://granicus.com/)
 - **Local index:** [jehiah/nyc_legislation](https://github.com/jehiah/nyc_legislation) archive — has been mirroring Legistar since 2018, updated most weekdays
+- **Press releases:** the Council's [press site](https://council.nyc.gov/press/), read through its public WordPress API and turned into plain text
 - **Curated member facts:** Wikidata, Wikipedia, NYC Board of Elections certified results (party lines), council.nyc.gov and the Council's Bluesky starter pack (office accounts). Rules in [`data/README.md`](data/README.md)
 - **Council districts and terms:** NYC Open Data [City Council Members (1999 to Present)](https://data.cityofnewyork.us/d/uvw5-9znb) (`uvw5-9znb`), shipped as a dated snapshot; the index trims names, loads a repeated row once, keeps the City's earlier number (marked) for a district it no longer gives, leaves any other district that is not a number blank and cuts term dates to the day
 

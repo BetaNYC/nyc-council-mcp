@@ -3,7 +3,7 @@
   "server": {
     "name": "nyc-council-mcp",
     "title": "NYC Council legislation MCP server",
-    "description": "An MCP server for New York City Council legislation, votes, hearings, committees and members. Live tools ask the Council's Legistar API when you ask; local tools answer from an index built from a public archive of Legistar; member facts no official source publishes in one place are curated by BetaNYC and labeled as not official. Nothing is invented: a value with no source is left blank.",
+    "description": "An MCP server for New York City Council legislation, votes, hearings, committees, members and press releases. Live tools ask the Council's Legistar API when you ask; local tools answer from an index built from a public archive of Legistar, and from a saved copy of the Council's press releases; member facts no official source publishes in one place are curated by BetaNYC and labeled as not official. Nothing is invented: a value with no source is left blank.",
     "kind": "mcp",
     "repository": "https://github.com/BetaNYC/nyc-council-mcp",
     "documentation_url": "https://github.com/BetaNYC/nyc-council-mcp#readme",
@@ -306,6 +306,55 @@
         "An empty local answer means 'not in this index', not 'does not exist'.",
         "A caucus or party conference is a membership, never a party.",
         "When Legistar can't be reached (no answer, no answer within 10 seconds, an HTTP 5xx, or its edge network's 403 \"Access Denied\" page), and the server has a local index, get_committee answers as committee_roster, and get_council_member from the index's active members (no contact details). The answer says Legistar could not be reached, when it was tried, and the date of the copy."
+      ],
+      "corrections": []
+    },
+    {
+      "id": "press",
+      "title": "Press releases",
+      "what": "The City Council's own press releases: title, date, link and full text.",
+      "source_name": "New York City Council press releases",
+      "publisher": {
+        "name": "New York City Council"
+      },
+      "source_url": "https://council.nyc.gov/press/",
+      "official": true,
+      "how_gathered": "The press subcommand reads the press site's public WordPress API (https://council.nyc.gov/press/wp-json/wp/v2/posts) and saves every release in the local index. Later reads take only what is new or changed, then check the count against the site's own. It sends one request at a time, 10 seconds apart, as the site's robots.txt asks. A question never calls the site.",
+      "changes": {
+        "changed": true,
+        "steps": [
+          "reshaped"
+        ],
+        "detail": "BetaNYC turned each release's web page into plain text (src/press.ts). Links stay as [words](address). Images and bold or italic type are left out. The date and the day it was last changed are cut to the day."
+      },
+      "verify_at": "https://council.nyc.gov/press/",
+      "freshness": {
+        "kind": "hook",
+        "key": "press_read"
+      },
+      "update_frequency": "irregular",
+      "coverage": {
+        "start": null,
+        "end": null,
+        "geography": "New York City Council",
+        "known_gaps": [
+          "Releases the Council has taken off its site are not here."
+        ]
+      },
+      "terms": {
+        "license_name": "None stated by the publisher",
+        "terms_url": "https://council.nyc.gov/press/",
+        "credit_line": "Source: New York City Council, press releases."
+      },
+      "report_errors": {
+        "upstream_url": "https://council.nyc.gov/press/",
+        "upstream_email": "correspondence@council.nyc.gov"
+      },
+      "tools": [
+        "press_releases"
+      ],
+      "caveats": [
+        "A press release is the Council's own account, not independent reporting."
       ],
       "corrections": []
     },

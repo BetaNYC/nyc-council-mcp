@@ -51,7 +51,7 @@ test("every tool says where its data comes from, so a new tool cannot ship unexp
 
 test("every source names its source, publisher, link and whether it is official", () => {
   const { body } = ask({});
-  assert.deepEqual(body.topics, ["live", "bills", "votes", "events", "committees", "districts", "party", "wikidata", "social"]);
+  assert.deepEqual(body.topics, ["live", "bills", "votes", "events", "committees", "press", "districts", "party", "wikidata", "social"]);
   for (const s of body.sources) {
     assert.ok(s.source && s.publisher && s.source_url && typeof s.official === "boolean", s.topic);
   }
