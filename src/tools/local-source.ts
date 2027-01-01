@@ -8,6 +8,7 @@ import type { LegistarEvent } from "../legistar.js";
 import { nyDateString } from "../dates.js";
 import { errorSummary, provenance } from "../betanyc-tools.js";
 import { SOURCE_LINK, LIVE_SOURCE } from "./source-links.js";
+import { pressState } from "../press.js";
 import { CURATED_SOURCE_LINE, termsSourceLine } from "./member-terms.js";
 
 type ToolResult = { content: Array<{ type: string; text: string }>; isError?: boolean };
@@ -30,6 +31,7 @@ const OFFICIAL_RECORD: Readonly<Record<string, string>> = {
   [SOURCE_LINK.search_events]: "NYC Council Legistar: Calendar",
   [SOURCE_LINK.list_committees]: "NYC Council Legistar: Committees",
   [SOURCE_LINK.district_member]: "City Council Members (1999 to Present)",
+  [SOURCE_LINK.press_releases]: "New York City Council press releases",
 };
 
 export function officialRecord(tool: string | undefined): { sourceName: string; sourceUrl: string } {
@@ -64,6 +66,7 @@ export function sourceNote(
   opts: { hasLive: boolean; empty: boolean; tool?: string; liveCheckedAt?: Date | null },
   now: Date = new Date()
 ): string {
+  if (opts.tool === "press_releases") return pressSourceNote(db, now);
   const s = state(db);
   const { sourceName, sourceUrl } = officialRecord(opts.tool);
   const lines = [
@@ -105,6 +108,22 @@ export function sourceNote(
     lines.push(unchecked);
   }
   return lines.join("\n");
+}
+
+/** The source block for press releases (#147): another site, with its own date. */
+function pressSourceNote(db: Database.Database, now: Date): string {
+  return (
+    provenance(
+      {
+        ...officialRecord("press_releases"),
+        publisher: COUNCIL,
+        kind: "snapshot",
+        asOf: pressState(db)?.readAt ?? null,
+        changedByBetanyc: { kind: "modified-by-betanyc", detail: "it turned each release's web page into plain text, with links as [words](address) and without images" },
+      },
+      now
+    ).text + "\nThis is the Council's own account, not independent reporting."
+  );
 }
 
 /** The New York day the index was last built, or null when it does not say. */

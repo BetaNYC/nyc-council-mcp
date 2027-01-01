@@ -149,6 +149,39 @@
       ]
     },
     {
+      "@id": "https://council.nyc.gov/press/",
+      "@type": "Dataset",
+      "title": "New York City Council press releases",
+      "description": "New York City Council press releases, published by New York City Council.",
+      "identifier": "https://council.nyc.gov/press/",
+      "contactPoint": {
+        "@type": "Kind",
+        "fn": "New York City Council",
+        "hasEmail": "mailto:correspondence@council.nyc.gov"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "New York City Council"
+      },
+      "landingPage": {
+        "@type": "Document",
+        "title": "New York City Council press releases",
+        "accessURL": "https://council.nyc.gov/press/"
+      },
+      "page": [
+        {
+          "@type": "Document",
+          "title": "Check a figure at the source",
+          "accessURL": "https://council.nyc.gov/press/"
+        }
+      ],
+      "accrualPeriodicity": "irregular",
+      "rights": [
+        "License: None stated by the publisher",
+        "Terms of use: https://council.nyc.gov/press/"
+      ]
+    },
+    {
       "@id": "https://data.cityofnewyork.us/d/uvw5-9znb",
       "@type": "Dataset",
       "title": "City Council Members (1999 to Present)",
@@ -765,6 +798,93 @@
         "Terms of use: https://council.nyc.gov/legislation/api/"
       ],
       "scopeNote": "Caveat: The jehiah/nyc_legislation archive is not the Council's: it is an independent copy, and it can lag Legistar. How current shows when this server's index was built; the archive commit it was built from, which is how current the copy is, is named at the end of every local answer. Caveat: An empty local answer means 'not in this index', not 'does not exist'. Caveat: A caucus or party conference is a membership, never a party. Caveat: When Legistar can't be reached (no answer, no answer within 10 seconds, an HTTP 5xx, or its edge network's 403 \"Access Denied\" page), and the server has a local index, get_committee answers as committee_roster, and get_council_member from the index's active members (no contact details). The answer says Legistar could not be reached, when it was tried, and the date of the copy."
+    },
+    {
+      "@id": "https://github.com/BetaNYC/nyc-council-mcp/blob/HEAD/DATA-SOURCES.json#press",
+      "@type": "Dataset",
+      "title": "Press releases (NYC Council legislation MCP server)",
+      "description": "The City Council's own press releases: title, date, link and full text.",
+      "identifier": "https://github.com/BetaNYC/nyc-council-mcp/blob/HEAD/DATA-SOURCES.json#press",
+      "contactPoint": {
+        "@type": "Kind",
+        "fn": "BetaNYC (serves this dataset; report errors in the data to BetaNYC: https://github.com/BetaNYC/nyc-council-mcp/issues; errors in the original records to New York City Council: https://council.nyc.gov/press/)",
+        "hasEmail": "mailto:lab@beta.nyc"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://www.beta.nyc/",
+        "name": "BetaNYC",
+        "subOrganizationOf": [
+          {
+            "@type": "Organization",
+            "name": "Fund for the City of New York"
+          }
+        ]
+      },
+      "source": [
+        {
+          "@id": "https://council.nyc.gov/press/",
+          "@type": "Dataset",
+          "title": "New York City Council press releases",
+          "description": "New York City Council press releases, published by New York City Council.",
+          "identifier": "https://council.nyc.gov/press/",
+          "contactPoint": {
+            "@type": "Kind",
+            "fn": "New York City Council",
+            "hasEmail": "mailto:correspondence@council.nyc.gov"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "New York City Council"
+          },
+          "landingPage": {
+            "@type": "Document",
+            "title": "New York City Council press releases",
+            "accessURL": "https://council.nyc.gov/press/"
+          },
+          "page": [
+            {
+              "@type": "Document",
+              "title": "Check a figure at the source",
+              "accessURL": "https://council.nyc.gov/press/"
+            }
+          ],
+          "accrualPeriodicity": "irregular",
+          "rights": [
+            "License: None stated by the publisher",
+            "Terms of use: https://council.nyc.gov/press/"
+          ]
+        }
+      ],
+      "provenance": [
+        "BetaNYC modified this data: reshaped it. This copy should not be considered the official record. Official record: New York City Council press releases, https://council.nyc.gov/press/",
+        "The press subcommand reads the press site's public WordPress API (https://council.nyc.gov/press/wp-json/wp/v2/posts) and saves every release in the local index. Later reads take only what is new or changed, then check the count against the site's own. It sends one request at a time, 10 seconds apart, as the site's robots.txt asks. A question never calls the site.",
+        "Modified by BetaNYC: BetaNYC turned each release's web page into plain text (src/press.ts). Links stay as [words](address). Images and bold or italic type are left out. The date and the day it was last changed are cut to the day."
+      ],
+      "page": [
+        {
+          "@type": "Document",
+          "title": "Check a figure at the source",
+          "accessURL": "https://council.nyc.gov/press/"
+        }
+      ],
+      "spatial": {
+        "@type": "Location",
+        "prefLabel": "New York City Council"
+      },
+      "wasGeneratedBy": [
+        {
+          "@type": "Activity",
+          "label": "reshaped"
+        }
+      ],
+      "accrualPeriodicity": "irregular",
+      "rights": [
+        "License: None stated by the publisher",
+        "Credit: Source: New York City Council, press releases.",
+        "Terms of use: https://council.nyc.gov/press/"
+      ],
+      "scopeNote": "Known gap: Releases the Council has taken off its site are not here. Caveat: A press release is the Council's own account, not independent reporting."
     },
     {
       "@id": "https://github.com/BetaNYC/nyc-council-mcp/blob/HEAD/DATA-SOURCES.json#districts",

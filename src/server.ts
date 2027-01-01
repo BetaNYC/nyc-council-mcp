@@ -22,6 +22,7 @@ import { LIVE_TOOL_DEFS, LIVE_SEARCH_TOOL_DEF, handleLiveTool, handleLiveSearch,
 import { answerFromIndex, hasLocalAnswer } from "./tools/legistar-down.js";
 import { LOCAL_TOOL_DEFS, handleLocalTool } from "./tools/local.js";
 import { openDatabase } from "./db/indexer.js";
+import { pressState } from "./press.js";
 
 import { PACKAGE_VERSION } from "./version.js";
 
@@ -44,7 +45,7 @@ export const LIVE_UNAVAILABLE_REASON = "the live Legistar API is not set up (no 
 /** The server's MCP instructions: what it covers, then the shared module's own instructions
  * (call about_data, about_betanyc and whats_changed), then this server's rules. */
 export const SERVER_INSTRUCTIONS =
-  "NYC Council legislation, votes, hearings and members, by BetaNYC. " +
+  "NYC Council legislation, votes, hearings, members and press releases, by BetaNYC. " +
   BETANYC_INSTRUCTIONS +
   " Members in get_council_member and get_member_roles answers carry a 'curated' block: BetaNYC's hand-checked " +
   "Wikidata/Wikipedia link, party (every ballot line won on, from Board of Elections certified results) and office " +
@@ -91,6 +92,8 @@ export function betanycTools(ctx: { db: Sqlite.Database | null; hasLive: boolean
       // with no index, the snapshot that ships with the package.
       member_terms_fetched: () =>
         ctx.db ? indexState(ctx.db, "member_terms_fetched_at") : snapshotFetchedAt(),
+      // When the Council's press releases were last read (the press subcommand writes it).
+      press_read: () => (ctx.db ? pressState(ctx.db)?.readAt ?? null : null),
     },
     ...(ctx.hasLive ? {} : { unavailableSources: { live: LIVE_UNAVAILABLE_REASON } }),
   });

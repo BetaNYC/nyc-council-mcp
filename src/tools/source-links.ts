@@ -5,6 +5,8 @@
  * Rows carry their own record link (legistar_url) where one exists.
  */
 
+import { PRESS_PAGE } from "../press.js";
+
 const L = "https://legistar.council.nyc.gov";
 const LEGISLATION = `${L}/Legislation.aspx`;
 const CALENDAR = `${L}/Calendar.aspx`;
@@ -19,7 +21,7 @@ export const SOURCE_LINK: Readonly<Record<string, string>> = {
   co_sponsors: LEGISLATION, vote_breakdown: LEGISLATION, get_voting_record: LEGISLATION,
   search_events: CALENDAR, upcoming_events: CALENDAR, get_event_bills: CALENDAR, get_bill_hearings: CALENDAR,
   get_member_roles: COMMITTEES, committee_roster: COMMITTEES, list_committees: COMMITTEES,
-  district_member: TERMS,
+  district_member: TERMS, press_releases: PRESS_PAGE,
   // live API (get_bill_history is in both)
   get_bill: LEGISLATION, get_bill_attachments: LEGISLATION, get_votes: LEGISLATION,
   list_recent_legislation: LEGISLATION, search_legislation_live: LEGISLATION,

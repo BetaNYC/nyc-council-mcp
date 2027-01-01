@@ -10,6 +10,24 @@ Dates are npm publish dates (`npm view @betanyc/nyc-council-mcp time`).
 For a plain-language list of the changes a reader would notice, including every correction,
 see [WHATS-CHANGED.md](WHATS-CHANGED.md).
 
+## [2.14.0] - Unreleased
+
+### Added
+
+- **City Council press releases** (#147). New tool `press_releases`: search the Council's own releases by `query`,
+  `from` and `to`, newest first, or pass `release` (a link or an id) for one in full. Links to bills stay as links. Every
+  answer gives the date of the last read and says the releases are the Council's own account.
+- **`press` command**, which saves the releases in the local index from the press site's public WordPress API: all of
+  them the first time (25 requests, 10 seconds apart, as `robots.txt` asks), then what is new or changed. It checks its
+  count against the site's `x-wp-total` and reads everything again when they differ. Any answer but a 200 stops it, and
+  nothing is written until the whole read is in. Run it after `index`. No index rebuild is needed.
+- `about_data` has a new topic, `press`.
+
+### Fixed
+
+- A search with a NUL character in it gave SQLite's own error in `search_legislation`, `search_bills` and
+  `search_events`. It now counts as a space.
+
 ## [2.13.1] - 2026-12-31
 
 ### Changed

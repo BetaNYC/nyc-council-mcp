@@ -35,6 +35,7 @@ import { indexDay } from "./local-source.js";
 import { nyDateString } from "../dates.js";
 import { withCurated } from "../curated.js";
 import { annotateTools } from "../betanyc-tools.js";
+import { getPress, pressState, searchPress, PRESS_PAGE } from "../press.js";
 
 type LocalResult = { content: Array<{ type: string; text: string }>; isError?: boolean };
 
@@ -49,6 +50,7 @@ export const LIST_LIMITS: Readonly<Record<string, { default: number; max: number
   upcoming_events: { default: 50, max: 200, how: "use fewer days" },
   get_voting_record: { default: 50, max: 500, how: "ask about one bill with vote_breakdown" },
   co_sponsors: { default: 20, max: 100, how: "read the top of the list" },
+  press_releases: { default: 25, max: 100, how: "set from and to for fewer days" },
 };
 
 /** A limit must be a whole number of at least 1; one above the tool's maximum is allowed here
@@ -110,13 +112,14 @@ export function searchMethodNote(agency: string | undefined, weighted: boolean):
 export const EVENT_BILLS_MAX = 500;
 
 /** A real calendar date, YYYY-MM-DD (rejects 2026-02-30). */
-const isoDay = z
+const day = (name: string) => z
   .string()
-  .regex(/^\d{4}-\d{2}-\d{2}$/, "as_of must be YYYY-MM-DD")
+  .regex(/^\d{4}-\d{2}-\d{2}$/, `${name} must be YYYY-MM-DD`)
   .refine((s) => {
     const d = new Date(`${s}T00:00:00Z`);
     return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === s;
-  }, "as_of is not a real date");
+  }, `${name} is not a real date`);
+const isoDay = day("as_of");
 
 // #21: one search tool, two names. search_legislation is the main name because
 // it returns every matter type (Introductions, Resolutions, Land Use, Mayor's
@@ -384,6 +387,23 @@ const DEFS = [
       required: ["event_id"],
     },
   },
+  {
+    name: "press_releases",
+    description:
+      "The City Council's own press releases, newest first: search by words, by dates, or both, or pass release (a link or id) to read one in full, with its links to bills. " +
+      "They are the Council's account, not independent reporting: say so, and give the link.",
+    inputSchema: {
+      type: "object",
+      additionalProperties: false,
+      properties: {
+        query: { type: "string", description: "Words that must all appear; put a phrase in quotes" },
+        from: { type: "string", description: "First day, YYYY-MM-DD" },
+        to: { type: "string", description: "Last day, YYYY-MM-DD" },
+        release: { type: "string", description: "One release's link or id, for its full text. Use it alone." },
+        limit: { type: "number", description: "Max results (default 25, max 100; a larger limit is lowered to 100)" },
+      },
+    },
+  },
 ];
 
 // Every local tool only reads, and answers from the local index or the files in data/
@@ -588,6 +608,37 @@ export function handleLocalTool(
           );
         }
         return res;
+      }
+
+      case "press_releases": {
+        const { query, from, to, release, limit } = z
+          .object({
+            query: z.string().trim().min(1, "query is empty").optional(),
+            from: day("from").optional(),
+            to: day("to").optional(),
+            release: z.union([z.string().trim().min(1, "release is empty"), z.number()]).optional(),
+            limit: limitArg(),
+          })
+          .strict()
+          .parse(args ?? {});
+        if (release !== undefined && (query ?? from ?? to ?? limit) !== undefined) {
+          throw new Error("press_releases takes release alone: leave out query, from, to and limit.");
+        }
+        if (from && to && from > to) throw new Error(`from (${from}) is after to (${to}). Swap them and try again.`);
+        const held = pressState(db);
+        if (!held) {
+          throw new Error(
+            `No press releases are saved on this server yet. Whoever runs it can add them with: npx @betanyc/nyc-council-mcp press. Until then, read them at ${PRESS_PAGE}`
+          );
+        }
+        const holds = `This copy has ${held.held} releases, dated ${held.first} to ${held.last}.`;
+        if (release !== undefined) {
+          const one = getPress(db, String(release));
+          if (!one) throw new Error(`No press release matches "${release}". ${holds} Search by words or dates to find its link.`);
+          return one.text ? json(one) : withNote(json(one), "This release has no text: it is an image or a video. Open its link to see it.");
+        }
+        const res = capped(name, searchPress(db, { query, from, to, limit: plusOne(name, limit) }), limit);
+        return res.content[0].text === "[]" ? withNote(res, `No press release matches. ${holds} Try fewer words or more days.`) : res;
       }
 
       default:

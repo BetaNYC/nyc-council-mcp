@@ -64,7 +64,7 @@ test("hybrid mode lists every tool once, the three shared tools included", async
     ]);
     assert.equal(names.length, new Set(names).size, "no tool is listed twice");
     assert.deepEqual(new Set(names), expected);
-    assert.equal(names.length, 28, "2.8.0 listed 26 tools in hybrid mode; 2.9.0 adds two");
+    assert.equal(names.length, 29, "2.9.0 listed 28 tools in hybrid mode; 2.14.0 adds press_releases");
   } finally {
     await client.close();
   }

@@ -25,6 +25,8 @@ export { classifyBody };
  * - Every term is wrapped in double quotes (with internal quotes doubled),
  *   which neutralizes FTS5 operator/special characters so arbitrary user
  *   input can't crash MATCH.
+ * - A NUL character counts as a space: SQLite stops reading at one, which
+ *   leaves a quote open.
  *
  * Returns "" for an effectively empty query — callers should short-circuit.
  */
@@ -32,7 +34,8 @@ export function buildFtsQuery(query: string): string {
   const terms: string[] = [];
   const re = /"([^"]*)"|(\S+)/g;
   let m: RegExpExecArray | null;
-  while ((m = re.exec(query)) !== null) {
+  const text = query.replaceAll("\0", " ");
+  while ((m = re.exec(text)) !== null) {
     const raw = (m[1] !== undefined ? m[1] : m[2]).trim();
     if (!raw) continue;
     terms.push(`"${raw.replace(/"/g, '""')}"`);

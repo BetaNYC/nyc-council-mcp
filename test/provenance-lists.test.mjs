@@ -183,8 +183,8 @@ test("every local answer ends with its source, the index date and a link (over M
   await client.connect(new StdioClientTransport({ command: process.execPath, args: [join(ROOT, "dist/index.js")], env: { ...env, BETANYC_NOTICES: "off" }, stderr: "ignore" }));
   try {
     // Every local tool must answer in this fixture, so none goes unchecked. A tool that cannot
-    // answer here goes in this list with its reason; today there are none.
-    const EXCEPTIONS = {};
+    // answer here goes in this list with its reason.
+    const EXCEPTIONS = { press_releases: "another source with its own date; test/press-releases.test.mjs checks its line" };
     let answered = 0;
     for (const t of LOCAL_TOOL_DEFS) {
       const res = await client.callTool({ name: t.name, arguments: LOCAL_ARGS[t.name] });

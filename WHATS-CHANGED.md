@@ -7,6 +7,14 @@ This page lists the changes to nyc-council-mcp that a reader would notice: new t
 
 To report a bug in this server or ask for a new feature, [open an issue on GitHub](https://github.com/BetaNYC/nyc-council-mcp/issues).
 
+## Unreleased: You can search the City Council's press releases
+
+- **Tags:** MCP, Data
+- **What changed:** You can now search the City Council's press releases, back to January 2008. Search by words, by dates, or both. The newest come first. You can also read any one in full, with its links to bills. For example, ask "What did the Council announce in December 2026?" These are the Council's own words, not independent reporting. Each answer says so, links to the Council's press site, and gives the date we last read it. BetaNYC turns each web page into plain text, without the images. A few releases are only an image or a video, so they have no text here. If the Council takes a release off its site, we take it out too.
+- **Who it affects:** Anyone who wants to know what the Council has announced. If you run this server with your own local copy, run its new press command to add the releases.
+- **MCP version:** [nyc-council-mcp 2.14.0](CHANGELOG.md)
+- **More detail:** [The issue](https://github.com/BetaNYC/nyc-council-mcp/issues/147) · [How to add press releases](README.md#press-releases)
+
 ## 2026-12-31: The date a bill passed is now the day the Council voted
 
 - **Tags:** MCP, Correction
